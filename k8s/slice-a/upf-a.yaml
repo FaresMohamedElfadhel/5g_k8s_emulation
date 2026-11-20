@@ -1,0 +1,89 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: upf-a-config
+  namespace: slice-a
+  labels:
+    app.kubernetes.io/name: upf-a
+    app.kubernetes.io/part-of: 5g-core-emulator
+    app.kubernetes.io/component: upf
+    lab.slice: slice-a
+data:
+  ROLE: "upf"
+  COMPONENT: "upf-a"
+  SLICE_ID: "slice-a"
+  APP_URL: "http://app-a.slice-a.svc.cluster.local:8080"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: upf-a
+  namespace: slice-a
+  labels:
+    app.kubernetes.io/name: upf-a
+    app.kubernetes.io/part-of: 5g-core-emulator
+    app.kubernetes.io/component: upf
+    lab.slice: slice-a
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: upf-a
+      app.kubernetes.io/part-of: 5g-core-emulator
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: upf-a
+        app.kubernetes.io/part-of: 5g-core-emulator
+        app.kubernetes.io/component: upf
+        lab.slice: slice-a
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: emulator
+          image: 5g-core-emulator:local
+          imagePullPolicy: Never
+          envFrom:
+            - configMapRef:
+                name: upf-a-config
+          ports:
+            - name: http
+              containerPort: 8080
+          resources:
+            requests:
+              cpu: 100m
+              memory: 48Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: upf-a
+  namespace: slice-a
+  labels:
+    app.kubernetes.io/name: upf-a
+    app.kubernetes.io/part-of: 5g-core-emulator
+    app.kubernetes.io/component: upf
+    lab.slice: slice-a
+spec:
+  selector:
+    app.kubernetes.io/name: upf-a
+    app.kubernetes.io/part-of: 5g-core-emulator
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
