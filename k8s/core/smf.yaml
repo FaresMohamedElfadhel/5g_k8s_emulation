@@ -11,8 +11,7 @@ metadata:
 data:
   ROLE: "smf"
   COMPONENT: "smf"
-  UPF_A_URL: "http://upf-a.slice-a.svc.cluster.local:8080"
-  UPF_B_URL: "http://upf-b.slice-b.svc.cluster.local:8080"
+  UPF_URL: "http://upf-a.slice-a.svc.cluster.local:8080"
 ---
 apiVersion: apps/v1
 kind: Deployment

@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: upf-budget
+  namespace: slice-a
+  labels:
+    app.kubernetes.io/part-of: 5g-core-emulator
+spec:
+  hard:
+    limits.cpu: "1"
+    limits.memory: 1Gi

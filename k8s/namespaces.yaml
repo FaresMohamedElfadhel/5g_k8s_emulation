@@ -11,10 +11,3 @@ metadata:
   name: slice-a
   labels:
     app.kubernetes.io/part-of: 5g-core-emulator
----
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: slice-b
-  labels:
-    app.kubernetes.io/part-of: 5g-core-emulator

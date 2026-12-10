@@ -2,35 +2,27 @@
 
 ```mermaid
 flowchart LR
-    Host[PowerShell and traffic generator] -->|Local port-forward| UE
+    Host[Local upload generator] -->|Port-forward| UE
     subgraph core
-        UE[UE simulator]
-        AMF[AMF]
-        SMF[SMF]
-        UE -->|Register| AMF
+        UE[UE simulator] -->|Register| AMF
         AMF -->|Create session| SMF
+        Control[Manual UPF control API]
     end
-    subgraph a[slice-a]
-        UA[UPF-A] --> AA[App-A]
+    subgraph slice-a
+        Service[UPF Service] --> UPF[UPF replicas]
+        UPF -->|Binary body stream| App[App-A]
+        Quota[1 CPU and 1 GiB ResourceQuota]
     end
-    subgraph b[slice-b]
-        UB[UPF-B] --> AB[App-B]
-    end
-    SMF -->|Slice A session| UA
-    SMF -->|Slice B session| UB
-    UE -->|Slice A payload| UA
-    UE -->|Slice B payload| UB
+    SMF -->|Signed session| Service
+    UE -->|Binary body stream| Service
+    Control -->|Update replica count or Pod resources| UPF
 ```
 
-Each component has a Deployment, ClusterIP Service on port 8080, and a ConfigMap declaring its role and downstream addresses. Links inside the cluster use HTTP/JSON over Service DNS. For example, SMF resolves at `smf.core.svc.cluster.local`, and Slice A's UPF resolves at `upf-a.slice-a.svc.cluster.local`. Service selectors identify the component and the lab. Every container has resource requests and limits, HTTP process probes, and its service account token mount disabled.
+- **Registration.** UE, AMF, and SMF exchange JSON. The UPF issues a signed one-hour ticket bound to the UE ID and slice. All UPF replicas share the signer's Secret. Existing tickets survive Pod replacement while the key stays the same.
+- **Uplink.** The generator posts binary chunks with the UE, slice, and ticket headers. The UE simulator forwards the stream to the UPF Service. The selected UPF validates the ticket, then incrementally forwards the body to App-A. Backpressure from a downstream connection limits how quickly each proxy reads inbound chunks. App-A counts the bytes it receives and returns a confirmation. Upload bodies are discarded.
+- **Concurrency.** Normal uploads use asynchronous I/O throughout. The synthetic CPU process pool is specific to the optional JSON smoke route. Client concurrency is configured independently of total UEs. On each server, an optional in-flight guard, a byte cap, and a wall-clock deadline bound workload behavior.
+- **Budget.** A single quota accounts for App-A and all UPF replicas. App-A declares 200m CPU and 256Mi. UPF starts at 800m and 512Mi. Changing resource settings updates both requests and limits, and Recreate replaces the UPF Pods without needing surge capacity.
+- **Control.** The bearer-protected control API in `core` reads the quota and App-A allocation and patches only the UPF Deployment. Kubernetes applies and enforces the desired state. Scaling is manual.
+- **Measurement.** The client spools tickets to temporary disk storage, streams CSV results, and tracks latency with bounded buckets. Admission headers identify the serving UPF and report its in-flight count at admission. Missing responses leave admission unknown. Optional metrics samples cover both the UPF and App-A.
 
-| Step | Request | Result |
-| --- | --- | --- |
-| Registration | UE and AMF receive `POST /register` | AMF returns registration details and SMF's selected slice, UPF, and session |
-| Session establishment | SMF and the chosen UPF receive `POST /sessions` | UPF binds a generated session ID to the UE on its slice |
-| Data forwarding | UE receives `POST /traffic`, UPF receives `POST /forward` | UPF checks the session and forwards to its configured app |
-| Application | App receives `POST /receive` | App echoes the payload and identifies itself |
-
-The UE selects a fixed Service address based on the requested slice. The UPF checks that the traffic matches both its slice and its local session record. Client data never supplies a forwarding URL. Each UPF keeps up to 4,096 sessions in memory, evicting the oldest on insertion when full. UPFs are single-replica and use the Recreate strategy for Pod-template changes so requests use one session store at a time. Readiness checks process availability. End-to-end probes check downstream behavior.
-
-Namespaces organize logical slices. The lab assumes trusted local users and a single Minikube node. Cross-namespace Service traffic uses the cluster's default networking. The model uses mock identities and in-memory state. It has no radio transport, production slice isolation, authentication, or persistent session recovery.
+This is an uplink-only HTTP emulator for a local lab. Actual 3GPP signaling, Open5GS, and optimization agents are outside its scope.

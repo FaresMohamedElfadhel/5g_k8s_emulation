@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $LabRoot = Split-Path $PSScriptRoot -Parent
 $LabLabel = 'app.kubernetes.io/part-of=5g-core-emulator'
-$Namespaces = @('core', 'slice-a', 'slice-b')
+$Namespaces = @('core', 'slice-a')
 
 function Invoke-Native([string]$Program, [string[]]$Arguments) {
     & $Program @Arguments

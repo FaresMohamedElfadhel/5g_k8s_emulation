@@ -1,5 +1,6 @@
 """Run and record the Kubernetes demonstrations against one Minikube context."""
 import argparse
+import asyncio
 import csv
 import json
 import os
@@ -10,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from pathlib import Path
 
-from traffic_generator import bounded_integer, call, forward, register, run
+from traffic_generator import arguments, bounded_integer, call, failed, forward, register, run_uploads
 
 LABEL = "app.kubernetes.io/part-of=5g-core-emulator"
 UPF_SELECTOR = LABEL + ",app.kubernetes.io/name=upf-a"
@@ -24,11 +25,13 @@ def kube(context, *args, check=True):
 
 
 @contextmanager
-def port_forward(context, port, output):
+def port_forward(context, port, output, *, namespace="core", service="ue",
+                 health_path="/readyz", expected=None):
+    expected = expected or {"component": "ue"}
     with (output / "port-forward.log").open("w", encoding="utf-8") as log:
         process = subprocess.Popen(
-            ["kubectl", "--context", context, "-n", "core", "port-forward",
-             "--address", "127.0.0.1", "svc/ue", f"{port}:8080"],
+            ["kubectl", "--context", context, "-n", namespace, "port-forward",
+             "--address", "127.0.0.1", f"svc/{service}", f"{port}:8080"],
             stdout=log, stderr=subprocess.STDOUT,
             creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
         )
@@ -38,11 +41,12 @@ def port_forward(context, port, output):
                 if process.poll() is not None:
                     break
                 if "Forwarding from 127.0.0.1:" in (output / "port-forward.log").read_text():
-                    if call(port, "/readyz", timeout=1)[1].get("component") == "ue":
+                    _, health, _ = call(port, health_path, timeout=1)
+                    if all(health.get(key) == value for key, value in expected.items()):
                         yield
                         return
                 time.sleep(0.2)
-            raise RuntimeError(f"UE port-forward failed. See {output / 'port-forward.log'}.")
+            raise RuntimeError(f"{namespace}/{service} port-forward failed. See {output / 'port-forward.log'}.")
         finally:
             if process.poll() is None:
                 process.terminate()
@@ -54,43 +58,42 @@ def write_json(path, data):
     print(json.dumps(data), flush=True)
 
 
-def check_route(port, slice_id):
-    suffix = slice_id[-1]
-    session, registration = register(port, slice_id, f"demo-{uuid.uuid4().hex[:10]}")
+def check_route(port):
+    slice_id = "slice-a"
+    session, registration = register(port, slice_id, f"demo-{uuid.uuid4().hex[:10]}", startup_retry_seconds=15)
     trace = uuid.uuid4().hex
     status, traffic, error = forward(port, session, request_id=trace)
-    if (status != 200 or registration.get("upf") != f"upf-{suffix}"
-            or traffic.get("application") != f"app-{suffix}" or traffic.get("request_id") != trace
-            or traffic.get("upf") != f"upf-{suffix}" or traffic.get("slice_id") != slice_id):
+    if (status != 200 or registration.get("upf") != "upf-a"
+            or traffic.get("application") != "app-a" or traffic.get("request_id") != trace
+            or traffic.get("upf") != "upf-a" or traffic.get("slice_id") != slice_id):
         raise RuntimeError(f"Unexpected route for {slice_id}: {status} {traffic} {error}")
     return {"registration": registration, "traffic": traffic}
 
 
 def network(args):
-    routes = [check_route(args.port, slice_id) for slice_id in ("slice-a", "slice-b")]
-    traces = {route[phase]["request_id"] for route in routes for phase in ("registration", "traffic")}
+    route = check_route(args.port)
+    registration, traffic = route["registration"], route["traffic"]
+    traces = {registration["request_id"], traffic["request_id"]}
+    targets = [("core", f"deploy/{name}") for name in ("ue", "amf", "smf")]
+    targets.extend(("slice-a", f"pod/{name}") for name in sorted({registration["upf_pod"], traffic["upf_pod"]}))
+    targets.append(("slice-a", f"pod/{traffic['application_pod']}"))
     events = []
-    for namespace, names in (("core", ("ue", "amf", "smf")),
-                             ("slice-a", ("upf-a", "app-a")), ("slice-b", ("upf-b", "app-b"))):
-        for name in names:
-            logs = kube(args.context, "-n", namespace, "logs", f"deploy/{name}", "--tail=200").stdout
-            for line in logs.splitlines():
-                try:
-                    event = json.loads(line)
-                except json.JSONDecodeError:
-                    continue
-                if event.get("request_id") in traces:
-                    events.append(event)
-    for route in routes:
-        registration = route["registration"]
-        traffic = route["traffic"]
-        for request_id, expected in (
-            (registration["request_id"], {"ue", "amf", "smf", registration["upf"]}),
-            (traffic["request_id"], {"ue", traffic["upf"], traffic["application"]}),
-        ):
-            if {event["component"] for event in events if event["request_id"] == request_id} != expected:
-                raise RuntimeError(f"Incomplete log trace for {request_id}")
-    write_json(args.output / "network.json", {"routes": routes, "events": events})
+    for namespace, target in targets:
+        logs = kube(args.context, "-n", namespace, "logs", target, "--tail=200").stdout
+        for line in logs.splitlines():
+            try:
+                event = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if event.get("request_id") in traces:
+                events.append(event)
+    for request_id, expected in (
+        (registration["request_id"], {"ue", "amf", "smf", registration["upf"]}),
+        (traffic["request_id"], {"ue", traffic["upf"], traffic["application"]}),
+    ):
+        if {event["component"] for event in events if event["request_id"] == request_id} != expected:
+            raise RuntimeError(f"Incomplete log trace for {request_id}")
+    write_json(args.output / "network.json", {"routes": [route], "events": events})
 
 
 def upf_state(context):
@@ -114,12 +117,13 @@ def upf_state(context):
 def disruption(args):
     before = upf_state(args.context)
     old_session, _ = register(args.port, "slice-a", "pre-change")
-    check_route(args.port, "slice-a")
+    check_route(args.port)
     if args.demo == "resources":
         cpu = f"{args.millicores}m"
         if cpu == before["resources"]["limits"]["cpu"]:
             raise RuntimeError(f"UPF-A already has a {cpu} CPU limit")
-        action = ("set", "resources", "deployment/upf-a", "-c", "emulator", f"--limits=cpu={cpu}")
+        action = ("set", "resources", "deployment/upf-a", "-c", "emulator",
+                  f"--limits=cpu={cpu}", f"--requests=cpu={cpu}")
     else:
         action = ("delete", "pod", before["pod"], "--wait=false")
 
@@ -172,9 +176,9 @@ def disruption(args):
         writer = csv.DictWriter(handle, samples[0].keys())
         writer.writeheader()
         writer.writerows(samples)
-    fresh = check_route(args.port, "slice-a")
-    stale_status, _, stale_error = forward(args.port, old_session)
-    if stale_status != 404 or fresh["traffic"]["upf_pod"] != after["pod"]:
+    fresh = check_route(args.port)
+    old_status, old_traffic, old_error = forward(args.port, old_session)
+    if old_status != 200 or old_traffic.get("upf_pod") != after["pod"] or fresh["traffic"]["upf_pod"] != after["pod"]:
         raise RuntimeError("Replacement did not exhibit the expected session behavior")
     if args.demo == "resources" and after["resources"]["limits"]["cpu"] != cpu:
         raise RuntimeError("UPF-A CPU limit did not match the requested value")
@@ -184,8 +188,8 @@ def disruption(args):
         "before": before, "after": after, "total_probes": len(samples), "failed_probes": len(failed),
         "first_failed_probe_s": failed[0]["start_s"] if failed else None,
         "last_failed_probe_s": failed[-1]["end_s"] if failed else None,
-        "first_replacement_success_s": first_new["end_s"] if first_new else None, "old_session_status": stale_status,
-        "old_session_error": stale_error, "fresh_route": fresh,
+        "first_replacement_success_s": first_new["end_s"] if first_new else None, "old_session_status": old_status,
+        "old_session_error": old_error, "fresh_route": fresh,
     })
     if args.demo == "resources":
         metrics = kube(args.context, "-n", "slice-a", "top", "pod", "-l", UPF_SELECTOR, check=False)
@@ -201,7 +205,7 @@ def main():
     parser.add_argument("demo", choices=("network", "resources", "recovery", "load"))
     parser.add_argument("--context", default="minikube")
     parser.add_argument("--port", type=bounded_integer(1, 65535), default=8080)
-    parser.add_argument("--millicores", type=bounded_integer(100, 1000), default=500)
+    parser.add_argument("--millicores", type=bounded_integer(100, 800), default=600)
     parser.add_argument("--output", type=Path, default=Path("results"))
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
@@ -212,14 +216,11 @@ def main():
             elif args.demo in ("resources", "recovery"):
                 disruption(args)
             else:
-                comparisons = {}
-                for slice_id in ("slice-a", "slice-b"):
-                    comparisons[slice_id] = {
-                        label: run(args.port, slice_id, 120, concurrency, 0,
-                                   args.output / f"{slice_id}-{label}.csv")
-                        for label, concurrency in (("normal", 2), ("higher", 12))
-                    }
-                write_json(args.output / "load-comparison.json", comparisons)
+                config = arguments([
+                    "--port", str(args.port), "--context", args.context,
+                    "--output", str(args.output / "uploads"),
+                ])
+                raise SystemExit(failed(asyncio.run(run_uploads(config))))
     except subprocess.CalledProcessError as error:
         parser.exit(1, f"{error}\n{error.stderr}\n")
 

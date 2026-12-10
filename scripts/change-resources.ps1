@@ -1,6 +1,6 @@
 param(
     [string]$Profile = 'minikube',
-    [ValidateRange(100, 1000)][int]$Millicores = 500,
+    [ValidateRange(100, 800)][int]$Millicores = 600,
     [int]$Port = 8080
 )
 . "$PSScriptRoot/common.ps1"

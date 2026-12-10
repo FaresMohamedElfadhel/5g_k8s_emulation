@@ -1,29 +1,58 @@
-"""HTTP/JSON emulator. Each process exposes only the routes for its configured role."""
-import hashlib
+"""Control-plane JSON and streaming uplink traffic for the configured lab role."""
+import asyncio
 import json
+import math
 import os
 import re
-import threading
 import time
 import uuid
-from collections import OrderedDict
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request as IncomingRequest
 from pydantic import BaseModel, Field
+from starlette.requests import ClientDisconnect
+from starlette.responses import JSONResponse
+
+import httpx
+
+from app import upf
 
 ROLE = os.environ["ROLE"]
 NAME = os.getenv("COMPONENT", ROLE)
 SLICE = os.getenv("SLICE_ID")
 POD = os.getenv("HOSTNAME", NAME)
-ROUTES = {
-    slice_id: os.getenv(f"UPF_{suffix}_URL", f"http://upf-{suffix.lower()}.{slice_id}.svc.cluster.local:8080")
-    for slice_id, suffix in (("slice-a", "A"), ("slice-b", "B"))
-}
-app = FastAPI(title=f"5G lab | {NAME}")
-sessions = OrderedDict()
-session_lock = threading.Lock()
+UPF_URL = os.getenv("UPF_URL", "http://upf-a.slice-a.svc.cluster.local:8080")
+
+
+UPLOAD_MAX_BYTES = int(os.getenv("UPLOAD_MAX_BYTES", str(1024 ** 3)))
+UPLOAD_MAX_ACTIVE = int(os.getenv("UPLOAD_MAX_ACTIVE", "0"))
+UPLOAD_TIMEOUT = float(os.getenv("UPLOAD_TIMEOUT_SECONDS", "120"))
+UPLOAD_LOG = os.getenv("UPLOAD_LOG", "0") == "1"
+UPLOAD_PATHS = {"/upload", "/forward-upload", "/receive-upload"}
+
+
+@asynccontextmanager
+async def lifespan(instance):
+    if UPLOAD_MAX_BYTES <= 0 or UPLOAD_MAX_ACTIVE < 0 or not math.isfinite(UPLOAD_TIMEOUT) or UPLOAD_TIMEOUT <= 0:
+        raise ValueError("Invalid upload safety settings")
+    instance.state.uploads = 0
+    if ROLE == "upf":
+        instance.state.session_key = os.environ["UPF_SESSION_KEY"].encode()
+        instance.state.cpu_pool = upf.process_pool()
+        instance.state.cpu_jobs = 0
+    async with httpx.AsyncClient(
+        trust_env=False, limits=httpx.Limits(max_connections=None, max_keepalive_connections=32),
+        timeout=httpx.Timeout(UPLOAD_TIMEOUT, connect=10),
+    ) as client:
+        instance.state.client = client
+        try:
+            yield
+        finally:
+            if ROLE == "upf":
+                instance.state.cpu_pool.shutdown(wait=True, cancel_futures=True)
+
+
+app = FastAPI(title=f"5G lab | {NAME}", lifespan=lifespan)
 
 
 class Registration(BaseModel):
@@ -51,7 +80,9 @@ async def trace(request, call_next):
         response.headers["X-Request-ID"] = request_id
         return response
     finally:
-        if request.url.path not in {"/healthz", "/readyz"}:
+        if request.url.path not in {"/healthz", "/readyz"} and (
+            UPLOAD_LOG or request.url.path not in UPLOAD_PATHS
+        ):
             print(json.dumps({
                 "component": NAME, "pod": POD, "request_id": request_id,
                 "method": request.method, "path": request.url.path, "status": status,
@@ -60,87 +91,186 @@ async def trace(request, call_next):
             }), flush=True)
 
 
-def post(url, path, body, request):
-    outbound = Request(url + path, json.dumps(body).encode(), {
-        "Content-Type": "application/json", "X-Request-ID": request.state.request_id,
-    })
+async def post(url, path, body, request):
     try:
-        with urlopen(outbound, timeout=8) as response:
-            return json.load(response)
-    except HTTPError as error:
-        with error:
-            detail = json.load(error).get("detail", "Downstream request failed")
-        raise HTTPException(error.code, detail) from error
-    except (URLError, TimeoutError, OSError) as error:
+        response = await app.state.client.post(
+            url + path, json=body, headers={"X-Request-ID": request.state.request_id}, timeout=8,
+        )
+    except httpx.RequestError as error:
         raise HTTPException(503, f"Downstream unavailable: {url}") from error
+    result = response.json()
+    if response.is_error:
+        raise HTTPException(response.status_code, result.get("detail", "Downstream request failed"))
+    return result
+
+
+def upload_headers(request):
+    if request.headers.get("content-type", "").split(";", 1)[0].strip().lower() != "application/octet-stream":
+        raise HTTPException(415, "Use application/octet-stream")
+    headers = {name: request.headers.get(name, "") for name in ("X-UE-ID", "X-Slice-ID", "X-Session-ID")}
+    for name, width in (("X-UE-ID", 80), ("X-Slice-ID", 32), ("X-Session-ID", 64)):
+        if not re.fullmatch(r"[!-~]{1," + str(width) + r"}", headers[name]):
+            raise HTTPException(400, f"Missing or invalid {name}")
+    size = request.headers.get("content-length")
+    if size is not None:
+        if not size.isascii() or not size.isdecimal():
+            raise HTTPException(400, "Invalid Content-Length")
+        if int(size) > UPLOAD_MAX_BYTES:
+            raise HTTPException(413, "Upload exceeds the byte limit")
+    return {**headers, "X-Request-ID": request.state.request_id, "Content-Type": "application/octet-stream"}
+
+
+async def chunks(request):
+    received = 0
+    async for chunk in request.stream():
+        received += len(chunk)
+        if received > UPLOAD_MAX_BYTES:
+            raise HTTPException(413, "Upload exceeds the byte limit")
+        if chunk:
+            yield chunk
+
+
+async def transfer(request, headers, target=None):
+    result_headers = {"X-Lab-Stage": ROLE}
+    if ROLE == "upf":
+        result_headers.update({"X-UPF-Pod": POD, "X-UPF-Admitted": "0"})
+    if UPLOAD_MAX_ACTIVE and app.state.uploads >= UPLOAD_MAX_ACTIVE:
+        if ROLE == "ue":
+            result_headers["X-UPF-Admitted"] = "0"
+        return JSONResponse({"detail": f"{ROLE} upload capacity reached"}, 503, headers=result_headers)
+    app.state.uploads += 1
+    if ROLE == "upf":
+        result_headers.update({"X-UPF-Admitted": "1", "X-UPF-Active": str(app.state.uploads)})
+    try:
+        async with asyncio.timeout(UPLOAD_TIMEOUT):
+            if target is None:
+                received = 0
+                async for chunk in chunks(request):
+                    received += len(chunk)
+                return JSONResponse({
+                    "application": NAME, "application_pod": POD, "bytes_received": received,
+                    "request_id": request.state.request_id, "ue_id": headers["X-UE-ID"],
+                }, headers=result_headers)
+
+            # Pull the next inbound chunk only as the downstream HTTP client sends it.
+            response = await app.state.client.post(target, content=chunks(request), headers=headers)
+            if ROLE == "ue":
+                result_headers.update({key: response.headers[key] for key in (
+                    "X-UPF-Pod", "X-UPF-Admitted", "X-UPF-Active", "X-Lab-Stage",
+                ) if key in response.headers})
+            elif "X-Lab-Stage" in response.headers:
+                result_headers["X-Lab-Stage"] = response.headers["X-Lab-Stage"]
+            return JSONResponse(response.json(), response.status_code, headers=result_headers)
+    except HTTPException as error:
+        result_headers["X-Lab-Stage"] = ROLE
+        return JSONResponse({"detail": error.detail}, error.status_code, headers=result_headers)
+    except (TimeoutError, httpx.TimeoutException):
+        return JSONResponse({"detail": f"{ROLE} upload timed out"}, 504, headers=result_headers)
+    except ClientDisconnect:
+        return JSONResponse({"detail": "Upload client disconnected"}, 499, headers=result_headers)
+    except httpx.RequestError as error:
+        message = f"{ROLE} downstream upload failed ({type(error).__name__}): {error}"[:512]
+        return JSONResponse({"detail": message}, 502, headers=result_headers)
+    except ValueError:
+        return JSONResponse({"detail": f"{ROLE} downstream returned invalid JSON"}, 502, headers=result_headers)
+    finally:
+        app.state.uploads -= 1
 
 
 def select_upf(slice_id):
-    if slice_id not in ROUTES:
-        raise HTTPException(400, "slice_id must be slice-a or slice-b")
-    return ROUTES[slice_id]
+    if slice_id != "slice-a":
+        raise HTTPException(400, "slice_id must be slice-a")
+    return UPF_URL
 
 
 @app.get("/healthz")
 @app.get("/readyz")
-def health():
+async def health():
     return {"component": NAME, "pod": POD}
 
 
 if ROLE == "ue":
     @app.post("/register")
-    def ue_register(body: Registration, request: IncomingRequest):
-        return post(os.environ["AMF_URL"], "/register", body.model_dump(), request)
+    async def ue_register(body: Registration, request: IncomingRequest):
+        return await post(os.environ["AMF_URL"], "/register", body.model_dump(), request)
 
     @app.post("/traffic")
-    def ue_traffic(body: Traffic, request: IncomingRequest):
-        return post(select_upf(body.slice_id), "/forward", body.model_dump(), request)
+    async def ue_traffic(body: Traffic, request: IncomingRequest):
+        return await post(select_upf(body.slice_id), "/forward", body.model_dump(), request)
+
+
+    @app.post("/upload")
+    async def ue_upload(request: IncomingRequest):
+        try:
+            headers = upload_headers(request)
+            target = select_upf(headers["X-Slice-ID"]) + "/forward-upload"
+        except HTTPException as error:
+            return JSONResponse({"detail": error.detail}, error.status_code,
+                                headers={"X-UPF-Admitted": "0", "X-Lab-Stage": ROLE})
+        return await transfer(request, headers, target)
 
 
 elif ROLE == "amf":
     @app.post("/register")
-    def amf_register(body: Registration, request: IncomingRequest):
-        session = post(os.environ["SMF_URL"], "/sessions", body.model_dump(), request)
+    async def amf_register(body: Registration, request: IncomingRequest):
+        session = await post(os.environ["SMF_URL"], "/sessions", body.model_dump(), request)
         return {"registered": True, "amf": NAME, "request_id": request.state.request_id, **session}
 
 
 elif ROLE == "smf":
     @app.post("/sessions")
-    def smf_session(body: Registration, request: IncomingRequest):
+    async def smf_session(body: Registration, request: IncomingRequest):
         upf_url = select_upf(body.slice_id)
-        session = post(upf_url, "/sessions", body.model_dump(), request)
+        session = await post(upf_url, "/sessions", body.model_dump(), request)
         return {"smf": NAME, "upf_url": upf_url, **session}
 
 
 elif ROLE == "upf":
     @app.post("/sessions", status_code=201)
-    def upf_session(body: Registration):
+    async def upf_session(body: Registration):
         if body.slice_id != SLICE:
             raise HTTPException(409, "Slice mismatch")
-        session_id = uuid.uuid4().hex
-        with session_lock:
-            sessions[session_id] = body.ue_id
-            if len(sessions) > 4096:
-                sessions.popitem(last=False)
+        session_id = upf.issue(app.state.session_key, body.ue_id, body.slice_id)
         return {**body.model_dump(), "session_id": session_id, "upf": NAME, "upf_pod": POD}
 
     @app.post("/forward")
-    def forward(body: Traffic, request: IncomingRequest):
+    async def upf_forward(body: Traffic, request: IncomingRequest):
         if body.slice_id != SLICE:
             raise HTTPException(409, "Slice mismatch")
-        with session_lock:
-            if sessions.get(body.session_id) != body.ue_id:
-                raise HTTPException(404, "Unknown session. Register again.")
-        digest = b"5g-lab"
-        for _ in range(body.work_iterations):
-            digest = hashlib.sha256(digest).digest()
-        result = post(os.environ["APP_URL"], "/receive", body.model_dump(), request)
-        return {**result, "upf": NAME, "upf_pod": POD, "work_iterations": body.work_iterations}
+        if not upf.valid(app.state.session_key, body.session_id, body.ue_id, body.slice_id):
+            raise HTTPException(404, "Unknown or expired session. Register again.")
+        worker = None
+        if body.work_iterations:
+            if app.state.cpu_jobs >= 64:
+                raise HTTPException(503, "Synthetic CPU queue capacity reached")
+            app.state.cpu_jobs += 1
+            try:
+                worker = await asyncio.get_running_loop().run_in_executor(
+                    app.state.cpu_pool, upf.hash_work, body.work_iterations,
+                )
+            finally:
+                app.state.cpu_jobs -= 1
+        result = await post(os.environ["APP_URL"], "/receive", body.model_dump(), request)
+        return {**result, "upf": NAME, "upf_pod": POD,
+                "work_iterations": body.work_iterations, "worker": worker}
+
+    @app.post("/forward-upload")
+    async def upf_upload(request: IncomingRequest):
+        rejected = {"X-UPF-Pod": POD, "X-UPF-Admitted": "0", "X-Lab-Stage": ROLE}
+        try:
+            headers = upload_headers(request)
+            if headers["X-Slice-ID"] != SLICE or not upf.valid(
+                app.state.session_key, headers["X-Session-ID"], headers["X-UE-ID"], headers["X-Slice-ID"],
+            ):
+                raise HTTPException(401, "Unknown or expired session. Register again.")
+        except HTTPException as error:
+            return JSONResponse({"detail": error.detail}, error.status_code, headers=rejected)
+        return await transfer(request, headers, os.environ["APP_URL"] + "/receive-upload")
 
 
 elif ROLE == "application":
     @app.post("/receive")
-    def receive(body: Traffic, request: IncomingRequest):
+    async def receive(body: Traffic, request: IncomingRequest):
         if body.slice_id != SLICE:
             raise HTTPException(409, "Slice mismatch")
         return {
@@ -148,5 +278,13 @@ elif ROLE == "application":
             "ue_id": body.ue_id, "session_id": body.session_id, "payload": body.payload,
             "request_id": request.state.request_id,
         }
+    @app.post("/receive-upload")
+    async def app_upload(request: IncomingRequest):
+        headers = upload_headers(request)
+        if headers["X-Slice-ID"] != SLICE:
+            raise HTTPException(409, "Slice mismatch")
+        return await transfer(request, headers)
+
+
 else:
     raise RuntimeError(f"Unknown service role: {ROLE}")

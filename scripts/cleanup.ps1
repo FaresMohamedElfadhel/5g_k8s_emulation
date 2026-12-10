@@ -12,6 +12,6 @@ foreach ($ns in $Namespaces) {
             'Delete labeled emulator resources'
         )
     ) {
-        Invoke-Kube -n $ns delete 'deployments,services,configmaps' -l $LabLabel
+        Invoke-Kube -n $ns delete 'deployments,services,configmaps,resourcequotas,roles,rolebindings,serviceaccounts' -l $LabLabel
     }
 }
