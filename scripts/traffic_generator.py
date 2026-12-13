@@ -6,7 +6,6 @@ import errno
 import json
 import math
 import os
-import subprocess
 import sys
 import tempfile
 import time
@@ -18,6 +17,8 @@ from urllib.error import HTTPError
 from urllib.request import ProxyHandler, Request, build_opener
 
 import httpx
+
+from pod_metrics import PodMonitor
 
 
 MIB = 1024 ** 2
@@ -97,7 +98,7 @@ def arguments(argv=None):
     parser.add_argument("--timeout", type=positive_float, default=130, help="Per-upload total timeout in seconds")
     parser.add_argument("--registration-timeout", type=positive_float, default=15)
     parser.add_argument("--output", type=Path, default=Path("results/uploads"))
-    parser.add_argument("--context", help="Sample UPF and App-A CPU/memory via kubectl in this context")
+    parser.add_argument("--context", help="Sample UE, UPF and App-A resources and restarts via kubectl in this context")
     parser.add_argument("--metrics-interval", type=positive_float, default=5)
     args = parser.parse_args(argv)
     args.concurrency = min(args.ues, args.concurrency or (args.ues if args.burst else 100))
@@ -233,41 +234,18 @@ async def workers(count, work, begin=lambda: None):
         gate.set()
 
 
-async def sample_metrics(args, stop, counters, started_at):
-    with (args.output / "pod-metrics.txt").open("w", encoding="utf-8") as log:
-        while not stop.is_set():
-            for namespace, workload in (("slice-a", "upf-a"), ("apps", "app-a")):
-                offset = time.monotonic() - started_at
-                target = f"{offset:.3f}s {namespace}/{workload}"
-                try:
-                    sample = await asyncio.to_thread(
-                        subprocess.run,
-                        ["kubectl", "--context", args.context, "--request-timeout=5s", "-n", namespace,
-                         "top", "pods", "--containers", "-l",
-                         f"app.kubernetes.io/part-of=5g-core-emulator,app.kubernetes.io/name={workload}"],
-                        text=True, capture_output=True, timeout=8, check=False,
-                        creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
-                    )
-                    counters["available" if sample.returncode == 0 and sample.stdout.strip() else "unavailable"] += 1
-                    log.write(f"\n{target} rc={sample.returncode}\n{sample.stdout}{sample.stderr}")
-                except (OSError, subprocess.SubprocessError) as error:
-                    counters["unavailable"] += 1
-                    log.write(f"\n{target} {detail(error)}\n")
-            log.flush()
-            try:
-                await asyncio.wait_for(stop.wait(), timeout=args.metrics_interval)
-            except TimeoutError:
-                pass
-
-
 async def run_uploads(args):
     args.output.mkdir(parents=True, exist_ok=True)
     run_id = uuid.uuid4().hex[:12]
-    stats, failures, registration_failures, metrics = Counter(), Counter(), Counter(), Counter()
+    stats, failures, registration_failures = Counter(), Counter(), Counter()
     by_pod, pod_peaks = Counter(), Counter()
     latencies = Latencies()
     chunk_size = min(args.chunk_size, max(args.sizes_bytes))
     upload_start = next_launch = active = 0
+    started_at = time.monotonic()
+    monitor = PodMonitor(args.context, args.output, started_at) if args.context else None
+    if monitor:
+        await monitor.sample("before")
     setup_start = time.monotonic()
     setup_elapsed = elapsed = 0.0
     interrupted = ""
@@ -400,8 +378,9 @@ async def run_uploads(args):
                 def begin():
                     nonlocal sampler
                     start()
-                    if args.context:
-                        sampler = asyncio.create_task(sample_metrics(args, stop, metrics, upload_start))
+                    if monitor:
+                        monitor.upload_started_utc = time.time()
+                        sampler = asyncio.create_task(monitor.run(stop, args.metrics_interval))
 
                 try:
                     if stats["registered"]:
@@ -409,6 +388,8 @@ async def run_uploads(args):
                 finally:
                     if upload_start:
                         elapsed = time.monotonic() - upload_start
+                        if monitor:
+                            monitor.upload_finished_utc = time.time()
                     stop.set()
                     if sampler is not None:
                         await sampler
@@ -418,6 +399,8 @@ async def run_uploads(args):
     finally:
         if not setup_elapsed and not upload_start:
             setup_elapsed = time.monotonic() - setup_start
+        if monitor:
+            await monitor.finish()
         summary = {
             "run_id": run_id, "ues_configured": args.ues, "upload_concurrency_configured": args.concurrency,
             "upload_size_bytes": args.sizes_bytes[0] if len(args.sizes_bytes) == 1 else None,
@@ -442,8 +425,9 @@ async def run_uploads(args):
             "successful_payload_mbps": round(stats["bytes"] * 8 / 1e6 / elapsed, 3) if elapsed else 0,
             "successful_payload_mib_per_s": round(stats["bytes"] / MIB / elapsed, 3) if elapsed else 0,
             "successful_uploads_per_s": round(stats["successes"] / elapsed, 3) if elapsed else 0,
-            "successful_latency_ms": latencies.summary(), "metrics_samples": dict(metrics),
+            "successful_latency_ms": latencies.summary(), "metrics_samples": dict(monitor.usage) if monitor else {},
             "metrics_requested": bool(args.context), "interrupted": interrupted,
+            "resource_monitoring": monitor.summary() if monitor else None,
             "measurement_limits": [
                 "Admission is a lower bound confirmed by UPF response headers; lost responses may hide admissions.",
                 "Client in-flight includes connection establishment and is not simultaneous CPU use.",

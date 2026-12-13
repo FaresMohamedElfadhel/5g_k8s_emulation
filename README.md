@@ -29,12 +29,12 @@ The deploy script builds one local image and initializes missing Secrets. When u
 
 ## Run binary upload experiments
 
-`upf-burst.py` opens and closes the UE port-forward and samples the UPFs in `slice-a` and App-A in `apps` with `kubectl top`. Give each run its own output directory.
+`upf-burst.py` opens and closes the UE port-forward. It polls container metrics and Pod status for the UE in `core`, each UPF in `slice-a`, and App-A in `apps`. Give each run its own output directory.
 
 ```powershell
 python scripts/upf-burst.py --ues 10 --concurrency 10 --size-mib 1 --burst --output results/one-upf-10
 python scripts/upf-burst.py --ues 100 --concurrency 100 --size-mib 1 --burst --output results/one-upf-100
-python scripts/upf-burst.py --ues 1000 --concurrency 1000 --size-mib 1 --burst --output results/one-upf-1000
+python scripts/upf-burst.py --ues 1000 --concurrency 100 --size-mib 1 --burst --output results/one-upf-1000
 python scripts/upf-burst.py --ues 10000 --concurrency 100 --size-mib 1 --output results/one-upf-10000-ues
 ```
 
@@ -75,7 +75,9 @@ kubectl --context minikube -n apps set env deployment/app-a UPLOAD_MAX_ACTIVE-
 - `summary.json` separates registration and upload timing. It includes attempted uploads, confirmed UPF admissions, HTTP completions, successful uploads and bytes, failure counts, throughput, and average/p50/p95/p99 successful-upload latency. Percentiles are upper estimates from 1 ms or roughly 1% buckets.
 - `uploads.csv` records each upload attempt, response status, elapsed time, observed UPF Pod, confirmed bytes, and failure details. `registration-errors.csv` records setup or ticket refresh failures. A client timeout or connection loss can hide an UPF admission, so the summary reports unknown admissions separately.
 - Peak client in-flight counts include connection setup. Per-Pod peaks are lower bounds from UPF admission snapshots on returned responses. Neither measures CPU parallelism. Successful throughput measures app-confirmed bytes over the upload phase, including pacing, tunnel overhead, and drain time. Expiring tickets are refreshed as needed. Refresh time is outside individual upload latency and can extend the phase.
-- `pod-metrics.txt` records CPU and memory samples or the Metrics API error for each namespace and workload. A short run can finish between samples. App-A, the UE simulator, the traffic generator, the port-forward, and node contention can each limit throughput before a UPF reaches capacity. For larger runs, check App-A and the UE simulator for restarts and `OOMKilled` in their Pod status.
+- `pod-metrics.txt` reports CPU and memory samples or the Metrics API error. `pod-metrics.csv` records per-container usage in millicores and MiB, requests and limits, Pod UID, readiness, restart count, last termination, and the Metrics API timestamp and window. The `before`, `upload`, and `after` rows use elapsed seconds from experiment start.
+- `summary.json` retains its traffic fields and `metrics_samples` counters. The `resource_monitoring` section reports upload-poll peaks, counts of available and unavailable namespace polls, per-Pod peaks and distinct sample timestamps, and observed restarts and OOM terminations. Component peaks sum the containers in a complete poll. A polled value may be cached from an earlier window. The upload bounds in the summary are Unix UTC seconds and let you compare the actual source timestamp with the upload phase. Metrics Server CPU values average a window and memory is a working-set sample. [Kubernetes resource metrics pipeline](https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/)
+- `pod-status.json` and `pod-events.json` preserve Kubernetes status and retained events for observed Pods even when usage metrics are unavailable. Events can predate the run. Check timestamps and Pod UIDs when attributing a failure. The generator, port-forward, UE, UPFs, App-A, and the shared node all contribute to end-to-end results.
 
 ```powershell
 kubectl --context minikube -n apps describe pods -l app.kubernetes.io/name=app-a
@@ -83,6 +85,41 @@ kubectl --context minikube -n core describe pods -l app.kubernetes.io/name=ue
 ```
 
 ## Compare equal-budget UPF configurations
+
+### Run the repeatable matrix
+
+Check that Metrics Server returns real measurements in each namespace before running the benchmark. The runner continues collecting Pod status and events if usage metrics are unavailable.
+
+```powershell
+minikube -p minikube addons enable metrics-server
+kubectl --context minikube -n kube-system rollout status deployment/metrics-server --timeout=180s
+```
+
+To match the benchmark's 15-second collection interval, update the Minikube addon's metric resolution before checking for samples.
+
+```powershell
+$metrics = kubectl --context minikube -n kube-system get deployment metrics-server -o json | ConvertFrom-Json
+$metricsArgs = [string[]]$metrics.spec.template.spec.containers[0].args
+$index = [Array]::FindIndex($metricsArgs, [Predicate[string]]{ param($arg) $arg -like '--metric-resolution=*' })
+if ($index -ge 0 -and $metricsArgs[$index] -ne '--metric-resolution=15s') {
+    $patch = '[{"op":"replace","path":"/spec/template/spec/containers/0/args/' + $index + '","value":"--metric-resolution=15s"}]'
+    New-Item -ItemType Directory -Path results -Force | Out-Null
+    $patchFile = Join-Path (Get-Location) 'results/metrics-resolution-patch.json'
+    [IO.File]::WriteAllText($patchFile, $patch)
+    kubectl --context minikube -n kube-system patch deployment metrics-server --type=json --patch-file $patchFile
+    kubectl --context minikube -n kube-system rollout status deployment/metrics-server --timeout=120s
+}
+kubectl --context minikube -n core top pods --containers
+kubectl --context minikube -n slice-a top pods --containers
+kubectl --context minikube -n apps top pods --containers
+python scripts/upf-capacity.py --context minikube --repeats 3 --output results/capacity-run
+```
+
+The matrix runs 10 UEs at concurrency 10 with 64 KiB each, then 100 at 25 and 100, followed by 1,000 at 100 and 200, each with 1 MiB. The runner explicitly configures each UPF allocation through the authenticated API, checks the real Pod limits and readiness, alternates configuration order by workload, and waits between runs. It polls once a second. The Metrics Server scrape interval controls how often values update. The benchmark used `--metric-resolution=15s`.
+
+`capacity-index.json` records each run, including failures and any stop reason. `configuration.json` records the live Pod allocations and captures `cpu.stat` before and after each run when available. Compare throttling counters only when the container identity is unchanged. The counters span setup, upload, and evidence collection. Pod instability stops escalation. A failed trial without a restart can be repeated at the same settings, with all attempts kept. The runner restores the original UPF allocation on exit.
+
+### Run a manual comparison
 
 Open a second tunnel for the control API.
 
