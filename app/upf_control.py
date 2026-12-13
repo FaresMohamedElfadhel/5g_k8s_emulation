@@ -15,7 +15,6 @@ app = FastAPI(title="UPF control API")
 SA = Path("/var/run/secrets/kubernetes.io/serviceaccount")
 ROOT = "https://kubernetes.default.svc"
 DEPLOYMENT = "/apis/apps/v1/namespaces/slice-a/deployments/upf-a"
-APP_DEPLOYMENT = "/apis/apps/v1/namespaces/slice-a/deployments/app-a"
 QUOTA = "/api/v1/namespaces/slice-a/resourcequotas/upf-budget"
 mutation_lock = Lock()
 
@@ -64,17 +63,10 @@ def limits(value):
     return cpu_m(value["cpu"]), memory_mib(value["memory"])
 
 
-def app_allocation():
-    spec = kube(APP_DEPLOYMENT)["spec"]
-    cpu, memory = limits(spec["template"]["spec"]["containers"][0]["resources"]["limits"])
-    return spec["replicas"] * cpu, spec["replicas"] * memory
-
-
 def ensure_fits(replicas, cpu, memory, quota):
-    app_cpu, app_memory = app_allocation()
-    if (replicas * cpu + app_cpu > cpu_m(quota["limits.cpu"])
-            or replicas * memory + app_memory > memory_mib(quota["limits.memory"])):
-        raise HTTPException(409, "Desired UPF limits plus App-A exceed the slice-a namespace budget")
+    if (replicas * cpu > cpu_m(quota["limits.cpu"])
+            or replicas * memory > memory_mib(quota["limits.memory"])):
+        raise HTTPException(409, "Desired UPF limits exceed the slice-a namespace budget")
 
 
 @app.get("/healthz")
@@ -87,14 +79,12 @@ def status():
     deployment = kube(DEPLOYMENT)
     quota = kube(QUOTA)
     spec = deployment["spec"]
-    app_cpu, app_memory = app_allocation()
     usage = quota.get("status", {}).get("used", {})
     return {
         "namespace": "slice-a", "slice_id": "slice-a", "replicas": spec["replicas"],
         "ready_replicas": deployment.get("status", {}).get("readyReplicas", 0),
         "resources": spec["template"]["spec"]["containers"][0]["resources"],
         "quota_hard": quota["spec"]["hard"], "quota_allocated": usage,
-        "app_a_allocated": {"cpu_m": app_cpu, "memory_mib": app_memory},
     }
 
 

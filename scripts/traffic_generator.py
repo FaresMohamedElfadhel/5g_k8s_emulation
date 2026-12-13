@@ -97,7 +97,7 @@ def arguments(argv=None):
     parser.add_argument("--timeout", type=positive_float, default=130, help="Per-upload total timeout in seconds")
     parser.add_argument("--registration-timeout", type=positive_float, default=15)
     parser.add_argument("--output", type=Path, default=Path("results/uploads"))
-    parser.add_argument("--context", help="Sample slice-a CPU/memory via kubectl in this context")
+    parser.add_argument("--context", help="Sample UPF and App-A CPU/memory via kubectl in this context")
     parser.add_argument("--metrics-interval", type=positive_float, default=5)
     args = parser.parse_args(argv)
     args.concurrency = min(args.ues, args.concurrency or (args.ues if args.burst else 100))
@@ -236,20 +236,23 @@ async def workers(count, work, begin=lambda: None):
 async def sample_metrics(args, stop, counters, started_at):
     with (args.output / "pod-metrics.txt").open("w", encoding="utf-8") as log:
         while not stop.is_set():
-            offset = time.monotonic() - started_at
-            try:
-                sample = await asyncio.to_thread(
-                    subprocess.run,
-                    ["kubectl", "--context", args.context, "--request-timeout=5s", "-n", "slice-a",
-                     "top", "pods", "--containers"],
-                    text=True, capture_output=True, timeout=8, check=False,
-                    creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
-                )
-                counters["available" if sample.returncode == 0 else "unavailable"] += 1
-                log.write(f"\n{offset:.3f}s rc={sample.returncode}\n{sample.stdout}{sample.stderr}")
-            except (OSError, subprocess.SubprocessError) as error:
-                counters["unavailable"] += 1
-                log.write(f"\n{offset:.3f}s {detail(error)}\n")
+            for namespace, workload in (("slice-a", "upf-a"), ("apps", "app-a")):
+                offset = time.monotonic() - started_at
+                target = f"{offset:.3f}s {namespace}/{workload}"
+                try:
+                    sample = await asyncio.to_thread(
+                        subprocess.run,
+                        ["kubectl", "--context", args.context, "--request-timeout=5s", "-n", namespace,
+                         "top", "pods", "--containers", "-l",
+                         f"app.kubernetes.io/part-of=5g-core-emulator,app.kubernetes.io/name={workload}"],
+                        text=True, capture_output=True, timeout=8, check=False,
+                        creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
+                    )
+                    counters["available" if sample.returncode == 0 and sample.stdout.strip() else "unavailable"] += 1
+                    log.write(f"\n{target} rc={sample.returncode}\n{sample.stdout}{sample.stderr}")
+                except (OSError, subprocess.SubprocessError) as error:
+                    counters["unavailable"] += 1
+                    log.write(f"\n{target} {detail(error)}\n")
             log.flush()
             try:
                 await asyncio.wait_for(stop.wait(), timeout=args.metrics_interval)

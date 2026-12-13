@@ -12,7 +12,7 @@ data:
   ROLE: "upf"
   COMPONENT: "upf-a"
   SLICE_ID: "slice-a"
-  APP_URL: "http://app-a.slice-a.svc.cluster.local:8080"
+  APP_URL: "http://app-a.apps.svc.cluster.local:8080"
 ---
 apiVersion: apps/v1
 kind: Deployment

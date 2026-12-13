@@ -26,14 +26,20 @@ function Initialize-LabSecret([string]$Namespace, [string]$Name) {
 Initialize-LabSecret slice-a upf-session-key
 Initialize-LabSecret core upf-control-key
 
-foreach ($name in @('core/amf', 'core/smf', 'core/ue', 'slice-a/app-a', 'slice-a/upf-a', 'core/control')) {
+foreach ($name in @('core/amf', 'core/smf', 'core/ue', 'apps/app-a', 'slice-a/upf-a', 'core/control')) {
     (Get-Content -LiteralPath "$path/$name.yaml" -Raw).Replace('image: 5g-core-emulator:local', "image: $image") |
         kubectl --context $Profile apply -f -
     if ($LASTEXITCODE -ne 0) { throw "Failed to apply $name.yaml." }
 }
 foreach ($ns in $Namespaces) {
     foreach ($deployment in (Invoke-Kube -n $ns get deployment -l $LabLabel -o name)) {
+        if ($ns -eq 'slice-a' -and $deployment -eq 'deployment.apps/app-a') { continue }
         Invoke-Kube -n $ns rollout status $deployment --timeout=180s
     }
 }
+
+# Remove only the previous lab App-A after the new workloads are Ready.
+$appLabel = "$LabLabel,app.kubernetes.io/name=app-a"
+Invoke-Kube -n slice-a delete 'deployment,service' -l $appLabel --field-selector 'metadata.name=app-a' --cascade=foreground
+Invoke-Kube -n slice-a delete configmap -l $appLabel --field-selector 'metadata.name=app-a-config'
 Invoke-Kube get pods -A -l $LabLabel -o wide

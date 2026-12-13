@@ -76,7 +76,7 @@ def network(args):
     traces = {registration["request_id"], traffic["request_id"]}
     targets = [("core", f"deploy/{name}") for name in ("ue", "amf", "smf")]
     targets.extend(("slice-a", f"pod/{name}") for name in sorted({registration["upf_pod"], traffic["upf_pod"]}))
-    targets.append(("slice-a", f"pod/{traffic['application_pod']}"))
+    targets.append(("apps", f"pod/{traffic['application_pod']}"))
     events = []
     for namespace, target in targets:
         logs = kube(args.context, "-n", namespace, "logs", target, "--tail=200").stdout
@@ -120,7 +120,8 @@ def disruption(args):
     check_route(args.port)
     if args.demo == "resources":
         cpu = f"{args.millicores}m"
-        if cpu == before["resources"]["limits"]["cpu"]:
+        expected_cpu = "1" if args.millicores == 1000 else cpu
+        if expected_cpu == before["resources"]["limits"]["cpu"]:
             raise RuntimeError(f"UPF-A already has a {cpu} CPU limit")
         action = ("set", "resources", "deployment/upf-a", "-c", "emulator",
                   f"--limits=cpu={cpu}", f"--requests=cpu={cpu}")
@@ -180,7 +181,7 @@ def disruption(args):
     old_status, old_traffic, old_error = forward(args.port, old_session)
     if old_status != 200 or old_traffic.get("upf_pod") != after["pod"] or fresh["traffic"]["upf_pod"] != after["pod"]:
         raise RuntimeError("Replacement did not exhibit the expected session behavior")
-    if args.demo == "resources" and after["resources"]["limits"]["cpu"] != cpu:
+    if args.demo == "resources" and after["resources"]["limits"]["cpu"] != expected_cpu:
         raise RuntimeError("UPF-A CPU limit did not match the requested value")
     failed = [row for row in samples if not row["ok"]]
     first_new = next((row for row in samples if row["ok"] and row["upf_pod"] == after["pod"]), None)
@@ -192,12 +193,14 @@ def disruption(args):
         "old_session_error": old_error, "fresh_route": fresh,
     })
     if args.demo == "resources":
-        metrics = kube(args.context, "-n", "slice-a", "top", "pod", "-l", UPF_SELECTOR, check=False)
-        if metrics.returncode:
-            print(f"Metrics unavailable: {metrics.stderr.strip()}", flush=True)
-        else:
-            print(metrics.stdout, end="", flush=True)
-            (args.output / "upf-a-metrics.txt").write_text(metrics.stdout, encoding="utf-8")
+        for namespace, workload in (("slice-a", "upf-a"), ("apps", "app-a")):
+            selector = f"{LABEL},app.kubernetes.io/name={workload}"
+            metrics = kube(args.context, "-n", namespace, "top", "pod", "-l", selector, check=False)
+            if metrics.returncode:
+                print(f"Metrics unavailable for {namespace}/{workload}: {metrics.stderr.strip()}", flush=True)
+            else:
+                print(metrics.stdout, end="", flush=True)
+                (args.output / f"{workload}-metrics.txt").write_text(metrics.stdout, encoding="utf-8")
 
 
 def main():
@@ -205,7 +208,7 @@ def main():
     parser.add_argument("demo", choices=("network", "resources", "recovery", "load"))
     parser.add_argument("--context", default="minikube")
     parser.add_argument("--port", type=bounded_integer(1, 65535), default=8080)
-    parser.add_argument("--millicores", type=bounded_integer(100, 800), default=600)
+    parser.add_argument("--millicores", type=bounded_integer(100, 1000), default=600)
     parser.add_argument("--output", type=Path, default=Path("results"))
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
