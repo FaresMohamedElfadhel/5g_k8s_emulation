@@ -18,7 +18,7 @@ from urllib.request import ProxyHandler, Request, build_opener
 
 import httpx
 
-from pod_metrics import PodMonitor
+from pod_metrics import ClientUsage, PodMonitor
 
 
 MIB = 1024 ** 2
@@ -83,6 +83,8 @@ def positive_float(value):
 def arguments(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=bounded_integer(1, 65535), default=8081)
+    parser.add_argument("--registration-base-url", help="UE service base URL used for readiness and registration")
+    parser.add_argument("--upload-url", default="/upload", help="Upload URL or path relative to the UE service")
     parser.add_argument("--ues", type=positive_int, default=100, help="Total distinct UEs")
     parser.add_argument("--concurrency", type=positive_int, help="Active uploads (default 100, or all with --burst)")
     parser.add_argument("--registration-concurrency", type=positive_int, default=32)
@@ -197,7 +199,7 @@ async def upload(client, args, session, chunk, size, request_id):
            "bytes": 0, "failure": "", "detail": ""}
     try:
         async with asyncio.timeout(args.timeout):
-            response = await client.post("/upload", content=payload(), headers={
+            response = await client.post(args.upload_url, content=payload(), headers={
                 "Content-Type": "application/octet-stream", "X-UE-ID": ue_id,
                 "X-Slice-ID": "slice-a", "X-Session-ID": session_id, "X-Request-ID": request_id,
             })
@@ -243,6 +245,9 @@ async def run_uploads(args):
     chunk_size = min(args.chunk_size, max(args.sizes_bytes))
     upload_start = next_launch = active = 0
     started_at = time.monotonic()
+    registration_base = args.registration_base_url or f"http://127.0.0.1:{args.port}"
+    client_usage = ClientUsage(args.output)
+    upload_started_utc = upload_finished_utc = None
     monitor = PodMonitor(args.context, args.output, started_at) if args.context else None
     if monitor:
         await monitor.sample("before")
@@ -266,7 +271,7 @@ async def run_uploads(args):
             results.writeheader()
             ids = iter(range(args.ues))
             async with httpx.AsyncClient(
-                base_url=f"http://127.0.0.1:{args.port}", trust_env=False,
+                base_url=registration_base, trust_env=False,
                 limits=httpx.Limits(max_connections=None, max_keepalive_connections=32),
                 timeout=None,
             ) as client:
@@ -375,11 +380,15 @@ async def run_uploads(args):
 
                 stop = asyncio.Event()
                 sampler = None
+                client_sampler = None
                 def begin():
-                    nonlocal sampler
+                    nonlocal sampler, client_sampler, upload_started_utc
                     start()
+                    upload_started_utc = time.time()
+                    client_usage.start(upload_start)
+                    client_sampler = asyncio.create_task(client_usage.run(stop))
                     if monitor:
-                        monitor.upload_started_utc = time.time()
+                        monitor.upload_started_utc = upload_started_utc
                         sampler = asyncio.create_task(monitor.run(stop, args.metrics_interval))
 
                 try:
@@ -387,10 +396,15 @@ async def run_uploads(args):
                         await workers(min(args.concurrency, stats["registered"]), send, begin)
                 finally:
                     if upload_start:
-                        elapsed = time.monotonic() - upload_start
+                        finished_at = time.monotonic()
+                        elapsed = finished_at - upload_start
+                        upload_finished_utc = time.time()
+                        client_usage.sample(finished_at)
                         if monitor:
-                            monitor.upload_finished_utc = time.time()
+                            monitor.upload_finished_utc = upload_finished_utc
                     stop.set()
+                    if client_sampler is not None:
+                        await client_sampler
                     if sampler is not None:
                         await sampler
     except (Exception, asyncio.CancelledError) as error:
@@ -403,6 +417,10 @@ async def run_uploads(args):
             await monitor.finish()
         summary = {
             "run_id": run_id, "ues_configured": args.ues, "upload_concurrency_configured": args.concurrency,
+            "registration_url": registration_base.rstrip("/") + "/register",
+            "upload_url": str(httpx.URL(registration_base).join(args.upload_url)),
+            "upload_started_utc": upload_started_utc, "upload_finished_utc": upload_finished_utc,
+            "client_usage": client_usage.summary(),
             "upload_size_bytes": args.sizes_bytes[0] if len(args.sizes_bytes) == 1 else None,
             "upload_sizes_bytes": args.sizes_bytes, "chunk_size_bytes": chunk_size,
             "upload_start_rate_limit_per_second": args.rate, "burst_requested": args.burst,
@@ -431,7 +449,7 @@ async def run_uploads(args):
             "measurement_limits": [
                 "Admission is a lower bound confirmed by UPF response headers; lost responses may hide admissions.",
                 "Client in-flight includes connection establishment and is not simultaneous CPU use.",
-                "Upload phase includes the client, port-forward, all three HTTP hops, and any ticket refresh stalls.",
+                "Upload phase covers the selected HTTP upload path and any ticket refresh stalls.",
                 "Latency percentiles are histogram upper estimates, roughly 1 ms or 1% bucket granularity.",
                 "Metrics samples are snapshots; a short burst can finish between samples.",
             ],

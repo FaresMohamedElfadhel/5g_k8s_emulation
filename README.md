@@ -119,6 +119,41 @@ The matrix runs 10 UEs at concurrency 10 with 64 KiB each, then 100 at 25 and 10
 
 `capacity-index.json` records each run, including failures and any stop reason. `configuration.json` records the live Pod allocations and captures `cpu.stat` before and after each run when available. Compare throttling counters only when the container identity is unchanged. The counters span setup, upload, and evidence collection. Pod instability stops escalation. A failed trial without a restart can be repeated at the same settings, with all attempts kept. The runner restores the original UPF allocation on exit.
 
+### Compare Windows and in-cluster uploads
+
+```powershell
+. .\.venv\Scripts\Activate.ps1
+.\scripts\compare-upload-paths.ps1 -Paths windows,direct -Repeats 3 -Output results/upload-path-comparison
+```
+
+The PowerShell script checks the existing lab, builds and loads a local generator image, and runs the same five workloads at both equal-budget UPF allocations. The Windows path keeps the UE port-forward. The direct path creates a Job in `core`. The Job registers through the UE Service and streams binary uploads to `http://upf-a.slice-a.svc.cluster.local:8080/forward-upload`. Registration is outside the timed upload phase in both paths. The runner alternates the order of client paths and creates a fresh artifact directory for each attempt.
+
+The Job requests **500m CPU / 256Mi memory** and has limits of **3 CPU / 1Gi memory**. It uses the project image and the same Python generator as Windows. Its files stay in the container until the runner copies them and deletes that specific Job. `job.log`, `job-manifest.json`, and `job-evidence.json` record the exit marker, configuration, status, and cleanup. The Job uses the shared Minikube node and sits outside the UPF quota.
+
+```powershell
+# One direct smoke run at the single-UPF allocation
+.\scripts\compare-upload-paths.ps1 -Paths direct -Workloads smoke -Configurations one -Repeats 1 -Output results/direct-smoke
+
+# Optional diagnostic, using the same in-cluster client through the UE upload endpoint
+.\scripts\compare-upload-paths.ps1 -Paths via-ue -Workloads D -Repeats 3 -Output results/cluster-via-ue
+
+# Longer direct saturation check after the regular matrix is stable
+.\scripts\compare-upload-paths.ps1 -Paths direct -Workloads S -Repeats 1 -Output results/direct-sustained
+```
+
+Use `-Image <tag>` to reuse a generator image already loaded into Minikube. Workload S uses 3,000 UEs, at most 100 concurrent uploads, and 2 MiB per upload. It is opt-in so the regular matrix stays bounded. The equivalent Python runner accepts repeated `--path`, `--workload`, and `--configuration` options.
+
+To run a custom in-cluster workload at the current UPF allocation, pass the shared generator flags after `--`. Use an image already loaded into the profile. Use `--burst` in place of `--rate` to release the first wave together.
+
+```powershell
+python .\scripts\cluster_generator.py --context minikube --image '5g-core-emulator:generator-local' `
+  --path direct --output results/direct-custom -- --ues 50 --concurrency 10 --size-mib 1 --rate 5
+```
+
+Both paths keep the same request/result fields and add the registration and upload URLs plus the UTC upload boundaries. The in-cluster run also captures the generator Pod in `pod-metrics.csv`. For that path, collector phase `job` includes registration and result collection. The separate `upload_window_usage` summary uses Metrics API source timestamps that end inside the upload window. Averages can include earlier work within the sample window. For short Jobs, the Metrics API may still be waiting for its first sample.
+
+`client-usage.csv` and `summary.json` also record generator-side CPU samples approximately every 250 ms. Peak CPU uses intervals of at least 150 ms. A shorter run reports its whole-upload CPU average, since a brief trailing sample can magnify counter and timing granularity. The Windows samples are process CPU and exclude the port-forward. The Job samples use container cgroup CPU, sampled memory, and throttling counters. The CPU counters support the comparison even when Metrics Server misses a short run. Compare the mean successful throughput for the direct and Windows paths at each matching workload and UPF allocation. The two paths have different client environments.
+
 ### Run a manual comparison
 
 Open a second tunnel for the control API.

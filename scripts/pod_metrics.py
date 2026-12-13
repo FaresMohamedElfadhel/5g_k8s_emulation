@@ -8,6 +8,8 @@ import subprocess
 import time
 from collections import Counter
 from datetime import datetime, timezone
+from itertools import groupby
+from pathlib import Path
 from urllib.parse import urlencode
 
 TARGETS = (("core", "ue"), ("slice-a", "upf-a"), ("apps", "app-a"))
@@ -106,13 +108,15 @@ def peak(target, metric, value):
 
 
 class PodMonitor:
-    def __init__(self, context, output, started_at):
+    def __init__(self, context, output, started_at, *, generator_job=None):
         self.context, self.output, self.started_at = context, output, started_at
+        self.generator_job = generator_job
+        self.targets = TARGETS + ((("core", "load-generator"),) if generator_job else ())
         self.started_utc = time.time()
         self.usage = Counter()
         self.components = {
             component: {"namespace": namespace, "samples": Counter(), "pods": {}}
-            for namespace, component in TARGETS
+            for namespace, component in self.targets
         }
         self.restarts = {}
         self.terminations = {}
@@ -126,7 +130,7 @@ class PodMonitor:
         measured = [row for row in rows if row.get("cpu_m") is not None and row.get("memory_mib") is not None]
         counts = data["samples"]
         counts["available" if measured else "unavailable"] += 1
-        if phase == "upload":
+        if phase in ("upload", "job"):
             self.usage["available" if measured else "unavailable"] += 1
             if measured and len(measured) == len(rows):
                 for metric in ("cpu_m", "memory_mib"):
@@ -157,7 +161,7 @@ class PodMonitor:
                     )}
             if row.get("cpu_m") is not None and row.get("memory_mib") is not None:
                 tracking["samples"] += 1
-                if phase == "upload":
+                if phase in ("upload", "job"):
                     sample_key = uid, container
                     stamp = row.get("metrics_timestamp_utc")
                     if stamp and stamp != self.last_metrics.get(sample_key):
@@ -169,8 +173,10 @@ class PodMonitor:
     async def sample(self, phase):
         elapsed = round(time.monotonic() - self.started_at, 3)
         jobs = []
-        for namespace, component in TARGETS:
+        for namespace, component in self.targets:
             selector = f"{LABEL},app.kubernetes.io/name={component}"
+            if component == "load-generator":
+                selector += f",batch.kubernetes.io/job-name={self.generator_job}"
             metrics_url = f"/apis/metrics.k8s.io/v1beta1/namespaces/{namespace}/pods"
             jobs.extend((
                 fetch(self.context, "-n", namespace, "get", "pods", "-l", selector, "-o", "json"),
@@ -186,7 +192,7 @@ class PodMonitor:
                 writer = csv.DictWriter(csv_file, FIELDS)
                 if not csv_file.tell():
                     writer.writeheader()
-                for index, (namespace, component) in enumerate(TARGETS):
+                for index, (namespace, component) in enumerate(self.targets):
                     (pods, status_error), (metrics, metrics_error) = snapshots[index * 2:index * 2 + 2]
                     try:
                         rows = rows_for(namespace, component, pods, metrics)
@@ -194,7 +200,7 @@ class PodMonitor:
                         self.errors[f"{namespace}/{component} response: {error}"] += 1
                         rows = rows_for(namespace, component, pods, []) if metrics and pods else []
                     self.observe(component, rows, phase)
-                    if phase != "upload":
+                    if phase in ("before", "after"):
                         self.status.setdefault(phase, []).extend(rows)
                     writer.writerows({"elapsed_s": elapsed, "phase": phase, **row} for row in rows)
                     log.write(f"\n{elapsed:.3f}s {namespace}/{component} rc={int(bool(metrics_error))} ({phase})\n")
@@ -210,10 +216,10 @@ class PodMonitor:
         except (OSError, KeyError, TypeError, ValueError, AttributeError) as error:
             self.errors[f"monitor {phase}: {error}"] += 1
 
-    async def run(self, stop, interval):
+    async def run(self, stop, interval, phase="upload"):
         while not stop.is_set():
             started = time.monotonic()
-            await self.sample("upload")
+            await self.sample(phase)
             try:
                 await asyncio.wait_for(stop.wait(), timeout=max(0.01, interval - (time.monotonic() - started)))
             except TimeoutError:
@@ -258,3 +264,96 @@ class PodMonitor:
             "oom_killed_observed": sum(item["last_termination_reason"] == "OOMKilled" for item in terminations),
             "errors": dict(self.errors),
         }
+
+
+def upload_window_usage(path, start, finish):
+    """Use the Metrics API source timestamp rather than the poll's phase."""
+    if start is None or finish is None or not path.exists():
+        return {}
+    components = {}
+    with path.open(encoding="utf-8", newline="") as handle:
+        for _, rows in groupby(csv.DictReader(handle), key=lambda row: row["elapsed_s"]):
+            by_component = {}
+            for row in rows:
+                by_component.setdefault(row["component"], []).append(row)
+            for component, samples in by_component.items():
+                if not all(row["cpu_m"] and row["memory_mib"]
+                           and start <= (timestamp(row["metrics_timestamp_utc"]) or 0) <= finish
+                           for row in samples):
+                    continue
+                peaks = components.setdefault(component, {"polls": 0})
+                peaks["polls"] += 1
+                for metric in ("cpu_m", "memory_mib"):
+                    peak(peaks, f"peak_{metric}", sum(float(row[metric]) for row in samples))
+    return components
+
+
+class ClientUsage:
+    """Sample generator CPU and, for a Job, its Linux memory cgroup."""
+
+    MIN_CPU_WINDOW_SECONDS = 0.15
+
+    def __init__(self, output):
+        self.path = output / "client-usage.csv"
+        self.pod = os.getenv("LOADGEN_POD")
+        self.source = "container_cgroup" if self.pod else "generator_process"
+        self.cgroup = Path("/sys/fs/cgroup")
+        self.started = self.last = None
+        self.peaks = {}
+        self.error = ""
+
+    def counters(self):
+        cpu = {}
+        memory = None
+        if self.pod:
+            cpu = dict((key, int(value)) for key, value in (
+                line.split() for line in (self.cgroup / "cpu.stat").read_text().splitlines()
+            ))
+            memory = int((self.cgroup / "memory.current").read_text()) / MIB
+        return cpu.get("usage_usec", time.process_time() * 1e6), memory, cpu
+
+    def start(self, when):
+        try:
+            self.started = self.last = (when, *self.counters())
+            self.path.write_text("upload_offset_s,cpu_m,memory_mib,nr_throttled\n", encoding="utf-8")
+            peak(self.peaks, "peak_sampled_memory_mib", self.last[2])
+        except (OSError, ValueError) as error:
+            self.error = str(error)
+
+    def sample(self, when):
+        if self.last is None or self.error or when <= self.last[0]:
+            return
+        try:
+            used, memory, cpu = self.counters()
+            window = when - self.last[0]
+            milli = (used - self.last[1]) / window / 1000
+            if window >= self.MIN_CPU_WINDOW_SECONDS:
+                peak(self.peaks, "peak_sampled_cpu_m", milli)
+            peak(self.peaks, "peak_sampled_memory_mib", memory)
+            with self.path.open("a", encoding="utf-8", newline="") as handle:
+                csv.writer(handle).writerow((round(when - self.started[0], 6), round(milli, 6),
+                                            memory, cpu.get("nr_throttled")))
+            self.last = (when, used, memory, cpu)
+        except (OSError, ValueError) as error:
+            self.error = str(error)
+
+    async def run(self, stop):
+        while not stop.is_set():
+            try:
+                await asyncio.wait_for(stop.wait(), timeout=0.25)
+            except TimeoutError:
+                self.sample(time.monotonic())
+
+    def summary(self):
+        result = {"source": self.source, "pod": self.pod, "error": self.error, **self.peaks}
+        if self.last and self.last != self.started:
+            result["average_cpu_m"] = round((self.last[1] - self.started[1])
+                                             / (self.last[0] - self.started[0]) / 1000, 6)
+            result["cpu_peak_basis"] = "samples_at_least_150ms"
+            if "peak_sampled_cpu_m" not in result:
+                result["peak_sampled_cpu_m"] = result["average_cpu_m"]
+                result["cpu_peak_basis"] = "whole_upload_average"
+            result["cpu_stat_delta"] = {
+                key: value - self.started[3][key] for key, value in self.last[3].items() if key in self.started[3]
+            }
+        return result

@@ -2,3 +2,6 @@
 !app/
 !app/*.py
 !requirements.txt
+!scripts/
+!scripts/traffic_generator.py
+!scripts/pod_metrics.py

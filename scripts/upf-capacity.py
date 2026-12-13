@@ -8,8 +8,9 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from cluster_generator import run_job
 from experiment import check_route, kube, port_forward
-from pod_metrics import CPU, MEMORY, TARGETS, quantity
+from pod_metrics import CPU, MEMORY, TARGETS, quantity, upload_window_usage
 from traffic_generator import arguments, bounded_integer, call, failed, positive_float, positive_int, run_uploads
 
 CONFIGS = {
@@ -20,6 +21,7 @@ WORKLOADS = (
     ("smoke", 10, 10, 65536), ("A", 100, 25, 1048576), ("B", 100, 100, 1048576),
     ("C", 1000, 100, 1048576), ("D", 1000, 200, 1048576),
 )
+SUSTAINED = ("S", 3000, 100, 2097152)
 
 
 def write(path, data):
@@ -99,7 +101,7 @@ def wait_for_upf_metrics(context, inventory):
     print("Starting with UPF metrics pending or unavailable. Pod status will still be collected.", flush=True)
 
 
-def workload(args, directory, desired, ues, concurrency, size, fixed):
+def workload(args, directory, path, desired, ues, concurrency, size, fixed):
     directory.mkdir()
     before = verify(args.context, desired)
     for pod in before:
@@ -107,17 +109,35 @@ def workload(args, directory, desired, ues, concurrency, size, fixed):
             raise RuntimeError(f"{pod['component']} resources or image changed during the comparison")
     evidence = {"configuration": desired, "before": before, "cpu_stat_before": cgroups(args.context, before)}
     write(directory / "configuration.json", evidence)
-    options = arguments([
-        "--context", args.context, "--port", str(args.port), "--output", str(directory),
-        "--ues", str(ues), "--concurrency", str(concurrency), "--size-bytes", str(size),
-        "--metrics-interval", "1", "--burst",
-    ])
+    traffic_options = [
+        "--ues", str(ues), "--concurrency", str(concurrency), "--size-bytes", str(size), "--burst",
+    ]
+    job = {}
     try:
-        with port_forward(args.context, args.port, directory):
-            summary = asyncio.run(run_uploads(options))
-    except (RuntimeError, OSError, subprocess.SubprocessError) as error:
+        if path == "windows":
+            options = arguments([
+                "--context", args.context, "--port", str(args.port), "--output", str(directory),
+                "--metrics-interval", "1", *traffic_options,
+            ])
+            with port_forward(args.context, args.port, directory):
+                summary = asyncio.run(run_uploads(options))
+        else:
+            summary, job = asyncio.run(run_job(
+                args.context, args.image, path, directory, traffic_options, args.job_timeout,
+            ))
+    except (RuntimeError, OSError, subprocess.SubprocessError, ValueError) as error:
         evidence["client_error"] = str(error)
         summary = None
+    if summary:
+        summary["path"] = path
+        summary["upload_window_usage"] = upload_window_usage(
+            directory / "pod-metrics.csv", summary.get("upload_started_utc"), summary.get("upload_finished_utc"),
+        )
+        write(directory / "summary.json", summary)
+    if job.get("error"):
+        evidence["client_error"] = job["error"]
+    elif job.get("exit_code") not in (None, 0):
+        evidence["client_error"] = f"Generator exited with status {job['exit_code']}"
     try:
         after = verify(args.context, desired)
     except (RuntimeError, subprocess.SubprocessError) as error:
@@ -130,14 +150,19 @@ def workload(args, directory, desired, ues, concurrency, size, fixed):
         if after_by_uid.get(pod["uid"], {}).get("container_id") != pod["container_id"]
     ]
     write(directory / "configuration.json", evidence)
-    monitoring = (summary.get("resource_monitoring") or {}) if summary else {}
-    unstable = bool(evidence["changed_containers"] or evidence.get("health_error")
+    monitoring = (summary.get("resource_monitoring") or {}) if summary else job.get("resource_monitoring", {})
+    job_failed = bool(job and (job.get("exit_code") != 0 or job.get("error")
+                               or job.get("transfer_errors") or job.get("cleanup", {}).get("exit_code")))
+    job_killed = any(item.get("state", {}).get("terminated", {}).get("reason") == "OOMKilled"
+                     for pod in job.get("pods", []) for item in pod.get("containerStatuses", []))
+    unstable = bool(job_killed or evidence["changed_containers"] or evidence.get("health_error")
                     or monitoring.get("restarts_during_run") or monitoring.get("oom_killed_observed"))
-    success = bool(summary and not failed(summary) and summary["uploads_successful"] == ues and not unstable)
+    success = bool(summary and not failed(summary) and summary["uploads_successful"] == ues and not unstable and not job_failed)
     return {
         "directory": directory.name, "status": "passed" if success else "failed", "unstable": unstable,
         "successful_uploads": summary["uploads_successful"] if summary else 0,
         "detail": evidence.get("health_error") or evidence.get("client_error") or
+        (str(job.get("transfer_errors") or job.get("cleanup")) if job_failed else "") or
         (summary.get("interrupted") if summary else ""),
     }
 
@@ -150,11 +175,24 @@ def main():
     parser.add_argument("--repeats", type=positive_int, default=3)
     parser.add_argument("--settle", type=positive_float, default=5)
     parser.add_argument("--output", type=Path, required=True, help="New directory under results/")
+    parser.add_argument("--path", dest="paths", action="append", choices=("windows", "direct", "via-ue"))
+    parser.add_argument("--workload", dest="selected_workloads", action="append",
+                        choices=tuple(work[0] for work in (*WORKLOADS, SUSTAINED)))
+    parser.add_argument("--configuration", dest="selected_configurations", action="append", choices=tuple(CONFIGS))
+    parser.add_argument("--image", help="Locally loaded image containing the generator scripts")
+    parser.add_argument("--job-timeout", type=positive_int, default=900)
     args = parser.parse_args()
+    args.paths = list(dict.fromkeys(args.paths or ["windows"]))
+    if any(path != "windows" for path in args.paths) and not args.image:
+        parser.error("--image is required for an in-cluster path")
+    workloads = ([work for work in (*WORKLOADS, SUSTAINED) if work[0] in args.selected_workloads]
+                 if args.selected_workloads else WORKLOADS)
+    configurations = [name for name in CONFIGS if not args.selected_configurations or name in args.selected_configurations]
     args.output.mkdir(parents=True)
     control_directory = args.output / "control"
     control_directory.mkdir()
-    actual = {"runs": [], "workloads": WORKLOADS, "configurations": CONFIGS, "repeats": args.repeats}
+    actual = {"runs": [], "workloads": workloads, "configurations": CONFIGS,
+              "repeats": args.repeats, "paths": args.paths}
     index_path = args.output / "capacity-index.json"
     raw = kube(args.context, "-n", "core", "get", "secret", "upf-control-key",
                "-o", "jsonpath={.data.key}").stdout
@@ -176,8 +214,8 @@ def main():
 
         current = original
         try:
-            for index, (test, ues, concurrency, size) in enumerate(WORKLOADS):
-                order = ("one", "two") if index % 2 == 0 else ("two", "one")
+            for index, (test, ues, concurrency, size) in enumerate(workloads):
+                order = configurations if index % 2 == 0 else configurations[::-1]
                 for configuration in order:
                     desired = CONFIGS[configuration]
                     if desired != current:
@@ -187,20 +225,26 @@ def main():
                             check_route(args.port)
                         wait_for_upf_metrics(args.context, verify(args.context, desired))
                         current = desired
-                    passed = 0
+                    passed = {path: 0 for path in args.paths}
                     for attempt in range(1, args.repeats + 3):
-                        time.sleep(args.settle)
-                        directory = args.output / f"{test}-{configuration}-{attempt:02}"
-                        print(f"Starting {directory.name}: {ues} UEs, {concurrency} active, {size} bytes", flush=True)
-                        result = workload(args, directory, desired, ues, concurrency, size, fixed)
-                        actual["runs"].append({"test": test, "configuration": configuration, "attempt": attempt,
-                                               "ues": ues, "concurrency": concurrency, "size_bytes": size, **result})
-                        write(index_path, actual)
-                        print(f"{directory.name}: {result['status']} ({result['successful_uploads']}/{ues})", flush=True)
-                        if result["unstable"]:
-                            raise RuntimeError(f"Stopped escalation after Pod instability in {directory.name}")
-                        passed += result["status"] == "passed"
-                        if passed == args.repeats:
+                        path_order = args.paths if (index + attempt) % 2 else args.paths[::-1]
+                        for path in path_order:
+                            if passed[path] == args.repeats:
+                                continue
+                            time.sleep(args.settle)
+                            suffix = "" if args.paths == ["windows"] else f"-{path}"
+                            directory = args.output / f"{test}-{configuration}{suffix}-{attempt:02}"
+                            print(f"Starting {directory.name}: {ues} UEs, {concurrency} active, {size} bytes", flush=True)
+                            result = workload(args, directory, path, desired, ues, concurrency, size, fixed)
+                            actual["runs"].append({"test": test, "configuration": configuration, "attempt": attempt,
+                                                   "path": path, "ues": ues, "concurrency": concurrency,
+                                                   "size_bytes": size, **result})
+                            write(index_path, actual)
+                            print(f"{directory.name}: {result['status']} ({result['successful_uploads']}/{ues})", flush=True)
+                            if result["unstable"]:
+                                raise RuntimeError(f"Stopped escalation after Pod instability in {directory.name}")
+                            passed[path] += result["status"] == "passed"
+                        if min(passed.values()) == args.repeats:
                             break
                     else:
                         raise RuntimeError(f"Stopped escalation after repeat failures in {test}/{configuration}")

@@ -17,10 +17,10 @@ LABEL = "app.kubernetes.io/part-of=5g-core-emulator"
 UPF_SELECTOR = LABEL + ",app.kubernetes.io/name=upf-a"
 
 
-def kube(context, *args, check=True):
+def kube(context, *args, check=True, input=None):
     return subprocess.run(
         ["kubectl", "--context", context, "--request-timeout=15s", *args],
-        capture_output=True, text=True, check=check, timeout=200,
+        capture_output=True, text=True, check=check, timeout=200, input=input,
     )
 
 
