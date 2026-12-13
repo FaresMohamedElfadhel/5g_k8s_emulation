@@ -154,6 +154,25 @@ Both paths keep the same request/result fields and add the registration and uplo
 
 `client-usage.csv` and `summary.json` also record generator-side CPU samples approximately every 250 ms. Peak CPU uses intervals of at least 150 ms. A shorter run reports its whole-upload CPU average, since a brief trailing sample can magnify counter and timing granularity. The Windows samples are process CPU and exclude the port-forward. The Job samples use container cgroup CPU, sampled memory, and throttling counters. The CPU counters support the comparison even when Metrics Server misses a short run. Compare the mean successful throughput for the direct and Windows paths at each matching workload and UPF allocation. The two paths have different client environments.
 
+### Isolate App-A and measure UPF CPU sensitivity
+
+Use an existing Minikube lab. Run the stages in order. Each run streams a 2 MiB upload from each of 3,000 UEs directly to the UPF Service after registration through the UE.
+
+```powershell
+. .\.venv\Scripts\Activate.ps1
+.\scripts\compare-upload-paths.ps1 -Stage app -Repeats 3 -Output results/app-cpu-study
+.\scripts\compare-upload-paths.ps1 -Stage upf -Repeats 3 -Output results/upf-cpu-study `
+  -HeadroomIndex results/app-cpu-study/study-index.json
+```
+
+Stage 1 alternates App-A limits of 250m, 500m, and 1000m at 100 active uploads. It keeps App-A's CPU request and memory settings and uses one 1000m / 512Mi UPF. The runner records App-A's old and new Pod identities and waits for readiness and settling before starting traffic. Stage 2 uses the same generator image and fixes App-A at a measured headroom allocation. It tests one UPF at 250m, 500m, 750m, and 1000m across active concurrency levels 25, 50, 100, and 200, reversing both orders on even repetitions. The starting App-A and UPF allocations are restored after either stage.
+
+Stage 2 requires an App-A allocation whose successful repeats all had at least 90% cgroup coverage of the upload window, at most 80% mean CPU and sampled memory relative to their limits, and at most 2% of periods throttled. The generator must also show CPU and memory reserve and at most 2% throttled periods. The runner selects the highest tested App-A allocation that met those checks. Each Stage 2 trial records headroom again because its traffic may exercise a different operating point.
+
+The per-run `cgroup-*.jsonl` files preserve the half-second App-A and UPF snapshots. `upload-window.json` reports deltas between samples inside the upload phase and records the measured coverage. It also records successful bytes, failures, UPF admissions, and nearest-rank latency from `uploads.csv`. `pod-metrics.csv` and `node-metrics.jsonl` preserve Metrics API source times and windows. The study index includes individual attempts, successful-run means and sample standard deviations, App-A rollouts, and restoration status. The UPF, App-A, and generator still share the Minikube node.
+
+Use `-RetryIndex` with a restored study's `study-index.json` and a fresh output directory to fill missing successful repeats. After UPF instability, use `-MaxConcurrency` below the recorded unstable level. The runner keeps the original attempts in their original directory and carries forward successful trials at the selected concurrency levels.
+
 ### Run a manual comparison
 
 Open a second tunnel for the control API.

@@ -108,9 +108,10 @@ def peak(target, metric, value):
 
 
 class PodMonitor:
-    def __init__(self, context, output, started_at, *, generator_job=None):
+    def __init__(self, context, output, started_at, *, generator_job=None, node_metrics=False):
         self.context, self.output, self.started_at = context, output, started_at
         self.generator_job = generator_job
+        self.node_metrics = node_metrics
         self.targets = TARGETS + ((("core", "load-generator"),) if generator_job else ())
         self.started_utc = time.time()
         self.usage = Counter()
@@ -182,9 +183,17 @@ class PodMonitor:
                 fetch(self.context, "-n", namespace, "get", "pods", "-l", selector, "-o", "json"),
                 fetch(self.context, "get", "--raw", metrics_url + "?" + urlencode({"labelSelector": selector})),
             ))
+        if self.node_metrics:
+            jobs.append(fetch(self.context, "get", "--raw", "/apis/metrics.k8s.io/v1beta1/nodes"))
         snapshots = await asyncio.gather(*jobs)
         try:
             mode = "w" if phase == "before" else "a"
+            if self.node_metrics:
+                nodes, error = snapshots[-1]
+                with (self.output / "node-metrics.jsonl").open(mode, encoding="utf-8") as handle:
+                    handle.write(json.dumps({
+                        "elapsed_s": elapsed, "phase": phase, "nodes": nodes, "error": error,
+                    }) + "\n")
             with (
                 (self.output / "pod-metrics.csv").open(mode, newline="", encoding="utf-8") as csv_file,
                 (self.output / "pod-metrics.txt").open(mode, encoding="utf-8") as log,

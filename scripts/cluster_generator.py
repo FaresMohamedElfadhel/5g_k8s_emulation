@@ -104,12 +104,12 @@ def copy_artifacts(context, pod, directory):
     return errors
 
 
-async def run_job(context, image, path, directory, workload, timeout):
+async def run_job(context, image, path, directory, workload, timeout, *, study=False):
     job = "upf-load-" + uuid.uuid4().hex[:12]
     manifest = job_manifest(job, image, path, workload, timeout)
     (directory / "job-manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     kube(context, "create", "-f", "-", input=json.dumps(manifest))
-    monitor = PodMonitor(context, directory, time.monotonic(), generator_job=job)
+    monitor = PodMonitor(context, directory, time.monotonic(), generator_job=job, node_metrics=study)
     stop = asyncio.Event()
     task = None
     summary = None
@@ -118,14 +118,14 @@ async def run_job(context, image, path, directory, workload, timeout):
     try:
         pod = await ready_pod(context, job)
         await monitor.sample("before")
-        task = asyncio.create_task(monitor.run(stop, 1, phase="job"))
+        task = asyncio.create_task(monitor.run(stop, 5 if study else 1, phase="job"))
         await asyncio.to_thread(kube, context, "-n", "core", "exec", pod, "--", "touch", "/tmp/capacity-start")
         evidence["exit_code"] = await finish_log(context, pod, directory / "job.log", timeout)
         evidence["transfer_errors"] = await asyncio.to_thread(copy_artifacts, context, pod, directory)
         if "summary.json" not in evidence["transfer_errors"]:
             summary = json.loads((directory / "summary.json").read_text(encoding="utf-8"))
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
-        evidence["error"] = str(error)
+        evidence["error"] = str(error) or type(error).__name__
     finally:
         try:
             stop.set()
