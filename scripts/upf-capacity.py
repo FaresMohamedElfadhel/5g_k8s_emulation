@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
 from pathlib import Path
 
+from arrival_workload import demand_count
 from capacity_evidence import aggregate, generator_headroom, nearest_rank_latency, pod_headroom, sample_cgroups, summarize_cgroup
 from cluster_generator import run_job
 from experiment import check_route, kube, port_forward
@@ -107,7 +108,7 @@ def wait_for_upf_metrics(context, inventory):
     print("Starting with UPF metrics pending or unavailable. Pod status will still be collected.", flush=True)
 
 
-def workload(args, directory, path, desired, ues, concurrency, size, fixed):
+def workload(args, directory, path, desired, ues, concurrency, size, fixed, *, arrival_rate=None):
     directory.mkdir()
     before = verify(args.context, desired)
     for pod in before:
@@ -116,8 +117,16 @@ def workload(args, directory, path, desired, ues, concurrency, size, fixed):
     evidence = {"configuration": desired, "before": before, "cpu_stat_before": cgroups(args.context, before)}
     write(directory / "configuration.json", evidence)
     traffic_options = [
-        "--ues", str(ues), "--concurrency", str(concurrency), "--size-bytes", str(size), "--burst",
+        "--ues", str(ues), "--concurrency", str(concurrency), "--size-bytes", str(size),
     ]
+    if arrival_rate is None:
+        traffic_options.append("--burst")
+    else:
+        traffic_options.extend((
+            "--mode", "arrival", "--rate", str(arrival_rate), "--duration", str(args.arrival_duration),
+            "--max-pending", str(args.arrival_pending), "--sla-ms", str(args.sla_ms),
+            "--timeout", str(args.arrival_timeout),
+        ))
     job = {}
     try:
         if path == "windows":
@@ -129,7 +138,9 @@ def workload(args, directory, path, desired, ues, concurrency, size, fixed):
                 summary = asyncio.run(run_uploads(options))
         else:
             study = bool(getattr(args, "study", None))
-            capture = sample_cgroups(args.context, directory, before, args.job_timeout + 120) if study else nullcontext()
+            capture = sample_cgroups(
+                args.context, directory, before, args.job_timeout + 120, include_ue=arrival_rate is not None,
+            ) if study else nullcontext()
             with capture:
                 summary, job = asyncio.run(run_job(
                     args.context, args.image, path, directory, traffic_options, args.job_timeout, study=study,
@@ -166,7 +177,11 @@ def workload(args, directory, path, desired, ues, concurrency, size, fixed):
                      for pod in job.get("pods", []) for item in pod.get("containerStatuses", []))
     unstable = bool(job_killed or evidence["changed_containers"] or evidence.get("health_error")
                     or monitoring.get("restarts_during_run") or monitoring.get("oom_killed_observed"))
-    success = bool(summary and not failed(summary) and summary["uploads_successful"] == ues and not unstable and not job_failed)
+    accounted = (
+        summary.get("arrival", {}).get("scheduled_demands") == ues if arrival_rate is not None
+        else summary.get("uploads_successful") == ues
+    ) if summary else False
+    success = bool(summary and not failed(summary) and accounted and not unstable and not job_failed)
     return {
         "directory": directory.name, "status": "passed" if success else "failed", "unstable": unstable,
         "successful_uploads": summary["uploads_successful"] if summary else 0,
@@ -184,6 +199,14 @@ def study_plan(stage, repeats):
             for attempt in range(1, repeats + 1)
             for cpu in (UPF_CPU if attempt % 2 else UPF_CPU[::-1])
             for active in (CONCURRENCY if attempt % 2 else CONCURRENCY[::-1])]
+
+
+def arrival_plan(rates, paths, cpus, repeats, concurrency):
+    for rate in rates:
+        for attempt in range(1, repeats + 1):
+            for cpu in cpus if attempt % 2 else cpus[::-1]:
+                for path in paths if attempt % 2 else paths[::-1]:
+                    yield attempt, 1000, cpu, concurrency, path, rate
 
 
 def study_history(file):
@@ -251,7 +274,7 @@ def study_result(directory, result, app_cpu):
     measured = {}
     for pod in cfg["before"]:
         name = pod["pod"]
-        if pod["component"] in ("upf-a", "app-a"):
+        if pod["component"] in ("upf-a", "app-a") or (summary.get("arrival") and pod["component"] == "ue"):
             counters = summarize_cgroup(directory / f"cgroup-{name}.jsonl", start, end)
             measured[name] = {"component": pod["component"], "uid": pod["uid"], **counters}
     downstream = next(record for record in measured.values() if record["component"] == "app-a")
@@ -271,6 +294,21 @@ def study_result(directory, result, app_cpu):
         restarts=(summary.get("resource_monitoring") or {}).get("restarts_during_run"),
         oom=(summary.get("resource_monitoring") or {}).get("oom_killed_observed"),
     )
+    if summary.get("arrival"):
+        csv_path = directory / "uploads.csv"
+        arrival = summary["arrival"]
+        counters = downstream.get("cpu_stat_delta")
+        active_limit = arrival["peak_active"] == summary["upload_concurrency_configured"]
+        pending_limit = arrival["peak_pending"] == arrival["max_pending_configured"]
+        result.update(
+            arrival=arrival, demand_latency_s=nearest_rank_latency(csv_path, "demand_to_completion_ms"),
+            queue_wait_s=nearest_rank_latency(csv_path, "queue_wait_ms", successful_only=False),
+            scheduling_delay_s=nearest_rank_latency(csv_path, "scheduling_delay_ms", successful_only=False),
+            client_concurrency_reached=active_limit, client_pending_limit_reached=pending_limit,
+            generator_constrained=active_limit or pending_limit,
+            client_queue_overflow=arrival["queue_overflow_drops"] > 0,
+            app_throttling_observed=counters["nr_throttled"] > 0 if counters else None,
+        )
     write(directory / "upload-window.json", {"upload_started_utc": start, "upload_finished_utc": end, **result})
     return result
 
@@ -283,8 +321,16 @@ def resource_study(args, state, original, fixed, apply):
         raise RuntimeError("The study requires the 768Mi App-A memory limit and an App-A CPU request at most 250m")
     if (quantity(state["quota_hard"]["limits.cpu"], CPU), quantity(state["quota_hard"]["limits.memory"], MEMORY)) != (1000, 1024):
         raise RuntimeError("The study requires the existing 1 CPU / 1 GiB UPF quota")
+    is_arrival = args.study == "arrival"
     workload_parameters = {"ues": ues, "size_bytes": size, "burst": True}
-    selected = None
+    selected = 1000 if is_arrival else None
+    if is_arrival:
+        workload_parameters = {
+            "mode": "arrival", "rates": args.arrival_rates, "duration_s": args.arrival_duration,
+            "size_bytes": args.arrival_size, "paths": args.paths, "upf_cpu_m": args.arrival_cpus,
+            "max_active": args.arrival_concurrency, "max_pending": args.arrival_pending,
+            "sla_ms": args.sla_ms, "timeout_s": args.arrival_timeout,
+        }
     if args.study == "upf":
         source = json.loads(args.headroom_index.read_text(encoding="utf-8"))
         if source["stage"] != "app" or source["workload"] != workload_parameters or source["image"] != args.image:
@@ -293,7 +339,9 @@ def resource_study(args, state, original, fixed, apply):
         if selected is None:
             raise RuntimeError("Stage 1 did not establish App-A and generator headroom")
     maximum = getattr(args, "max_concurrency", 200)
-    plan = [trial for trial in study_plan(args.study, args.repeats) if args.study == "app" or trial[3] <= maximum]
+    plan = [] if is_arrival else [
+        trial for trial in study_plan(args.study, args.repeats) if args.study == "app" or trial[3] <= maximum
+    ]
     retry_index = getattr(args, "retry_index", None)
     if retry_index:
         previous = study_history(retry_index)
@@ -315,7 +363,7 @@ def resource_study(args, state, original, fixed, apply):
         "retry_of": str(retry_index.resolve()) if retry_index else None, "max_concurrency": maximum if args.study == "upf" else 100,
         "selected_app_cpu_m": selected, "app_rollouts": [], "runs": [], "groups": [],
     }
-    index_path = args.output / "study-index.json"
+    index_path = args.output / ("arrival-index.json" if is_arrival else "study-index.json")
 
     def save():
         pending = index_path.with_suffix(".tmp")
@@ -323,11 +371,16 @@ def resource_study(args, state, original, fixed, apply):
         pending.replace(index_path)
 
     group_fields = ("app_cpu_m",) if args.study == "app" else ("upf_cpu_m", "concurrency")
+    if is_arrival:
+        group_fields = ("arrival_rate", "upf_cpu_m", "path")
+        runs = arrival_plan(args.arrival_rates, args.paths, args.arrival_cpus, args.repeats, args.arrival_concurrency)
+    else:
+        runs = ((*trial, "direct", None) for trial in plan)
     current_upf, current_app = original, old_cpu
     upf_touched = app_touched = False
     save()
     try:
-        for attempt, stage_app_cpu, upf_cpu, concurrency in plan:
+        for attempt, stage_app_cpu, upf_cpu, concurrency, path, rate in runs:
             app_cpu = stage_app_cpu if stage_app_cpu is not None else selected
             desired = {"replicas": 1, "cpu_m": upf_cpu, "memory_mib": 512}
             if desired != current_upf:
@@ -349,18 +402,24 @@ def resource_study(args, state, original, fixed, apply):
             expected_app = app_resources_at(app_start, app_cpu)
             trial_fixed = {**fixed, "app-a": (expected_app, app_image)}
             name = f"app-{app_cpu}-{attempt:02}" if args.study == "app" else f"upf-{upf_cpu}-c{concurrency}-{attempt:02}"
+            if is_arrival:
+                ues, size = demand_count(rate, args.arrival_duration), args.arrival_size
+                name = f"{path}-cpu{upf_cpu}-rate{rate:.12g}-{attempt:02}"
             directory = args.output / name
             print(f"Starting {name}: App-A {app_cpu}m, UPF {upf_cpu}m, {concurrency} active", flush=True)
-            result = workload(args, directory, "direct", desired, ues, concurrency, size, trial_fixed)
+            result = workload(args, directory, path, desired, ues, concurrency, size, trial_fixed, arrival_rate=rate)
             trial = study_result(directory, result, app_cpu)
             index["runs"].append({"app_cpu_m": app_cpu, "upf_cpu_m": upf_cpu, "concurrency": concurrency,
-                                  "attempt": attempt, **trial})
+                                  "attempt": attempt, **({"arrival_rate": rate, "path": path} if is_arrival else {}), **trial})
             index["groups"] = aggregate(index["runs"], group_fields)
             save()
             print(f"{name}: {trial['status']}, {trial['successful_uploads']}/{ues}, "
                   f"{trial['throughput_mib_s']} MiB/s, App-A headroom={trial['app_headroom']}", flush=True)
             if trial["unstable"]:
                 raise RuntimeError(f"Stopped after Pod instability in {name}")
+            if is_arrival and (trial.get("client_queue_overflow") or
+                               trial.get("upload_failures", {}).get("client_resource_exhaustion")):
+                raise RuntimeError(f"Stopped after client queue or resource exhaustion in {name}")
     except BaseException as error:
         index["stop_reason"] = str(error) or type(error).__name__
         raise
@@ -407,14 +466,30 @@ def main():
     parser.add_argument("--configuration", dest="selected_configurations", action="append", choices=tuple(CONFIGS))
     parser.add_argument("--image", help="Locally loaded image containing the generator scripts")
     parser.add_argument("--job-timeout", type=positive_int, default=900)
-    parser.add_argument("--study", choices=("app", "upf"), help="Run the controlled App-A or UPF CPU study")
+    parser.add_argument("--study", choices=("app", "upf", "arrival"), help="Run a controlled capacity or SLA study")
     parser.add_argument("--headroom-index", type=Path, help="Completed App-A study-index.json for the UPF stage")
     parser.add_argument("--retry-index", type=Path, help="Restored study-index.json with unsuccessful trials")
     parser.add_argument("--max-concurrency", type=int, choices=CONCURRENCY, default=200,
                         help="Include UPF study concurrency levels up to this value")
+    parser.add_argument("--arrival-rate", dest="arrival_rates", type=positive_float, action="append")
+    parser.add_argument("--arrival-cpu", dest="arrival_cpus", type=int, choices=(500, 1000), action="append")
+    parser.add_argument("--arrival-duration", type=positive_float, default=60)
+    parser.add_argument("--arrival-size", type=positive_int, default=2 * 1024 ** 2)
+    parser.add_argument("--arrival-concurrency", type=positive_int, default=25)
+    parser.add_argument("--arrival-pending", type=positive_int, default=2048)
+    parser.add_argument("--arrival-timeout", type=positive_float, default=30)
+    parser.add_argument("--sla-ms", type=positive_float, default=2000)
     args = parser.parse_args()
-    if args.study and (not args.image or args.repeats < 3 or (args.study == "upf" and not args.headroom_index)):
-        parser.error("a study requires --image and at least three repeats; --study upf also requires --headroom-index")
+    if args.study and not args.image:
+        parser.error("a study requires --image")
+    if args.study in ("app", "upf") and (args.repeats < 3 or (args.study == "upf" and not args.headroom_index)):
+        parser.error("the App-A and UPF studies require at least three repeats; --study upf also needs --headroom-index")
+    if args.study == "arrival":
+        args.arrival_rates = sorted(set(args.arrival_rates or [25, 50, 75]))
+        args.arrival_cpus = sorted(set(args.arrival_cpus or [500, 1000]))
+        args.paths = args.paths or ["via-ue", "direct"]
+        if args.retry_index or any(path == "windows" for path in args.paths):
+            parser.error("use in-cluster paths for the arrival study and a fresh output directory for each repetition")
     args.paths = list(dict.fromkeys(args.paths or ["windows"]))
     if any(path != "windows" for path in args.paths) and not args.image:
         parser.error("--image is required for an in-cluster path")

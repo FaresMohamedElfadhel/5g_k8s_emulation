@@ -173,6 +173,34 @@ The per-run `cgroup-*.jsonl` files preserve the half-second App-A and UPF snapsh
 
 Use `-RetryIndex` with a restored study's `study-index.json` and a fresh output directory to fill missing successful repeats. After UPF instability, use `-MaxConcurrency` below the recorded unstable level. The runner keeps the original attempts in their original directory and carries forward successful trials at the selected concurrency levels.
 
+### Measure UE arrival and SLA latency
+
+The arrival study runs the generator in a temporary `core` Job. The primary upload route goes through the UE Service. The direct route bypasses UE forwarding for diagnosis. Both register through UE, AMF, SMF, and UPF before the timed phase. This lab emulates parts of a 5G core with HTTP. Generator placement changes the client path and shared resources. The radio access network and full 3GPP protocol stack are outside the model.
+
+```powershell
+. .\.venv\Scripts\Activate.ps1
+.\scripts\compare-upload-paths.ps1 -Stage arrival -Paths via-ue,direct `
+  -ArrivalCpu 500,1000 -ArrivalRates 50,75,95 -ArrivalDuration 60 `
+  -ArrivalSizeMiB 2 -ArrivalConcurrency 25 -ArrivalPending 2048 -ArrivalTimeout 30 `
+  -SlaMs 2000 -Repeats 3 -Output results/arrival-sla-comparison
+```
+
+The script offers the rates in ascending order, alternates the path and CPU order across repeats, and restores App-A and the UPF on exit. During the study it holds App-A at 1000m / 768Mi and UPF memory at 512Mi. It saves an `arrival-index.json` with individual results and group statistics. A Pod restart, OOM kill, client resource error or pending-queue overflow stops escalation and preserves the evidence. Active-slot and pending-limit flags show when the client dispatch cap can affect demand latency. App-A throttling is flagged independently.
+
+For a custom in-cluster run, pass `--mode arrival --rate 40 --duration 60 --concurrency 25 --max-pending 256 --sla-ms 2000` after the generator's `--` separator. The shared generator also accepts these flags over the Windows port-forward. It registers one distinct UE per planned demand. If `--ues` is supplied, it must cover that demand count. Existing closed-loop runs keep their launch behavior and CSV headers. In closed-loop mode, `--rate` is a dispatch cap and historical `latency_ms` is the upload operation from dispatch.
+
+Arrival-mode demands have fixed offsets `i / rate` in `[0, duration)`, independent of earlier responses. The monotonic clock records when the producer handles each demand, when a worker starts the HTTP upload, and when a successful response is validated.
+
+| Field | Boundary |
+|---|---|
+| `scheduling_delay_ms` | Planned arrival to actual scheduling by the client. |
+| `queue_wait_ms` | Planned arrival to HTTP dispatch. This includes scheduling delay and any pending client wait. |
+| `latency_ms` and `upload_latency_ms` | Dispatch to validated upload success in arrival mode. |
+| `demand_to_completion_ms` | Planned arrival to validated success. |
+| `outcome_offset_ms` | When the client recorded the outcome, including rejection, timeout, or a local drop. |
+
+The example SLA is satisfied by a validated success at or before its planned arrival plus 2,000 ms. A late success, upload error, missing ticket or queue drop counts against the denominator of all planned demands. Unsuccessful rows keep their observed outcome and leave completion latency blank. A bounded FIFO stores pending demand metadata, and the active workers stream chunks with backpressure. The queue depth and active count at each arrival are in the CSV. The summary gives actual arrival, dispatch and completion rates inside the offered window and goodput across the entire window plus drain. Timing distributions use bounded histograms in the generator. The study index calculates exact nearest-rank percentiles from the CSV. UPF admission peaks come from UPF response headers. The client queue is measured before dispatch.
+
 ### Run a manual comparison
 
 Open a second tunnel for the control API.

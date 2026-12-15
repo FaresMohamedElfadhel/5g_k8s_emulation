@@ -29,11 +29,11 @@ while time.monotonic() < deadline:
 
 
 @contextmanager
-def sample_cgroups(context, directory, inventory, timeout):
+def sample_cgroups(context, directory, inventory, timeout, *, include_ue=False):
     """Stream timestamped samples using one exec session per measured service Pod."""
     with ExitStack() as stack:
         for pod in inventory:
-            if pod["component"] not in ("upf-a", "app-a"):
+            if pod["component"] not in ("upf-a", "app-a") and not (include_ue and pod["component"] == "ue"):
                 continue
             name = pod["pod"]
             output = stack.enter_context((directory / f"cgroup-{name}.jsonl").open("wb"))
@@ -85,12 +85,13 @@ def summarize_cgroup(file, start, finish):
     }
 
 
-def nearest_rank_latency(file):
+def nearest_rank_latency(file, field="latency_ms", *, successful_only=True):
     if not file.exists():
         return {}
     with file.open(encoding="utf-8", newline="") as handle:
-        times = sorted(float(row["latency_ms"]) / 1000 for row in csv.DictReader(handle)
-                       if not row["failure"] and row["bytes"] and int(row["bytes"]) > 0)
+        times = sorted(float(row[field]) / 1000 for row in csv.DictReader(handle)
+                       if row.get(field) and (not successful_only or
+                                               (not row["failure"] and row["bytes"] and int(row["bytes"]) > 0)))
     return {f"p{p}": times[math.ceil(p * len(times) / 100) - 1] for p in (50, 95, 99)} if times else {}
 
 
@@ -126,12 +127,23 @@ def aggregate(runs, fields):
         passed = [row for row in rows if row["status"] == "passed"]
         throughputs = [row["throughput_mib_s"] for row in passed]
         latencies = [row["latency_s"]["p95"] for row in passed if "p95" in row["latency_s"]]
-        output.append({
+        summary = {
             **dict(zip(fields, key)), "attempts": len(rows), "passed": len(passed),
             "mean_throughput_mib_s": statistics.mean(throughputs) if throughputs else None,
             "sd_throughput_mib_s": statistics.stdev(throughputs) if len(throughputs) > 1 else None,
             "mean_p95_s": statistics.mean(latencies) if latencies else None,
             "sd_p95_s": statistics.stdev(latencies) if len(latencies) > 1 else None,
             "runs_with_headroom": sum(row["app_headroom"] and row["generator_headroom"] for row in passed),
-        })
+        }
+        arrivals = [row for row in passed if row.get("arrival")]
+        if arrivals:
+            for label, values in (
+                ("demand_p95_s", [row["demand_latency_s"]["p95"] for row in arrivals if row["demand_latency_s"]]),
+                ("sla_success_pct", [row["arrival"]["sla_success_pct"] for row in arrivals]),
+            ):
+                summary["mean_" + label] = statistics.mean(values) if values else None
+                summary["sd_" + label] = statistics.stdev(values) if len(values) > 1 else None
+            for field in ("scheduled_demands", "dispatched_demands", "successful_demands", "unserved_demands", "sla_met_demands"):
+                summary[field] = sum(row["arrival"][field] for row in arrivals)
+        output.append(summary)
     return output

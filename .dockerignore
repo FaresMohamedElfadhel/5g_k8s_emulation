@@ -4,4 +4,5 @@
 !requirements.txt
 !scripts/
 !scripts/traffic_generator.py
+!scripts/arrival_workload.py
 !scripts/pod_metrics.py

@@ -1,4 +1,4 @@
-"""Stream one binary upload per distinct UE through the local UE port-forward."""
+"""Register UEs and stream binary uploads with closed-loop or scheduled arrivals."""
 import argparse
 import asyncio
 import csv
@@ -6,18 +6,20 @@ import errno
 import json
 import math
 import os
+import sqlite3
 import sys
 import tempfile
 import time
 import uuid
 from collections import Counter
-from contextlib import nullcontext
+from contextlib import closing, nullcontext
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import ProxyHandler, Request, build_opener
 
 import httpx
 
+from arrival_workload import ARRIVAL_FIELDS, ArrivalRun, demand_count
 from pod_metrics import ClientUsage, PodMonitor
 
 
@@ -85,7 +87,9 @@ def arguments(argv=None):
     parser.add_argument("--port", type=bounded_integer(1, 65535), default=8081)
     parser.add_argument("--registration-base-url", help="UE service base URL used for readiness and registration")
     parser.add_argument("--upload-url", default="/upload", help="Upload URL or path relative to the UE service")
-    parser.add_argument("--ues", type=positive_int, default=100, help="Total distinct UEs")
+    parser.add_argument("--mode", choices=("closed-loop", "arrival"), default="closed-loop")
+    parser.add_argument("--ues", type=positive_int,
+                        help="Distinct UE population (default 100, or the planned demand count in arrival mode)")
     parser.add_argument("--concurrency", type=positive_int, help="Active uploads (default 100, or all with --burst)")
     parser.add_argument("--registration-concurrency", type=positive_int, default=32)
     sizes = parser.add_mutually_exclusive_group()
@@ -93,9 +97,12 @@ def arguments(argv=None):
                        help="MiB per UE (default 1). Repeat to cycle through sizes.")
     sizes.add_argument("--size-bytes", type=positive_int)
     pacing = parser.add_mutually_exclusive_group()
-    pacing.add_argument("--rate", type=positive_float, help="Maximum scheduled starts per second")
+    pacing.add_argument("--rate", type=positive_float,
+                        help="Closed-loop launch cap or arrival-mode offered demands per second")
     pacing.add_argument("--burst", action="store_true", help="Release the first wave together")
-    parser.add_argument("--duration", type=positive_float, help="Upload launch window in seconds, then drain")
+    parser.add_argument("--duration", type=positive_float, help="Launch or offered arrival window in seconds, then drain")
+    parser.add_argument("--max-pending", type=positive_int, default=256, help="Arrival-mode client queue limit")
+    parser.add_argument("--sla-ms", type=positive_float, default=2000, help="Arrival-mode SLA from planned demand time")
     parser.add_argument("--chunk-size", type=positive_int, default=64 * 1024, help="Chunk size in bytes")
     parser.add_argument("--timeout", type=positive_float, default=130, help="Per-upload total timeout in seconds")
     parser.add_argument("--registration-timeout", type=positive_float, default=15)
@@ -103,8 +110,19 @@ def arguments(argv=None):
     parser.add_argument("--context", help="Sample UE, UPF and App-A resources and restarts via kubectl in this context")
     parser.add_argument("--metrics-interval", type=positive_float, default=5)
     args = parser.parse_args(argv)
-    args.concurrency = min(args.ues, args.concurrency or (args.ues if args.burst else 100))
-    args.registration_concurrency = min(args.ues, args.registration_concurrency)
+    if args.mode == "arrival":
+        if args.rate is None or args.duration is None:
+            parser.error("arrival mode requires --rate and --duration")
+        args.planned_demands = demand_count(args.rate, args.duration)
+        args.ues = args.ues or args.planned_demands
+        if args.ues < args.planned_demands:
+            parser.error("--ues must cover all planned arrivals, with one upload demand per selected UE")
+        selected = args.planned_demands
+    else:
+        args.ues = args.ues or 100
+        selected = args.ues
+    args.concurrency = min(selected, args.concurrency or (selected if args.burst else 100))
+    args.registration_concurrency = min(selected, args.registration_concurrency)
     try:
         args.sizes_bytes = ([args.size_bytes] if args.size_bytes
                             else [int(size * MIB) for size in (args.size_mib or [1])])
@@ -248,6 +266,9 @@ async def run_uploads(args):
     registration_base = args.registration_base_url or f"http://127.0.0.1:{args.port}"
     client_usage = ClientUsage(args.output)
     upload_started_utc = upload_finished_utc = None
+    arrival = None
+    arrival_mode = args.mode == "arrival"
+    selected_ues = args.planned_demands if arrival_mode else args.ues
     monitor = PodMonitor(args.context, args.output, started_at) if args.context else None
     if monitor:
         await monitor.sample("before")
@@ -258,18 +279,22 @@ async def run_uploads(args):
     try:
         with (
             tempfile.TemporaryFile(mode="w+t", newline="", encoding="utf-8", dir=args.output) as spool,
+            (closing(sqlite3.connect("")) if arrival_mode else nullcontext()) as tickets,
             (args.output / "registration-errors.csv").open("w", newline="", encoding="utf-8") as errors,
             (args.output / "uploads.csv").open("w", newline="", encoding="utf-8") as rows,
         ):
             sessions = csv.writer(spool)
+            if tickets:
+                tickets.execute("CREATE TABLE sessions (position INTEGER PRIMARY KEY, ticket TEXT, expiry INTEGER)")
             rejected = csv.writer(errors)
             rejected.writerow(("ue_id", "phase", "failure", "detail"))
-            results = csv.DictWriter(rows, fieldnames=(
+            fields = (
                 "ue_id", "request_id", "started_offset_ms", "latency_ms", "status", "admission",
                 "upf_pod", "upf_active", "requested_bytes", "bytes", "failure", "detail",
-            ))
+            )
+            results = csv.DictWriter(rows, fieldnames=fields + (ARRIVAL_FIELDS if arrival_mode else ()))
             results.writeheader()
-            ids = iter(range(args.ues))
+            ids = iter(range(selected_ues))
             async with httpx.AsyncClient(
                 base_url=registration_base, trust_env=False,
                 limits=httpx.Limits(max_connections=None, max_keepalive_connections=32),
@@ -286,7 +311,10 @@ async def run_uploads(args):
                         stats["registration_attempts"] += 1
                         session, error, message = await ticket(client, args, ue_id)
                         if session:
-                            sessions.writerow((index, *session))
+                            if tickets:
+                                tickets.execute("INSERT INTO sessions VALUES (?, ?, ?)", (index, session[1], session[2]))
+                            else:
+                                sessions.writerow((index, *session))
                             stats["registered"] += 1
                         else:
                             rejected.writerow((ue_id, "setup", error, message))
@@ -295,6 +323,8 @@ async def run_uploads(args):
                             print(f"Registration started for {index + 1:,} UEs", file=sys.stderr, flush=True)
 
                 await workers(args.registration_concurrency, setup)
+                if tickets:
+                    tickets.commit()
                 setup_elapsed = time.monotonic() - setup_start
                 spool.seek(0)
                 registered = csv.reader(spool)
@@ -320,6 +350,35 @@ async def run_uploads(args):
                         registration_failures[error] += 1
                         rejected.writerow((session[0], "refresh", error, message))
                     return renewed
+
+                def record_response(row, latency):
+                    stats["finished"] += 1
+                    stats["http_responses"] += row["status"] != 0
+                    stats[row["admission"]] += 1
+                    if row["failure"]:
+                        failures[row["failure"]] += 1
+                    else:
+                        stats["successes"] += 1
+                        stats["bytes"] += row["bytes"]
+                        latencies.add(latency)
+                        by_pod[row["upf_pod"]] += 1
+                    if row["upf_pod"]:
+                        pod = row["upf_pod"]
+                        pod_peaks[pod] = max(pod_peaks[pod], row["upf_active"])
+
+                def lookup(index):
+                    session = tickets.execute("SELECT ticket, expiry FROM sessions WHERE position = ?", (index,)).fetchone()
+                    return (f"ue-{run_id}-{index + 1}", *session) if session else None
+
+                def record_arrival(row, latency):
+                    if row["dispatch_started_offset_ms"] is not None:
+                        stats["attempted"] += 1
+                        if row["outcome"] != "upload_interrupted":
+                            record_response(row, latency)
+                    results.writerow(row)
+
+                async def send_arrival(session, size, request_id):
+                    return await upload(client, args, session, chunk, size, request_id)
 
                 async def send():
                     nonlocal active, next_launch
@@ -357,19 +416,7 @@ async def run_uploads(args):
                         finally:
                             active -= 1
                         latency = time.monotonic() - sent
-                        stats["finished"] += 1
-                        stats["http_responses"] += row["status"] != 0
-                        stats[row["admission"]] += 1
-                        if row["failure"]:
-                            failures[row["failure"]] += 1
-                        else:
-                            stats["successes"] += 1
-                            stats["bytes"] += row["bytes"]
-                            latencies.add(latency)
-                            by_pod[row["upf_pod"]] += 1
-                        if row["upf_pod"]:
-                            pod = row["upf_pod"]
-                            pod_peaks[pod] = max(pod_peaks[pod], row["upf_active"])
+                        record_response(row, latency)
                         results.writerow({
                             "ue_id": ue_id, "request_id": request_id,
                             "started_offset_ms": round(1000 * (sent - upload_start), 3),
@@ -392,7 +439,11 @@ async def run_uploads(args):
                         sampler = asyncio.create_task(monitor.run(stop, args.metrics_interval))
 
                 try:
-                    if stats["registered"]:
+                    if arrival_mode:
+                        begin()
+                        arrival = ArrivalRun(args, upload_start, run_id, lookup, send_arrival, record_arrival, Latencies)
+                        await arrival.run()
+                    elif stats["registered"]:
                         await workers(min(args.concurrency, stats["registered"]), send, begin)
                 finally:
                     if upload_start:
@@ -417,27 +468,29 @@ async def run_uploads(args):
             await monitor.finish()
         summary = {
             "run_id": run_id, "ues_configured": args.ues, "upload_concurrency_configured": args.concurrency,
+            "workload_mode": args.mode,
             "registration_url": registration_base.rstrip("/") + "/register",
             "upload_url": str(httpx.URL(registration_base).join(args.upload_url)),
             "upload_started_utc": upload_started_utc, "upload_finished_utc": upload_finished_utc,
             "client_usage": client_usage.summary(),
             "upload_size_bytes": args.sizes_bytes[0] if len(args.sizes_bytes) == 1 else None,
             "upload_sizes_bytes": args.sizes_bytes, "chunk_size_bytes": chunk_size,
-            "upload_start_rate_limit_per_second": args.rate, "burst_requested": args.burst,
+            "upload_start_rate_limit_per_second": None if arrival_mode else args.rate, "burst_requested": args.burst,
             "launch_window_seconds": args.duration, "per_upload_timeout_seconds": args.timeout,
             "registration_concurrency": args.registration_concurrency,
             "registration_attempted": stats["registration_attempts"], "registered": stats["registered"],
             "registration_seconds": round(setup_elapsed, 3), "registration_failures": dict(registration_failures),
             "ticket_refresh_attempts": stats["refresh_attempts"], "ticket_refresh_failed": stats["refresh_failed"],
             "ticket_refresh_wall_seconds_sum": round(stats["refresh_wall_ns_sum"] / 1e9, 3),
-            "uploads_attempted": stats["attempted"], "uploads_not_attempted": args.ues - stats["attempted"],
+            "uploads_attempted": stats["attempted"], "uploads_not_attempted": selected_ues - stats["attempted"],
             "registered_without_upload_attempt": stats["registered"] - stats["attempted"],
             "uploads_admitted_confirmed": stats["admitted"], "uploads_rejected_confirmed": stats["rejected"],
             "uploads_admission_unknown": stats["attempted"] - stats["admitted"] - stats["rejected"],
             "uploads_completed": stats["http_responses"], "uploads_with_recorded_outcome": stats["finished"],
             "uploads_successful": stats["successes"], "uploads_failed": stats["attempted"] - stats["successes"],
             "upload_failures": dict(failures), "uploads_interrupted": stats["attempted"] - stats["finished"],
-            "peak_client_uploads_in_flight": stats["peak_in_flight"], "peak_upf_admission_snapshot": dict(pod_peaks),
+            "peak_client_uploads_in_flight": arrival.counts["peak_active"] if arrival else stats["peak_in_flight"],
+            "peak_upf_admission_snapshot": dict(pod_peaks),
             "successful_uploads_by_upf_pod": dict(by_pod), "successful_bytes": stats["bytes"],
             "upload_phase_seconds": round(elapsed, 3),
             "successful_payload_mbps": round(stats["bytes"] * 8 / 1e6 / elapsed, 3) if elapsed else 0,
@@ -454,12 +507,19 @@ async def run_uploads(args):
                 "Metrics samples are snapshots; a short burst can finish between samples.",
             ],
         }
+        if arrival:
+            summary["arrival"] = arrival.summary()
+            summary["arrival"]["successful_completions_per_s_through_drain"] = summary["successful_uploads_per_s"]
+            summary["arrival"]["successful_payload_mib_per_s_through_drain"] = summary["successful_payload_mib_per_s"]
         (args.output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(summary), flush=True)
     return summary
 
 
 def failed(summary):
+    if summary.get("workload_mode") == "arrival":
+        arrival = summary.get("arrival")
+        return bool(summary["interrupted"] or not arrival or arrival["recorded_outcomes"] != arrival["scheduled_demands"])
     return bool(summary["uploads_failed"] or summary["registration_failures"] or summary["interrupted"])
 
 
