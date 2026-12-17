@@ -1,0 +1,1 @@
+ue_id,request_id,started_offset_ms,latency_ms,status,admission,upf_pod,upf_active,requested_bytes,bytes,failure,detail

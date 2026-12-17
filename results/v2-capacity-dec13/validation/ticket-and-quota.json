@@ -1,0 +1,172 @@
+{
+  "clock": {
+    "pod_minus_host_midpoint_seconds": 0.08857440948486328,
+    "exec_round_trip_seconds": 0.19449496269226074
+  },
+  "action": {
+    "replicas": 2,
+    "cpu_m": 500,
+    "memory_mib": 256,
+    "generation": 9
+  },
+  "same_ticket_binary_uploads": [
+    [
+      200,
+      "upf-a-7ccdb845cb-49cvs",
+      {
+        "application": "app-a",
+        "application_pod": "app-a-7566df8648-4jjbc",
+        "bytes_received": 1048576,
+        "request_id": "b626744878134525b5ed5498d55c5756",
+        "ue_id": "post-matrix-ticket"
+      }
+    ],
+    [
+      200,
+      "upf-a-7ccdb845cb-rz25g",
+      {
+        "application": "app-a",
+        "application_pod": "app-a-7566df8648-4jjbc",
+        "bytes_received": 1048576,
+        "request_id": "3b9cdd3025214d188ddad20bb33c6d02",
+        "ue_id": "post-matrix-ticket"
+      }
+    ]
+  ],
+  "cpu_api_denial": {
+    "http": 409,
+    "error": {
+      "detail": "Desired UPF limits exceed the slice-a namespace budget"
+    }
+  },
+  "memory_api_denial": {
+    "http": 409,
+    "error": {
+      "detail": "Desired UPF limits exceed the slice-a namespace budget"
+    }
+  },
+  "kubernetes_quota_denial": "Error from server (Forbidden): error when creating \"STDIN\": pods \"capacity-quota-validation\" is forbidden: exceeded quota: upf-budget, requested: limits.cpu=500m, used: limits.cpu=1, limited: limits.cpu=1",
+  "unauthenticated_status": 401,
+  "restored": {
+    "namespace": "slice-a",
+    "slice_id": "slice-a",
+    "replicas": 1,
+    "ready_replicas": 1,
+    "resources": {
+      "limits": {
+        "cpu": "800m",
+        "memory": "512Mi"
+      },
+      "requests": {
+        "cpu": "800m",
+        "memory": "512Mi"
+      }
+    },
+    "quota_hard": {
+      "limits.cpu": "1",
+      "limits.memory": "1Gi"
+    },
+    "quota_allocated": {
+      "limits.cpu": "800m",
+      "limits.memory": "512Mi"
+    }
+  },
+  "inventory": [
+    {
+      "namespace": "core",
+      "deployment": "amf",
+      "ready": 1,
+      "desired": 1,
+      "resources": {
+        "limits": {
+          "cpu": "250m",
+          "memory": "128Mi"
+        },
+        "requests": {
+          "cpu": "25m",
+          "memory": "48Mi"
+        }
+      }
+    },
+    {
+      "namespace": "core",
+      "deployment": "smf",
+      "ready": 1,
+      "desired": 1,
+      "resources": {
+        "limits": {
+          "cpu": "250m",
+          "memory": "128Mi"
+        },
+        "requests": {
+          "cpu": "25m",
+          "memory": "48Mi"
+        }
+      }
+    },
+    {
+      "namespace": "core",
+      "deployment": "ue",
+      "ready": 1,
+      "desired": 1,
+      "resources": {
+        "limits": {
+          "cpu": "2",
+          "memory": "768Mi"
+        },
+        "requests": {
+          "cpu": "25m",
+          "memory": "48Mi"
+        }
+      }
+    },
+    {
+      "namespace": "core",
+      "deployment": "upf-control",
+      "ready": 1,
+      "desired": 1,
+      "resources": {
+        "limits": {
+          "cpu": "250m",
+          "memory": "128Mi"
+        },
+        "requests": {
+          "cpu": "25m",
+          "memory": "48Mi"
+        }
+      }
+    },
+    {
+      "namespace": "slice-a",
+      "deployment": "upf-a",
+      "ready": 1,
+      "desired": 1,
+      "resources": {
+        "limits": {
+          "cpu": "800m",
+          "memory": "512Mi"
+        },
+        "requests": {
+          "cpu": "800m",
+          "memory": "512Mi"
+        }
+      }
+    },
+    {
+      "namespace": "apps",
+      "deployment": "app-a",
+      "ready": 1,
+      "desired": 1,
+      "resources": {
+        "limits": {
+          "cpu": "500m",
+          "memory": "768Mi"
+        },
+        "requests": {
+          "cpu": "250m",
+          "memory": "256Mi"
+        }
+      }
+    }
+  ]
+}

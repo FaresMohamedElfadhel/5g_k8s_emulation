@@ -1,0 +1,3 @@
+E1213 19:09:37.978947   24900 v2.go:168] "Copying stderr failed" err="next reader: read tcp 127.0.0.1:62066->127.0.0.1:54964: i/o timeout"
+E1213 19:09:37.989901   24900 v2.go:151] "Copying stdout failed" err="next reader: read tcp 127.0.0.1:62066->127.0.0.1:54964: i/o timeout"
+error: error reading from error stream: next reader: read tcp 127.0.0.1:62066->127.0.0.1:54964: i/o timeout

@@ -1,0 +1,189 @@
+{
+  "upload_started_utc": 1797457586.105139,
+  "upload_finished_utc": 1797457598.105889,
+  "directory": "pilot-via-ue-cpu500-rate75-c25-01",
+  "status": "passed",
+  "unstable": false,
+  "restarts": 0,
+  "oom": 0,
+  "successful_uploads": 900,
+  "detail": "",
+  "throughput_mib_s": 149.991,
+  "latency_s": {
+    "p50": 0.011026999999999999,
+    "p95": 0.35033,
+    "p99": 0.392789
+  },
+  "successful_bytes": 1887436800,
+  "upload_seconds": 12.001,
+  "admitted": 900,
+  "peak_concurrency": 25,
+  "serving_pods": {
+    "upf-a-5cb7fdbc88-67f7l": 900
+  },
+  "admission_peaks": {
+    "upf-a-5cb7fdbc88-67f7l": 25
+  },
+  "upload_failures": {},
+  "registration_failures": {},
+  "upload_cgroups": {
+    "ue-7f45f76b57-2w9cl": {
+      "component": "ue",
+      "uid": "c1224ce3-bb81-4840-bdee-1384c5bd3ae8",
+      "start_utc": 1797457586.5081115,
+      "end_utc": 1797457598.0162928,
+      "sample_seconds": 11.50818153,
+      "samples": 24,
+      "coverage": 0.9589551876184319,
+      "mean_cpu_m": 484.61722518553285,
+      "peak_memory_mib": 369.1328125,
+      "cpu_stat_delta": {
+        "usage_usec": 5577063,
+        "nr_periods": 115,
+        "nr_throttled": 0,
+        "throttled_usec": 0
+      },
+      "throttled_fraction": 0.0
+    },
+    "upf-a-5cb7fdbc88-67f7l": {
+      "component": "upf-a",
+      "uid": "83908166-04e9-4aa9-bb5a-893871d53d8c",
+      "start_utc": 1797457586.5272686,
+      "end_utc": 1797457598.035538,
+      "sample_seconds": 11.508269332,
+      "samples": 24,
+      "coverage": 0.9589625039944522,
+      "mean_cpu_m": 455.66695119123233,
+      "peak_memory_mib": 90.95703125,
+      "cpu_stat_delta": {
+        "usage_usec": 5243938,
+        "nr_periods": 115,
+        "nr_throttled": 48,
+        "throttled_usec": 1338831
+      },
+      "throttled_fraction": 0.41739130434782606
+    },
+    "app-a-69b75c5d4c-nfj7b": {
+      "component": "app-a",
+      "uid": "adaa9b77-9cb9-4782-b36d-83c438a16a9a",
+      "start_utc": 1797457586.5282934,
+      "end_utc": 1797457598.035729,
+      "sample_seconds": 11.507435694,
+      "samples": 24,
+      "coverage": 0.9588930385030875,
+      "mean_cpu_m": 285.5375504477705,
+      "peak_memory_mib": 129.890625,
+      "cpu_stat_delta": {
+        "usage_usec": 3285805,
+        "nr_periods": 115,
+        "nr_throttled": 0,
+        "throttled_usec": 0
+      },
+      "throttled_fraction": 0.0
+    }
+  },
+  "generator": {
+    "source": "container_cgroup",
+    "pod": "upf-load-cc4237ea634b-9f8fq",
+    "error": "",
+    "peak_sampled_memory_mib": 29.308594,
+    "peak_sampled_cpu_m": 312.72084,
+    "average_cpu_m": 246.436693,
+    "cpu_peak_basis": "samples_at_least_150ms",
+    "cpu_stat_delta": {
+      "usage_usec": 2957425,
+      "user_usec": 2378657,
+      "system_usec": 578768,
+      "nice_usec": 0,
+      "nr_periods": 120,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "app_headroom": true,
+  "generator_headroom": true,
+  "arrival": {
+    "arrival_process": "constant",
+    "offered_rate_per_s": 75.0,
+    "offered_window_s": 12.0,
+    "scheduled_demands": 900,
+    "recorded_outcomes": 900,
+    "actually_scheduled_demands": 900,
+    "arrivals_in_window": 900,
+    "arrivals_per_s_in_window": 75.0,
+    "dispatched_demands": 900,
+    "dispatches_in_window": 900,
+    "dispatches_per_s_in_window": 75.0,
+    "successful_demands": 900,
+    "successful_completions_in_window": 900,
+    "successful_completions_per_s_in_window": 75.0,
+    "successful_bytes_in_window": 1887436800,
+    "successful_payload_mib_per_s_in_window": 150.0,
+    "failed_dispatched_demands": 0,
+    "unserved_demands": 0,
+    "queue_overflow_drops": 0,
+    "outcomes": {
+      "successful": 900
+    },
+    "max_pending_configured": 2048,
+    "peak_pending": 8,
+    "pending_at_last_arrival": 1,
+    "peak_active": 25,
+    "arrivals_at_active_limit": 133,
+    "sla_deadline_ms": 2000.0,
+    "sla_met_demands": 900,
+    "sla_violations": 0,
+    "sla_success_pct": 100.0,
+    "sla_violation_pct": 0.0,
+    "successful_delay_client_wait_pct": 7.011740615745199,
+    "successful_delay_scheduler_pct": 1.35042154201628,
+    "scheduling_delay_ms": {
+      "average": 1.248,
+      "p50": 1,
+      "p95": 2,
+      "p99": 26
+    },
+    "queue_wait_ms": {
+      "average": 6.482,
+      "p50": 1,
+      "p95": 45,
+      "p99": 70
+    },
+    "upload_latency_ms": {
+      "average": 85.961,
+      "p50": 12,
+      "p95": 351,
+      "p99": 393
+    },
+    "demand_to_completion_ms": {
+      "average": 92.443,
+      "p50": 12,
+      "p95": 381,
+      "p99": 426
+    },
+    "successful_completions_per_s_through_drain": 74.995,
+    "successful_payload_mib_per_s_through_drain": 149.991
+  },
+  "demand_latency_s": {
+    "p50": 0.011769,
+    "p95": 0.380377,
+    "p99": 0.425754
+  },
+  "queue_wait_s": {
+    "p50": 0.000869,
+    "p95": 0.044234,
+    "p99": 0.069429
+  },
+  "scheduling_delay_s": {
+    "p50": 0.000703,
+    "p95": 0.001676,
+    "p99": 0.025228999999999998
+  },
+  "client_concurrency_reached": true,
+  "client_pending_limit_reached": false,
+  "generator_constrained": true,
+  "client_queue_overflow": false,
+  "app_throttling_observed": false
+}

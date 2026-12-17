@@ -1,0 +1,96 @@
+
+0.685s core/ue rc=0 (before)
+ue-7f45f76b57-2w9cl emulator 50.951667m 48.08984375Mi
+
+0.685s slice-a/upf-a rc=0 (before)
+upf-a-5cb7fdbc88-srjrq emulator 79.770083m 50.41015625Mi
+
+0.685s apps/app-a rc=0 (before)
+app-a-69b75c5d4c-zfchx emulator 44.282947m 42.27734375Mi
+
+0.685s core/load-generator rc=0 (before)
+upf-load-9c169903d9a4-92k5x generator unavailablem unavailableMi
+
+0.839s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 50.951667m 48.08984375Mi
+
+0.839s slice-a/upf-a rc=0 (job)
+upf-a-5cb7fdbc88-srjrq emulator 79.770083m 50.41015625Mi
+
+0.839s apps/app-a rc=0 (job)
+app-a-69b75c5d4c-zfchx emulator 44.282947m 42.27734375Mi
+
+0.839s core/load-generator rc=0 (job)
+upf-load-9c169903d9a4-92k5x generator unavailablem unavailableMi
+
+5.844s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 50.951667m 48.08984375Mi
+
+5.844s slice-a/upf-a rc=0 (job)
+upf-a-5cb7fdbc88-srjrq emulator 79.770083m 50.41015625Mi
+
+5.844s apps/app-a rc=0 (job)
+app-a-69b75c5d4c-zfchx emulator 44.282947m 42.27734375Mi
+
+5.844s core/load-generator rc=0 (job)
+upf-load-9c169903d9a4-92k5x generator unavailablem unavailableMi
+
+10.848s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 50.951667m 48.08984375Mi
+
+10.848s slice-a/upf-a rc=0 (job)
+upf-a-5cb7fdbc88-srjrq emulator 79.770083m 50.41015625Mi
+
+10.848s apps/app-a rc=0 (job)
+app-a-69b75c5d4c-zfchx emulator 44.282947m 42.27734375Mi
+
+10.848s core/load-generator rc=0 (job)
+upf-load-9c169903d9a4-92k5x generator unavailablem unavailableMi
+
+15.851s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 50.951667m 48.08984375Mi
+
+15.851s slice-a/upf-a rc=0 (job)
+upf-a-5cb7fdbc88-srjrq emulator 79.770083m 50.41015625Mi
+
+15.851s apps/app-a rc=0 (job)
+app-a-69b75c5d4c-zfchx emulator 44.282947m 42.27734375Mi
+
+15.851s core/load-generator rc=0 (job)
+upf-load-9c169903d9a4-92k5x generator unavailablem unavailableMi
+
+20.853s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 50.951667m 48.08984375Mi
+
+20.853s slice-a/upf-a rc=0 (job)
+upf-a-5cb7fdbc88-srjrq emulator 79.770083m 50.41015625Mi
+
+20.853s apps/app-a rc=0 (job)
+app-a-69b75c5d4c-zfchx emulator 44.282947m 42.27734375Mi
+
+20.853s core/load-generator rc=0 (job)
+upf-load-9c169903d9a4-92k5x generator unavailablem unavailableMi
+
+25.860s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 50.951667m 48.08984375Mi
+
+25.860s slice-a/upf-a rc=0 (job)
+upf-a-5cb7fdbc88-srjrq emulator 79.770083m 50.41015625Mi
+
+25.860s apps/app-a rc=0 (job)
+app-a-69b75c5d4c-zfchx emulator 44.282947m 42.27734375Mi
+
+25.860s core/load-generator rc=0 (job)
+upf-load-9c169903d9a4-92k5x generator unavailablem unavailableMi
+
+30.831s core/ue rc=0 (after)
+ue-7f45f76b57-2w9cl emulator 50.951667m 48.08984375Mi
+
+30.831s slice-a/upf-a rc=0 (after)
+upf-a-5cb7fdbc88-srjrq emulator 79.770083m 50.41015625Mi
+
+30.831s apps/app-a rc=0 (after)
+app-a-69b75c5d4c-zfchx emulator 44.282947m 42.27734375Mi
+
+30.831s core/load-generator rc=0 (after)
+upf-load-9c169903d9a4-92k5x generator unavailablem unavailableMi

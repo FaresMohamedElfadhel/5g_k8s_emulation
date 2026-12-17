@@ -1,0 +1,48 @@
+﻿{
+    "core_deployments_unchanged":  true,
+    "signing_secret_unchanged":  true,
+    "quota_unchanged":  true,
+    "generator_objects_remaining":  [
+
+                                    ],
+    "not_ready_core":  [
+
+                       ],
+    "app_ready":  1,
+    "upf_ready":  1,
+    "app_resources":  {
+                          "limits":  {
+                                         "cpu":  "500m",
+                                         "memory":  "768Mi"
+                                     },
+                          "requests":  {
+                                           "cpu":  "250m",
+                                           "memory":  "256Mi"
+                                       }
+                      },
+    "upf_resources":  {
+                          "limits":  {
+                                         "cpu":  "800m",
+                                         "memory":  "512Mi"
+                                     },
+                          "requests":  {
+                                           "cpu":  "800m",
+                                           "memory":  "512Mi"
+                                       }
+                      },
+    "direct_authentication":  {
+                                  "registration":  200,
+                                  "valid_status":  200,
+                                  "valid_admitted":  "1",
+                                  "valid_body":  {
+                                                     "application":  "app-a",
+                                                     "application_pod":  "app-a-7566df8648-8jws9",
+                                                     "bytes_received":  65536,
+                                                     "request_id":  "a9c46468dd4e4173af1af94373dcebd5",
+                                                     "ue_id":  "capacity-proof-91a6b1ba2338"
+                                                 },
+                                  "identity_matches":  true,
+                                  "invalid_status":  401,
+                                  "invalid_admitted":  "0"
+                              }
+}

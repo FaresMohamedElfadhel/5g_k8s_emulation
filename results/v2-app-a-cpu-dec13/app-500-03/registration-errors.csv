@@ -1,0 +1,2 @@
+ue_id,phase,failure,detail
+ue-c1738f6e1956-2122,setup,registration_http_503,"{""detail"":""Downstream unavailable: http://upf-a.slice-a.svc.cluster.local:8080""}"

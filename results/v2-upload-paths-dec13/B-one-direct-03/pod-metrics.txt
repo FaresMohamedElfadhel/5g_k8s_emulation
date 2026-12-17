@@ -1,0 +1,72 @@
+
+0.840s core/ue rc=0 (before)
+ue-7f45f76b57-2w9cl emulator 62.757182m 126.015625Mi
+
+0.840s slice-a/upf-a rc=0 (before)
+upf-a-7b67bd587b-8kbc6 emulator 91.489425m 82.41796875Mi
+
+0.840s apps/app-a rc=0 (before)
+app-a-7566df8648-4jjbc emulator 3.206417m 63.33984375Mi
+
+0.840s core/load-generator rc=0 (before)
+upf-load-71add7426e4d-bl677 generator unavailablem unavailableMi
+
+1.116s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 62.757182m 126.015625Mi
+
+1.116s slice-a/upf-a rc=0 (job)
+upf-a-7b67bd587b-8kbc6 emulator 91.489425m 82.41796875Mi
+
+1.116s apps/app-a rc=0 (job)
+app-a-7566df8648-4jjbc emulator 3.206417m 63.33984375Mi
+
+1.116s core/load-generator rc=0 (job)
+upf-load-71add7426e4d-bl677 generator unavailablem unavailableMi
+
+2.121s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 62.757182m 126.015625Mi
+
+2.121s slice-a/upf-a rc=0 (job)
+upf-a-7b67bd587b-8kbc6 emulator 91.489425m 82.41796875Mi
+
+2.121s apps/app-a rc=0 (job)
+app-a-7566df8648-4jjbc emulator 3.206417m 63.33984375Mi
+
+2.121s core/load-generator rc=0 (job)
+upf-load-71add7426e4d-bl677 generator unavailablem unavailableMi
+
+3.130s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 109.97666799999999m 124.30859375Mi
+
+3.130s slice-a/upf-a rc=0 (job)
+upf-a-7b67bd587b-8kbc6 emulator 78.343465m 82.2265625Mi
+
+3.130s apps/app-a rc=0 (job)
+app-a-7566df8648-4jjbc emulator 66.68794199999999m 63.5Mi
+
+3.130s core/load-generator rc=0 (job)
+upf-load-71add7426e4d-bl677 generator unavailablem unavailableMi
+
+4.144s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 109.97666799999999m 124.30859375Mi
+
+4.144s slice-a/upf-a rc=0 (job)
+upf-a-7b67bd587b-8kbc6 emulator 78.343465m 82.2265625Mi
+
+4.144s apps/app-a rc=0 (job)
+app-a-7566df8648-4jjbc emulator 66.68794199999999m 63.5Mi
+
+4.144s core/load-generator rc=0 (job)
+upf-load-71add7426e4d-bl677 generator unavailablem unavailableMi
+
+5.050s core/ue rc=0 (after)
+ue-7f45f76b57-2w9cl emulator 109.97666799999999m 124.30859375Mi
+
+5.050s slice-a/upf-a rc=0 (after)
+upf-a-7b67bd587b-8kbc6 emulator 78.343465m 82.2265625Mi
+
+5.050s apps/app-a rc=0 (after)
+app-a-7566df8648-4jjbc emulator 66.68794199999999m 63.5Mi
+
+5.050s core/load-generator rc=0 (after)
+upf-load-71add7426e4d-bl677 generator unavailablem unavailableMi

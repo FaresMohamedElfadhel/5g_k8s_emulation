@@ -1,0 +1,4006 @@
+[
+  {
+    "rate": 75.0,
+    "upf_cpu_m": 500,
+    "path": "direct",
+    "concurrency": 25,
+    "runs": [
+      {
+        "ue": {
+          "start_utc": 1797458163.8629687,
+          "end_utc": 1797458223.4066072,
+          "sample_seconds": 59.543638605,
+          "samples": 120,
+          "coverage": 0.99239397675,
+          "mean_cpu_m": 3.3196997132016297,
+          "peak_memory_mib": 418.35546875,
+          "cpu_stat_delta": {
+            "usage_usec": 197667,
+            "nr_periods": 249,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797458163.863112,
+          "end_utc": 1797458222.9285526,
+          "sample_seconds": 59.065440777,
+          "samples": 119,
+          "coverage": 0.98442401295,
+          "mean_cpu_m": 442.3664440031476,
+          "peak_memory_mib": 203.0625,
+          "cpu_stat_delta": {
+            "usage_usec": 26128569,
+            "nr_periods": 591,
+            "nr_throttled": 168,
+            "throttled_usec": 3836351
+          },
+          "throttled_fraction": 0.28426395939086296
+        },
+        "app-a": {
+          "start_utc": 1797458163.8629043,
+          "end_utc": 1797458223.4066098,
+          "sample_seconds": 59.543705148,
+          "samples": 120,
+          "coverage": 0.9923950858,
+          "mean_cpu_m": 277.19020774699607,
+          "peak_memory_mib": 194.32421875,
+          "cpu_stat_delta": {
+            "usage_usec": 16504932,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-direct-cpu500-rate75-c25-01",
+        "dispatches_per_s_in_window": 75.0,
+        "pending_at_last_arrival": 1,
+        "arrivals_at_active_limit": 4,
+        "peak_active": 25
+      },
+      {
+        "ue": {
+          "start_utc": 1797461093.198059,
+          "end_utc": 1797461152.748701,
+          "sample_seconds": 59.550642201,
+          "samples": 120,
+          "coverage": 0.99251070335,
+          "mean_cpu_m": 2.9180205884846355,
+          "peak_memory_mib": 522.390625,
+          "cpu_stat_delta": {
+            "usage_usec": 173770,
+            "nr_periods": 231,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797461093.1978204,
+          "end_utc": 1797461152.7488456,
+          "sample_seconds": 59.551025162,
+          "samples": 120,
+          "coverage": 0.9925170860333333,
+          "mean_cpu_m": 500.4475727987468,
+          "peak_memory_mib": 160.234375,
+          "cpu_stat_delta": {
+            "usage_usec": 29802166,
+            "nr_periods": 595,
+            "nr_throttled": 584,
+            "throttled_usec": 25388591
+          },
+          "throttled_fraction": 0.9815126050420168
+        },
+        "app-a": {
+          "start_utc": 1797461093.1978347,
+          "end_utc": 1797461152.7486527,
+          "sample_seconds": 59.550818195,
+          "samples": 120,
+          "coverage": 0.9925136365833332,
+          "mean_cpu_m": 294.33503235177506,
+          "peak_memory_mib": 298.13671875,
+          "cpu_stat_delta": {
+            "usage_usec": 17527892,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-direct-cpu500-rate75-c25-02",
+        "dispatches_per_s_in_window": 72.28333333333333,
+        "pending_at_last_arrival": 166,
+        "arrivals_at_active_limit": 4238,
+        "peak_active": 25
+      },
+      {
+        "ue": {
+          "start_utc": 1797461484.553835,
+          "end_utc": 1797461544.0925488,
+          "sample_seconds": 59.538713844,
+          "samples": 120,
+          "coverage": 0.9923118974,
+          "mean_cpu_m": 2.7942995281340934,
+          "peak_memory_mib": 537.80859375,
+          "cpu_stat_delta": {
+            "usage_usec": 166369,
+            "nr_periods": 232,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797461484.5536704,
+          "end_utc": 1797461544.0921903,
+          "sample_seconds": 59.538519945,
+          "samples": 120,
+          "coverage": 0.99230866575,
+          "mean_cpu_m": 369.3863572745216,
+          "peak_memory_mib": 150.59765625,
+          "cpu_stat_delta": {
+            "usage_usec": 21992717,
+            "nr_periods": 596,
+            "nr_throttled": 32,
+            "throttled_usec": 470232
+          },
+          "throttled_fraction": 0.053691275167785234
+        },
+        "app-a": {
+          "start_utc": 1797461484.5538654,
+          "end_utc": 1797461544.0932164,
+          "sample_seconds": 59.539351126,
+          "samples": 120,
+          "coverage": 0.9923225187666667,
+          "mean_cpu_m": 237.75848631676268,
+          "peak_memory_mib": 312.9609375,
+          "cpu_stat_delta": {
+            "usage_usec": 14155986,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-direct-cpu500-rate75-c25-03",
+        "dispatches_per_s_in_window": 75.0,
+        "pending_at_last_arrival": 1,
+        "arrivals_at_active_limit": 0,
+        "peak_active": 6
+      }
+    ]
+  },
+  {
+    "rate": 75.0,
+    "upf_cpu_m": 500,
+    "path": "direct",
+    "concurrency": 50,
+    "runs": [
+      {
+        "ue": {
+          "start_utc": 1797458439.330447,
+          "end_utc": 1797458498.876882,
+          "sample_seconds": 59.546435379,
+          "samples": 120,
+          "coverage": 0.99244058965,
+          "mean_cpu_m": 3.0969779941695137,
+          "peak_memory_mib": 428.41015625,
+          "cpu_stat_delta": {
+            "usage_usec": 184414,
+            "nr_periods": 249,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797458439.3368943,
+          "end_utc": 1797458498.882153,
+          "sample_seconds": 59.545258978,
+          "samples": 120,
+          "coverage": 0.9924209829666667,
+          "mean_cpu_m": 483.5876355939426,
+          "peak_memory_mib": 254.234375,
+          "cpu_stat_delta": {
+            "usage_usec": 28795351,
+            "nr_periods": 595,
+            "nr_throttled": 476,
+            "throttled_usec": 14079234
+          },
+          "throttled_fraction": 0.8
+        },
+        "app-a": {
+          "start_utc": 1797458439.3306522,
+          "end_utc": 1797458498.876364,
+          "sample_seconds": 59.545711768,
+          "samples": 120,
+          "coverage": 0.9924285294666666,
+          "mean_cpu_m": 241.28632563799772,
+          "peak_memory_mib": 204.08984375,
+          "cpu_stat_delta": {
+            "usage_usec": 14367566,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-direct-cpu500-rate75-c50-01",
+        "dispatches_per_s_in_window": 60.733333333333334,
+        "pending_at_last_arrival": 858,
+        "arrivals_at_active_limit": 3316,
+        "peak_active": 50
+      },
+      {
+        "ue": {
+          "start_utc": 1797460789.5608454,
+          "end_utc": 1797460849.115116,
+          "sample_seconds": 59.554270379,
+          "samples": 120,
+          "coverage": 0.9925711729833334,
+          "mean_cpu_m": 3.079628023864972,
+          "peak_memory_mib": 512.67578125,
+          "cpu_stat_delta": {
+            "usage_usec": 183405,
+            "nr_periods": 241,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797460789.5620463,
+          "end_utc": 1797460848.6417787,
+          "sample_seconds": 59.079732383,
+          "samples": 119,
+          "coverage": 0.9846622063833333,
+          "mean_cpu_m": 495.01012987687756,
+          "peak_memory_mib": 196.78515625,
+          "cpu_stat_delta": {
+            "usage_usec": 29245066,
+            "nr_periods": 591,
+            "nr_throttled": 535,
+            "throttled_usec": 29840693
+          },
+          "throttled_fraction": 0.9052453468697124
+        },
+        "app-a": {
+          "start_utc": 1797460789.582978,
+          "end_utc": 1797460848.6341913,
+          "sample_seconds": 59.051213391,
+          "samples": 119,
+          "coverage": 0.9841868898499999,
+          "mean_cpu_m": 261.81150415371997,
+          "peak_memory_mib": 292.94921875,
+          "cpu_stat_delta": {
+            "usage_usec": 15460287,
+            "nr_periods": 590,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-direct-cpu500-rate75-c50-02",
+        "dispatches_per_s_in_window": 61.35,
+        "pending_at_last_arrival": 820,
+        "arrivals_at_active_limit": 3811,
+        "peak_active": 50
+      },
+      {
+        "ue": {
+          "start_utc": 1797461724.2267535,
+          "end_utc": 1797461783.2667267,
+          "sample_seconds": 59.039972968,
+          "samples": 119,
+          "coverage": 0.9839995494666667,
+          "mean_cpu_m": 2.8216645710575317,
+          "peak_memory_mib": 547.6171875,
+          "cpu_stat_delta": {
+            "usage_usec": 166591,
+            "nr_periods": 231,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797461724.2265434,
+          "end_utc": 1797461783.266196,
+          "sample_seconds": 59.039652674,
+          "samples": 119,
+          "coverage": 0.9839942112333334,
+          "mean_cpu_m": 378.188437579222,
+          "peak_memory_mib": 162.81640625,
+          "cpu_stat_delta": {
+            "usage_usec": 22328114,
+            "nr_periods": 590,
+            "nr_throttled": 24,
+            "throttled_usec": 239923
+          },
+          "throttled_fraction": 0.04067796610169491
+        },
+        "app-a": {
+          "start_utc": 1797461724.2311943,
+          "end_utc": 1797461783.2691717,
+          "sample_seconds": 59.037977557,
+          "samples": 119,
+          "coverage": 0.9839662926166667,
+          "mean_cpu_m": 242.43132289180156,
+          "peak_memory_mib": 322.72265625,
+          "cpu_stat_delta": {
+            "usage_usec": 14312655,
+            "nr_periods": 591,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-direct-cpu500-rate75-c50-03",
+        "dispatches_per_s_in_window": 75.0,
+        "pending_at_last_arrival": 1,
+        "arrivals_at_active_limit": 0,
+        "peak_active": 9
+      }
+    ]
+  },
+  {
+    "rate": 75.0,
+    "upf_cpu_m": 500,
+    "path": "direct",
+    "concurrency": 100,
+    "runs": [
+      {
+        "ue": {
+          "start_utc": 1797458723.0588946,
+          "end_utc": 1797458782.5992815,
+          "sample_seconds": 59.540387088,
+          "samples": 120,
+          "coverage": 0.9923397848000001,
+          "mean_cpu_m": 2.993950975436762,
+          "peak_memory_mib": 439.94921875,
+          "cpu_stat_delta": {
+            "usage_usec": 178261,
+            "nr_periods": 251,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797458723.058895,
+          "end_utc": 1797458782.5991466,
+          "sample_seconds": 59.540251364,
+          "samples": 120,
+          "coverage": 0.9923375227333333,
+          "mean_cpu_m": 449.19452617848714,
+          "peak_memory_mib": 217.2109375,
+          "cpu_stat_delta": {
+            "usage_usec": 26745155,
+            "nr_periods": 595,
+            "nr_throttled": 116,
+            "throttled_usec": 2398338
+          },
+          "throttled_fraction": 0.1949579831932773
+        },
+        "app-a": {
+          "start_utc": 1797458723.1254392,
+          "end_utc": 1797458782.670469,
+          "sample_seconds": 59.545030045,
+          "samples": 120,
+          "coverage": 0.9924171674166666,
+          "mean_cpu_m": 285.40605298471974,
+          "peak_memory_mib": 216.92578125,
+          "cpu_stat_delta": {
+            "usage_usec": 16994512,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-direct-cpu500-rate75-c100-01",
+        "dispatches_per_s_in_window": 75.0,
+        "pending_at_last_arrival": 1,
+        "arrivals_at_active_limit": 0,
+        "peak_active": 17
+      },
+      {
+        "ue": {
+          "start_utc": 1797460491.6666605,
+          "end_utc": 1797460551.212577,
+          "sample_seconds": 59.54591646,
+          "samples": 120,
+          "coverage": 0.992431941,
+          "mean_cpu_m": 3.351581634217743,
+          "peak_memory_mib": 502.94140625,
+          "cpu_stat_delta": {
+            "usage_usec": 199573,
+            "nr_periods": 268,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797460491.6802304,
+          "end_utc": 1797460551.2307012,
+          "sample_seconds": 59.55047091,
+          "samples": 120,
+          "coverage": 0.9925078485000001,
+          "mean_cpu_m": 500.22172024499946,
+          "peak_memory_mib": 297.16796875,
+          "cpu_stat_delta": {
+            "usage_usec": 29788439,
+            "nr_periods": 596,
+            "nr_throttled": 571,
+            "throttled_usec": 30846172
+          },
+          "throttled_fraction": 0.9580536912751678
+        },
+        "app-a": {
+          "start_utc": 1797460491.666755,
+          "end_utc": 1797460551.212992,
+          "sample_seconds": 59.546236988,
+          "samples": 120,
+          "coverage": 0.9924372831333332,
+          "mean_cpu_m": 255.94011932393448,
+          "peak_memory_mib": 300.93359375,
+          "cpu_stat_delta": {
+            "usage_usec": 15240271,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-direct-cpu500-rate75-c100-02",
+        "dispatches_per_s_in_window": 57.95,
+        "pending_at_last_arrival": 1023,
+        "arrivals_at_active_limit": 4203,
+        "peak_active": 100
+      },
+      {
+        "ue": {
+          "start_utc": 1797462005.1329591,
+          "end_utc": 1797462064.678654,
+          "sample_seconds": 59.545694766,
+          "samples": 120,
+          "coverage": 0.9924282460999999,
+          "mean_cpu_m": 2.9074814002985545,
+          "peak_memory_mib": 557.890625,
+          "cpu_stat_delta": {
+            "usage_usec": 173128,
+            "nr_periods": 231,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797462005.1346612,
+          "end_utc": 1797462064.700732,
+          "sample_seconds": 59.566070704,
+          "samples": 120,
+          "coverage": 0.9927678450666666,
+          "mean_cpu_m": 449.945408237247,
+          "peak_memory_mib": 295.83984375,
+          "cpu_stat_delta": {
+            "usage_usec": 26801480,
+            "nr_periods": 596,
+            "nr_throttled": 165,
+            "throttled_usec": 5465782
+          },
+          "throttled_fraction": 0.27684563758389263
+        },
+        "app-a": {
+          "start_utc": 1797462005.2515557,
+          "end_utc": 1797462064.7969363,
+          "sample_seconds": 59.54538054,
+          "samples": 120,
+          "coverage": 0.9924230089999999,
+          "mean_cpu_m": 281.2083968252023,
+          "peak_memory_mib": 340.859375,
+          "cpu_stat_delta": {
+            "usage_usec": 16744661,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-direct-cpu500-rate75-c100-03",
+        "dispatches_per_s_in_window": 73.66666666666667,
+        "pending_at_last_arrival": 80,
+        "arrivals_at_active_limit": 261,
+        "peak_active": 100
+      }
+    ]
+  },
+  {
+    "rate": 75.0,
+    "upf_cpu_m": 500,
+    "path": "via-ue",
+    "concurrency": 25,
+    "runs": [
+      {
+        "ue": {
+          "start_utc": 1797458030.8573344,
+          "end_utc": 1797458090.4111412,
+          "sample_seconds": 59.553806678,
+          "samples": 120,
+          "coverage": 0.9925634446333333,
+          "mean_cpu_m": 503.1303903377325,
+          "peak_memory_mib": 438.44140625,
+          "cpu_stat_delta": {
+            "usage_usec": 29963330,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797458030.8571548,
+          "end_utc": 1797458089.958194,
+          "sample_seconds": 59.10103909,
+          "samples": 119,
+          "coverage": 0.9850173181666667,
+          "mean_cpu_m": 498.3232859095913,
+          "peak_memory_mib": 203.20703125,
+          "cpu_stat_delta": {
+            "usage_usec": 29451424,
+            "nr_periods": 591,
+            "nr_throttled": 567,
+            "throttled_usec": 10967024
+          },
+          "throttled_fraction": 0.9593908629441624
+        },
+        "app-a": {
+          "start_utc": 1797458030.8572304,
+          "end_utc": 1797458090.4113166,
+          "sample_seconds": 59.554086382,
+          "samples": 120,
+          "coverage": 0.9925681063666667,
+          "mean_cpu_m": 305.3165803496517,
+          "peak_memory_mib": 193.75,
+          "cpu_stat_delta": {
+            "usage_usec": 18182850,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-via-ue-cpu500-rate75-c25-01",
+        "dispatches_per_s_in_window": 68.9,
+        "pending_at_last_arrival": 366,
+        "arrivals_at_active_limit": 4256,
+        "peak_active": 25
+      },
+      {
+        "ue": {
+          "start_utc": 1797461222.2311423,
+          "end_utc": 1797461281.7852466,
+          "sample_seconds": 59.554104299,
+          "samples": 120,
+          "coverage": 0.9925684049833333,
+          "mean_cpu_m": 501.31226640749446,
+          "peak_memory_mib": 537.29296875,
+          "cpu_stat_delta": {
+            "usage_usec": 29855203,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797461222.236348,
+          "end_utc": 1797461281.8417377,
+          "sample_seconds": 59.605389643,
+          "samples": 120,
+          "coverage": 0.9934231607166667,
+          "mean_cpu_m": 499.8916067567262,
+          "peak_memory_mib": 163.4609375,
+          "cpu_stat_delta": {
+            "usage_usec": 29796234,
+            "nr_periods": 596,
+            "nr_throttled": 592,
+            "throttled_usec": 25559122
+          },
+          "throttled_fraction": 0.9932885906040269
+        },
+        "app-a": {
+          "start_utc": 1797461222.2317133,
+          "end_utc": 1797461281.785398,
+          "sample_seconds": 59.553684564,
+          "samples": 120,
+          "coverage": 0.9925614094,
+          "mean_cpu_m": 303.5826436661649,
+          "peak_memory_mib": 302.609375,
+          "cpu_stat_delta": {
+            "usage_usec": 18079465,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-via-ue-cpu500-rate75-c25-02",
+        "dispatches_per_s_in_window": 66.98333333333333,
+        "pending_at_last_arrival": 482,
+        "arrivals_at_active_limit": 4372,
+        "peak_active": 25
+      },
+      {
+        "ue": {
+          "start_utc": 1797461356.7572463,
+          "end_utc": 1797461416.307719,
+          "sample_seconds": 59.550472728,
+          "samples": 120,
+          "coverage": 0.9925078788,
+          "mean_cpu_m": 494.1391504044955,
+          "peak_memory_mib": 562.93359375,
+          "cpu_stat_delta": {
+            "usage_usec": 29426220,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797461356.7674553,
+          "end_utc": 1797461416.3314948,
+          "sample_seconds": 59.564039867,
+          "samples": 120,
+          "coverage": 0.9927339977833333,
+          "mean_cpu_m": 494.21669627733144,
+          "peak_memory_mib": 168.39453125,
+          "cpu_stat_delta": {
+            "usage_usec": 29437543,
+            "nr_periods": 596,
+            "nr_throttled": 544,
+            "throttled_usec": 25577280
+          },
+          "throttled_fraction": 0.912751677852349
+        },
+        "app-a": {
+          "start_utc": 1797461356.8285775,
+          "end_utc": 1797461416.4048336,
+          "sample_seconds": 59.576256028,
+          "samples": 120,
+          "coverage": 0.9929376004666667,
+          "mean_cpu_m": 297.5536259221878,
+          "peak_memory_mib": 307.93359375,
+          "cpu_stat_delta": {
+            "usage_usec": 17727131,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-via-ue-cpu500-rate75-c25-03",
+        "dispatches_per_s_in_window": 68.9,
+        "pending_at_last_arrival": 368,
+        "arrivals_at_active_limit": 4169,
+        "peak_active": 25
+      }
+    ]
+  },
+  {
+    "rate": 75.0,
+    "upf_cpu_m": 500,
+    "path": "via-ue",
+    "concurrency": 50,
+    "runs": [
+      {
+        "ue": {
+          "start_utc": 1797458288.7544026,
+          "end_utc": 1797458348.3805306,
+          "sample_seconds": 59.626128175,
+          "samples": 120,
+          "coverage": 0.9937688029166666,
+          "mean_cpu_m": 525.6021975470152,
+          "peak_memory_mib": 486.37890625,
+          "cpu_stat_delta": {
+            "usage_usec": 31339624,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797458288.7447593,
+          "end_utc": 1797458347.9948947,
+          "sample_seconds": 59.250135531,
+          "samples": 119,
+          "coverage": 0.98750225885,
+          "mean_cpu_m": 481.1915575295699,
+          "peak_memory_mib": 247.0,
+          "cpu_stat_delta": {
+            "usage_usec": 28510665,
+            "nr_periods": 592,
+            "nr_throttled": 261,
+            "throttled_usec": 3152281
+          },
+          "throttled_fraction": 0.4408783783783784
+        },
+        "app-a": {
+          "start_utc": 1797458288.7505074,
+          "end_utc": 1797458348.3253036,
+          "sample_seconds": 59.574796298,
+          "samples": 120,
+          "coverage": 0.9929132716333334,
+          "mean_cpu_m": 250.44540522417012,
+          "peak_memory_mib": 202.39453125,
+          "cpu_stat_delta": {
+            "usage_usec": 14920234,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-via-ue-cpu500-rate75-c50-01",
+        "dispatches_per_s_in_window": 52.38333333333333,
+        "pending_at_last_arrival": 1357,
+        "arrivals_at_active_limit": 4348,
+        "peak_active": 50
+      },
+      {
+        "ue": {
+          "start_utc": 1797460935.1404567,
+          "end_utc": 1797460994.7882233,
+          "sample_seconds": 59.647766531,
+          "samples": 120,
+          "coverage": 0.9941294421833333,
+          "mean_cpu_m": 498.75631109403827,
+          "peak_memory_mib": 577.6171875,
+          "cpu_stat_delta": {
+            "usage_usec": 29749700,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797460935.1397278,
+          "end_utc": 1797460994.728468,
+          "sample_seconds": 59.588740096,
+          "samples": 120,
+          "coverage": 0.9931456682666667,
+          "mean_cpu_m": 492.6127646382383,
+          "peak_memory_mib": 191.97265625,
+          "cpu_stat_delta": {
+            "usage_usec": 29354174,
+            "nr_periods": 596,
+            "nr_throttled": 472,
+            "throttled_usec": 17798305
+          },
+          "throttled_fraction": 0.7919463087248322
+        },
+        "app-a": {
+          "start_utc": 1797460935.1453166,
+          "end_utc": 1797460994.786119,
+          "sample_seconds": 59.640802359,
+          "samples": 120,
+          "coverage": 0.99401337265,
+          "mean_cpu_m": 239.49411200106957,
+          "peak_memory_mib": 294.46875,
+          "cpu_stat_delta": {
+            "usage_usec": 14283621,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-via-ue-cpu500-rate75-c50-02",
+        "dispatches_per_s_in_window": 50.0,
+        "pending_at_last_arrival": 1501,
+        "arrivals_at_active_limit": 4230,
+        "peak_active": 50
+      },
+      {
+        "ue": {
+          "start_utc": 1797461603.5176384,
+          "end_utc": 1797461662.5579727,
+          "sample_seconds": 59.040334495,
+          "samples": 119,
+          "coverage": 0.9840055749166667,
+          "mean_cpu_m": 423.5961773237917,
+          "peak_memory_mib": 596.12890625,
+          "cpu_stat_delta": {
+            "usage_usec": 25009260,
+            "nr_periods": 590,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797461603.5184295,
+          "end_utc": 1797461662.582938,
+          "sample_seconds": 59.064508542,
+          "samples": 119,
+          "coverage": 0.9844084757,
+          "mean_cpu_m": 407.98218075182575,
+          "peak_memory_mib": 213.20703125,
+          "cpu_stat_delta": {
+            "usage_usec": 24097267,
+            "nr_periods": 590,
+            "nr_throttled": 56,
+            "throttled_usec": 1350037
+          },
+          "throttled_fraction": 0.09491525423728814
+        },
+        "app-a": {
+          "start_utc": 1797461603.518255,
+          "end_utc": 1797461662.5845945,
+          "sample_seconds": 59.066339185,
+          "samples": 119,
+          "coverage": 0.9844389864166666,
+          "mean_cpu_m": 257.0797718213117,
+          "peak_memory_mib": 317.60546875,
+          "cpu_stat_delta": {
+            "usage_usec": 15184761,
+            "nr_periods": 591,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-via-ue-cpu500-rate75-c50-03",
+        "dispatches_per_s_in_window": 73.0,
+        "pending_at_last_arrival": 120,
+        "arrivals_at_active_limit": 409,
+        "peak_active": 50
+      }
+    ]
+  },
+  {
+    "rate": 75.0,
+    "upf_cpu_m": 500,
+    "path": "via-ue",
+    "concurrency": 100,
+    "runs": [
+      {
+        "ue": {
+          "start_utc": 1797458577.4334831,
+          "end_utc": 1797458637.0818555,
+          "sample_seconds": 59.648372547,
+          "samples": 120,
+          "coverage": 0.99413954245,
+          "mean_cpu_m": 497.2992008562671,
+          "peak_memory_mib": 563.859375,
+          "cpu_stat_delta": {
+            "usage_usec": 29663088,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797458577.4765265,
+          "end_utc": 1797458637.0931985,
+          "sample_seconds": 59.616671891,
+          "samples": 120,
+          "coverage": 0.9936111981833334,
+          "mean_cpu_m": 462.8905996372134,
+          "peak_memory_mib": 296.5390625,
+          "cpu_stat_delta": {
+            "usage_usec": 27595997,
+            "nr_periods": 596,
+            "nr_throttled": 198,
+            "throttled_usec": 1370815
+          },
+          "throttled_fraction": 0.33221476510067116
+        },
+        "app-a": {
+          "start_utc": 1797458577.4535785,
+          "end_utc": 1797458637.0816848,
+          "sample_seconds": 59.628106355,
+          "samples": 120,
+          "coverage": 0.9938017725833334,
+          "mean_cpu_m": 257.50019476700186,
+          "peak_memory_mib": 225.94921875,
+          "cpu_stat_delta": {
+            "usage_usec": 15354249,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-via-ue-cpu500-rate75-c100-01",
+        "dispatches_per_s_in_window": 59.38333333333333,
+        "pending_at_last_arrival": 937,
+        "arrivals_at_active_limit": 3200,
+        "peak_active": 100
+      },
+      {
+        "ue": {
+          "start_utc": 1797460633.6534097,
+          "end_utc": 1797460692.7910585,
+          "sample_seconds": 59.137648442,
+          "samples": 119,
+          "coverage": 0.9856274740333333,
+          "mean_cpu_m": 491.8714349713879,
+          "peak_memory_mib": 648.2578125,
+          "cpu_stat_delta": {
+            "usage_usec": 29088120,
+            "nr_periods": 591,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797460633.6240764,
+          "end_utc": 1797460692.802788,
+          "sample_seconds": 59.178711847,
+          "samples": 119,
+          "coverage": 0.9863118641166667,
+          "mean_cpu_m": 462.29943413996256,
+          "peak_memory_mib": 227.421875,
+          "cpu_stat_delta": {
+            "usage_usec": 27358285,
+            "nr_periods": 592,
+            "nr_throttled": 220,
+            "throttled_usec": 3021312
+          },
+          "throttled_fraction": 0.3716216216216216
+        },
+        "app-a": {
+          "start_utc": 1797460633.653267,
+          "end_utc": 1797460692.881289,
+          "sample_seconds": 59.228021959,
+          "samples": 119,
+          "coverage": 0.9871336993166667,
+          "mean_cpu_m": 240.17646596145374,
+          "peak_memory_mib": 296.11328125,
+          "cpu_stat_delta": {
+            "usage_usec": 14225177,
+            "nr_periods": 592,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-via-ue-cpu500-rate75-c100-02",
+        "dispatches_per_s_in_window": 49.766666666666666,
+        "pending_at_last_arrival": 1514,
+        "arrivals_at_active_limit": 4346,
+        "peak_active": 100
+      },
+      {
+        "ue": {
+          "start_utc": 1797461845.1131065,
+          "end_utc": 1797461904.311724,
+          "sample_seconds": 59.198617578,
+          "samples": 119,
+          "coverage": 0.9866436262999999,
+          "mean_cpu_m": 490.420573787001,
+          "peak_memory_mib": 692.31640625,
+          "cpu_stat_delta": {
+            "usage_usec": 29032220,
+            "nr_periods": 592,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797461845.1141865,
+          "end_utc": 1797461904.2957535,
+          "sample_seconds": 59.181567008,
+          "samples": 119,
+          "coverage": 0.9863594501333334,
+          "mean_cpu_m": 463.815346360962,
+          "peak_memory_mib": 276.11328125,
+          "cpu_stat_delta": {
+            "usage_usec": 27449319,
+            "nr_periods": 592,
+            "nr_throttled": 243,
+            "throttled_usec": 3494621
+          },
+          "throttled_fraction": 0.41047297297297297
+        },
+        "app-a": {
+          "start_utc": 1797461845.1128638,
+          "end_utc": 1797461904.2974968,
+          "sample_seconds": 59.184633179,
+          "samples": 119,
+          "coverage": 0.9864105529833334,
+          "mean_cpu_m": 242.22005324663598,
+          "peak_memory_mib": 346.65625,
+          "cpu_stat_delta": {
+            "usage_usec": 14335705,
+            "nr_periods": 592,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-via-ue-cpu500-rate75-c100-03",
+        "dispatches_per_s_in_window": 50.46666666666667,
+        "pending_at_last_arrival": 1472,
+        "arrivals_at_active_limit": 4296,
+        "peak_active": 100
+      }
+    ]
+  },
+  {
+    "rate": 75.0,
+    "upf_cpu_m": 1000,
+    "path": "direct",
+    "concurrency": 25,
+    "runs": [
+      {
+        "ue": {
+          "start_utc": 1797458982.4717371,
+          "end_utc": 1797459042.015962,
+          "sample_seconds": 59.544224779,
+          "samples": 120,
+          "coverage": 0.9924037463166666,
+          "mean_cpu_m": 3.194062912161304,
+          "peak_memory_mib": 447.6953125,
+          "cpu_stat_delta": {
+            "usage_usec": 190188,
+            "nr_periods": 269,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797458982.4604225,
+          "end_utc": 1797459042.0040812,
+          "sample_seconds": 59.543658774,
+          "samples": 120,
+          "coverage": 0.9923943129,
+          "mean_cpu_m": 468.6977853666282,
+          "peak_memory_mib": 109.171875,
+          "cpu_stat_delta": {
+            "usage_usec": 27907981,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797458982.5237305,
+          "end_utc": 1797459042.071401,
+          "sample_seconds": 59.547670481,
+          "samples": 120,
+          "coverage": 0.9924611746833333,
+          "mean_cpu_m": 292.50633751588356,
+          "peak_memory_mib": 223.7109375,
+          "cpu_stat_delta": {
+            "usage_usec": 17418071,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-direct-cpu1000-rate75-c25-01",
+        "dispatches_per_s_in_window": 75.0,
+        "pending_at_last_arrival": 1,
+        "arrivals_at_active_limit": 127,
+        "peak_active": 25
+      },
+      {
+        "ue": {
+          "start_utc": 1797460231.7330558,
+          "end_utc": 1797460291.2947223,
+          "sample_seconds": 59.561666656,
+          "samples": 120,
+          "coverage": 0.9926944442666666,
+          "mean_cpu_m": 2.8453871342924835,
+          "peak_memory_mib": 493.11328125,
+          "cpu_stat_delta": {
+            "usage_usec": 169476,
+            "nr_periods": 241,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797460231.7289305,
+          "end_utc": 1797460291.2719822,
+          "sample_seconds": 59.543051582,
+          "samples": 120,
+          "coverage": 0.9923841930333333,
+          "mean_cpu_m": 452.1267097458989,
+          "peak_memory_mib": 172.29296875,
+          "cpu_stat_delta": {
+            "usage_usec": 26921004,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797460231.729972,
+          "end_utc": 1797460291.271762,
+          "sample_seconds": 59.541790109,
+          "samples": 120,
+          "coverage": 0.9923631684833333,
+          "mean_cpu_m": 287.85679719443453,
+          "peak_memory_mib": 267.6484375,
+          "cpu_stat_delta": {
+            "usage_usec": 17139509,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-direct-cpu1000-rate75-c25-02",
+        "dispatches_per_s_in_window": 75.0,
+        "pending_at_last_arrival": 1,
+        "arrivals_at_active_limit": 0,
+        "peak_active": 17
+      },
+      {
+        "ue": {
+          "start_utc": 1797462268.149485,
+          "end_utc": 1797462327.69406,
+          "sample_seconds": 59.544574853,
+          "samples": 120,
+          "coverage": 0.9924095808833333,
+          "mean_cpu_m": 3.079978326367378,
+          "peak_memory_mib": 567.58203125,
+          "cpu_stat_delta": {
+            "usage_usec": 183396,
+            "nr_periods": 251,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797462268.2272208,
+          "end_utc": 1797462327.287332,
+          "sample_seconds": 59.060111524,
+          "samples": 119,
+          "coverage": 0.9843351920666666,
+          "mean_cpu_m": 469.23975056732235,
+          "peak_memory_mib": 99.8828125,
+          "cpu_stat_delta": {
+            "usage_usec": 27713352,
+            "nr_periods": 591,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797462268.2271106,
+          "end_utc": 1797462327.2874098,
+          "sample_seconds": 59.060299142,
+          "samples": 119,
+          "coverage": 0.9843383190333334,
+          "mean_cpu_m": 295.535617895093,
+          "peak_memory_mib": 342.60546875,
+          "cpu_stat_delta": {
+            "usage_usec": 17454422,
+            "nr_periods": 591,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-direct-cpu1000-rate75-c25-03",
+        "dispatches_per_s_in_window": 75.0,
+        "pending_at_last_arrival": 1,
+        "arrivals_at_active_limit": 89,
+        "peak_active": 25
+      }
+    ]
+  },
+  {
+    "rate": 75.0,
+    "upf_cpu_m": 1000,
+    "path": "direct",
+    "concurrency": 50,
+    "runs": [
+      {
+        "ue": {
+          "start_utc": 1797459260.7301526,
+          "end_utc": 1797459319.769898,
+          "sample_seconds": 59.039745325,
+          "samples": 119,
+          "coverage": 0.9839957554166666,
+          "mean_cpu_m": 2.834192442377376,
+          "peak_memory_mib": 457.72265625,
+          "cpu_stat_delta": {
+            "usage_usec": 167330,
+            "nr_periods": 235,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797459260.6713278,
+          "end_utc": 1797459320.2124934,
+          "sample_seconds": 59.541165504,
+          "samples": 120,
+          "coverage": 0.9923527583999999,
+          "mean_cpu_m": 425.5811048626127,
+          "peak_memory_mib": 110.421875,
+          "cpu_stat_delta": {
+            "usage_usec": 25339595,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797459260.671239,
+          "end_utc": 1797459320.21347,
+          "sample_seconds": 59.542230994,
+          "samples": 120,
+          "coverage": 0.9923705165666666,
+          "mean_cpu_m": 271.83519545364385,
+          "peak_memory_mib": 233.60546875,
+          "cpu_stat_delta": {
+            "usage_usec": 16185674,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-direct-cpu1000-rate75-c50-01",
+        "dispatches_per_s_in_window": 75.0,
+        "pending_at_last_arrival": 1,
+        "arrivals_at_active_limit": 0,
+        "peak_active": 12
+      },
+      {
+        "ue": {
+          "start_utc": 1797459946.265655,
+          "end_utc": 1797460005.8072972,
+          "sample_seconds": 59.5416423,
+          "samples": 120,
+          "coverage": 0.992360705,
+          "mean_cpu_m": 2.881915804999554,
+          "peak_memory_mib": 483.453125,
+          "cpu_stat_delta": {
+            "usage_usec": 171594,
+            "nr_periods": 237,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797459946.2653797,
+          "end_utc": 1797460005.8073478,
+          "sample_seconds": 59.541968121,
+          "samples": 120,
+          "coverage": 0.99236613535,
+          "mean_cpu_m": 440.8253006796843,
+          "peak_memory_mib": 180.66796875,
+          "cpu_stat_delta": {
+            "usage_usec": 26247606,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797459946.2652738,
+          "end_utc": 1797460005.8071954,
+          "sample_seconds": 59.541921442,
+          "samples": 120,
+          "coverage": 0.9923653573666668,
+          "mean_cpu_m": 278.33517291079426,
+          "peak_memory_mib": 258.0859375,
+          "cpu_stat_delta": {
+            "usage_usec": 16572611,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-direct-cpu1000-rate75-c50-02",
+        "dispatches_per_s_in_window": 75.0,
+        "pending_at_last_arrival": 1,
+        "arrivals_at_active_limit": 0,
+        "peak_active": 38
+      },
+      {
+        "ue": {
+          "start_utc": 1797462534.1572647,
+          "end_utc": 1797462593.6968937,
+          "sample_seconds": 59.539628906,
+          "samples": 120,
+          "coverage": 0.9923271484333333,
+          "mean_cpu_m": 2.842123861187641,
+          "peak_memory_mib": 577.40625,
+          "cpu_stat_delta": {
+            "usage_usec": 169219,
+            "nr_periods": 227,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797462534.1490648,
+          "end_utc": 1797462593.6905954,
+          "sample_seconds": 59.541530588,
+          "samples": 120,
+          "coverage": 0.9923588431333333,
+          "mean_cpu_m": 404.7888215500034,
+          "peak_memory_mib": 92.0390625,
+          "cpu_stat_delta": {
+            "usage_usec": 24101746,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797462534.1525536,
+          "end_utc": 1797462593.6909118,
+          "sample_seconds": 59.538358313,
+          "samples": 120,
+          "coverage": 0.9923059718833334,
+          "mean_cpu_m": 260.1691655414321,
+          "peak_memory_mib": 351.34765625,
+          "cpu_stat_delta": {
+            "usage_usec": 15490045,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-direct-cpu1000-rate75-c50-03",
+        "dispatches_per_s_in_window": 75.0,
+        "pending_at_last_arrival": 1,
+        "arrivals_at_active_limit": 0,
+        "peak_active": 4
+      }
+    ]
+  },
+  {
+    "rate": 75.0,
+    "upf_cpu_m": 1000,
+    "path": "direct",
+    "concurrency": 100,
+    "runs": [
+      {
+        "ue": {
+          "start_utc": 1797459543.4313605,
+          "end_utc": 1797459602.9768386,
+          "sample_seconds": 59.545478032,
+          "samples": 120,
+          "coverage": 0.9924246338666667,
+          "mean_cpu_m": 2.8947958047690294,
+          "peak_memory_mib": 478.484375,
+          "cpu_stat_delta": {
+            "usage_usec": 172372,
+            "nr_periods": 220,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797459543.4459457,
+          "end_utc": 1797459602.9888039,
+          "sample_seconds": 59.542857972,
+          "samples": 120,
+          "coverage": 0.9923809662,
+          "mean_cpu_m": 452.9932710432511,
+          "peak_memory_mib": 129.9921875,
+          "cpu_stat_delta": {
+            "usage_usec": 26972514,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797459543.4377203,
+          "end_utc": 1797459602.9799304,
+          "sample_seconds": 59.542210063,
+          "samples": 120,
+          "coverage": 0.9923701677166666,
+          "mean_cpu_m": 284.94259756311726,
+          "peak_memory_mib": 243.171875,
+          "cpu_stat_delta": {
+            "usage_usec": 16966112,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-direct-cpu1000-rate75-c100-01",
+        "dispatches_per_s_in_window": 75.0,
+        "pending_at_last_arrival": 1,
+        "arrivals_at_active_limit": 0,
+        "peak_active": 12
+      },
+      {
+        "ue": {
+          "start_utc": 1797459667.833391,
+          "end_utc": 1797459726.875043,
+          "sample_seconds": 59.041651899,
+          "samples": 119,
+          "coverage": 0.98402753165,
+          "mean_cpu_m": 3.112700849129065,
+          "peak_memory_mib": 474.3203125,
+          "cpu_stat_delta": {
+            "usage_usec": 183779,
+            "nr_periods": 250,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797459667.8323395,
+          "end_utc": 1797459726.8744953,
+          "sample_seconds": 59.042155917,
+          "samples": 119,
+          "coverage": 0.98403593195,
+          "mean_cpu_m": 437.1162028073745,
+          "peak_memory_mib": 131.734375,
+          "cpu_stat_delta": {
+            "usage_usec": 25808283,
+            "nr_periods": 590,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797459667.3704123,
+          "end_utc": 1797459726.9152513,
+          "sample_seconds": 59.54483906,
+          "samples": 120,
+          "coverage": 0.9924139843333334,
+          "mean_cpu_m": 280.5327592399408,
+          "peak_memory_mib": 248.078125,
+          "cpu_stat_delta": {
+            "usage_usec": 16704278,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-direct-cpu1000-rate75-c100-02",
+        "dispatches_per_s_in_window": 75.0,
+        "pending_at_last_arrival": 1,
+        "arrivals_at_active_limit": 0,
+        "peak_active": 4
+      },
+      {
+        "ue": {
+          "start_utc": 1797462809.6443503,
+          "end_utc": 1797462869.1950498,
+          "sample_seconds": 59.55069971,
+          "samples": 120,
+          "coverage": 0.9925116618333334,
+          "mean_cpu_m": 3.2080059668538192,
+          "peak_memory_mib": 595.05078125,
+          "cpu_stat_delta": {
+            "usage_usec": 191039,
+            "nr_periods": 268,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797462809.657376,
+          "end_utc": 1797462869.207952,
+          "sample_seconds": 59.550576064,
+          "samples": 120,
+          "coverage": 0.9925096010666666,
+          "mean_cpu_m": 508.349524066159,
+          "peak_memory_mib": 255.41796875,
+          "cpu_stat_delta": {
+            "usage_usec": 30272507,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797462809.6443942,
+          "end_utc": 1797462869.1937642,
+          "sample_seconds": 59.54936985,
+          "samples": 120,
+          "coverage": 0.9924894974999999,
+          "mean_cpu_m": 307.92090741158364,
+          "peak_memory_mib": 370.8671875,
+          "cpu_stat_delta": {
+            "usage_usec": 18336496,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-direct-cpu1000-rate75-c100-03",
+        "dispatches_per_s_in_window": 75.0,
+        "pending_at_last_arrival": 1,
+        "arrivals_at_active_limit": 368,
+        "peak_active": 100
+      }
+    ]
+  },
+  {
+    "rate": 75.0,
+    "upf_cpu_m": 1000,
+    "path": "via-ue",
+    "concurrency": 25,
+    "runs": [
+      {
+        "ue": {
+          "start_utc": 1797458858.5742798,
+          "end_utc": 1797458917.6830013,
+          "sample_seconds": 59.108721565,
+          "samples": 119,
+          "coverage": 0.9851453594166667,
+          "mean_cpu_m": 527.0812864010215,
+          "peak_memory_mib": 473.57421875,
+          "cpu_stat_delta": {
+            "usage_usec": 31155101,
+            "nr_periods": 591,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797458858.5552464,
+          "end_utc": 1797458917.6276534,
+          "sample_seconds": 59.072407234,
+          "samples": 119,
+          "coverage": 0.9845401205666667,
+          "mean_cpu_m": 519.3550667144968,
+          "peak_memory_mib": 98.953125,
+          "cpu_stat_delta": {
+            "usage_usec": 30679554,
+            "nr_periods": 591,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797458858.5551276,
+          "end_utc": 1797458917.6285732,
+          "sample_seconds": 59.073445777,
+          "samples": 119,
+          "coverage": 0.9845574296166667,
+          "mean_cpu_m": 319.5459779214294,
+          "peak_memory_mib": 219.28515625,
+          "cpu_stat_delta": {
+            "usage_usec": 18876682,
+            "nr_periods": 590,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-via-ue-cpu1000-rate75-c25-01",
+        "dispatches_per_s_in_window": 75.0,
+        "pending_at_last_arrival": 1,
+        "arrivals_at_active_limit": 1806,
+        "peak_active": 25
+      },
+      {
+        "ue": {
+          "start_utc": 1797460356.0345104,
+          "end_utc": 1797460415.6073399,
+          "sample_seconds": 59.572829441,
+          "samples": 120,
+          "coverage": 0.9928804906833334,
+          "mean_cpu_m": 482.5151041124946,
+          "peak_memory_mib": 526.91796875,
+          "cpu_stat_delta": {
+            "usage_usec": 28744790,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797460356.0363696,
+          "end_utc": 1797460415.5794194,
+          "sample_seconds": 59.543049873,
+          "samples": 120,
+          "coverage": 0.99238416455,
+          "mean_cpu_m": 479.4947027553312,
+          "peak_memory_mib": 170.8359375,
+          "cpu_stat_delta": {
+            "usage_usec": 28550577,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797460356.0345082,
+          "end_utc": 1797460415.6073892,
+          "sample_seconds": 59.572880846,
+          "samples": 120,
+          "coverage": 0.9928813474333332,
+          "mean_cpu_m": 300.2547928853607,
+          "peak_memory_mib": 273.02734375,
+          "cpu_stat_delta": {
+            "usage_usec": 17887043,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-via-ue-cpu1000-rate75-c25-02",
+        "dispatches_per_s_in_window": 75.0,
+        "pending_at_last_arrival": 1,
+        "arrivals_at_active_limit": 145,
+        "peak_active": 25
+      },
+      {
+        "ue": {
+          "start_utc": 1797462141.74247,
+          "end_utc": 1797462201.3214803,
+          "sample_seconds": 59.579010245,
+          "samples": 120,
+          "coverage": 0.9929835040833334,
+          "mean_cpu_m": 485.7828097677892,
+          "peak_memory_mib": 587.8125,
+          "cpu_stat_delta": {
+            "usage_usec": 28942459,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797462141.7484803,
+          "end_utc": 1797462201.304963,
+          "sample_seconds": 59.556482817,
+          "samples": 120,
+          "coverage": 0.99260804695,
+          "mean_cpu_m": 475.8415315941171,
+          "peak_memory_mib": 90.7265625,
+          "cpu_stat_delta": {
+            "usage_usec": 28339448,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797462141.7706275,
+          "end_utc": 1797462201.3218093,
+          "sample_seconds": 59.551181738,
+          "samples": 120,
+          "coverage": 0.9925196956333333,
+          "mean_cpu_m": 300.4696376760926,
+          "peak_memory_mib": 337.453125,
+          "cpu_stat_delta": {
+            "usage_usec": 17893322,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-via-ue-cpu1000-rate75-c25-03",
+        "dispatches_per_s_in_window": 75.0,
+        "pending_at_last_arrival": 1,
+        "arrivals_at_active_limit": 330,
+        "peak_active": 25
+      }
+    ]
+  },
+  {
+    "rate": 75.0,
+    "upf_cpu_m": 1000,
+    "path": "via-ue",
+    "concurrency": 50,
+    "runs": [
+      {
+        "ue": {
+          "start_utc": 1797459109.3298137,
+          "end_utc": 1797459168.9231594,
+          "sample_seconds": 59.593345464,
+          "samples": 120,
+          "coverage": 0.9932224244000001,
+          "mean_cpu_m": 519.3553870657721,
+          "peak_memory_mib": 518.3359375,
+          "cpu_stat_delta": {
+            "usage_usec": 30950125,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797459109.3388517,
+          "end_utc": 1797459168.9793096,
+          "sample_seconds": 59.640458045,
+          "samples": 120,
+          "coverage": 0.9940076340833334,
+          "mean_cpu_m": 480.62536639761987,
+          "peak_memory_mib": 156.03515625,
+          "cpu_stat_delta": {
+            "usage_usec": 28664717,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797459109.329966,
+          "end_utc": 1797459168.9844692,
+          "sample_seconds": 59.654503336,
+          "samples": 120,
+          "coverage": 0.9942417222666666,
+          "mean_cpu_m": 260.05793582121595,
+          "peak_memory_mib": 231.71484375,
+          "cpu_stat_delta": {
+            "usage_usec": 15513627,
+            "nr_periods": 597,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-via-ue-cpu1000-rate75-c50-01",
+        "dispatches_per_s_in_window": 57.81666666666667,
+        "pending_at_last_arrival": 1031,
+        "arrivals_at_active_limit": 3641,
+        "peak_active": 50
+      },
+      {
+        "ue": {
+          "start_utc": 1797460074.8412185,
+          "end_utc": 1797460134.487117,
+          "sample_seconds": 59.645898553,
+          "samples": 120,
+          "coverage": 0.9940983092166668,
+          "mean_cpu_m": 521.1547273846298,
+          "peak_memory_mib": 550.0390625,
+          "cpu_stat_delta": {
+            "usage_usec": 31084742,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797460074.841262,
+          "end_utc": 1797460134.428996,
+          "sample_seconds": 59.587734102,
+          "samples": 120,
+          "coverage": 0.9931289017,
+          "mean_cpu_m": 493.47699561230746,
+          "peak_memory_mib": 214.265625,
+          "cpu_stat_delta": {
+            "usage_usec": 29405176,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797460074.852216,
+          "end_utc": 1797460134.4218495,
+          "sample_seconds": 59.56963353,
+          "samples": 120,
+          "coverage": 0.9928272254999999,
+          "mean_cpu_m": 249.0687976538908,
+          "peak_memory_mib": 264.76171875,
+          "cpu_stat_delta": {
+            "usage_usec": 14836937,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-via-ue-cpu1000-rate75-c50-02",
+        "dispatches_per_s_in_window": 51.11666666666667,
+        "pending_at_last_arrival": 1435,
+        "arrivals_at_active_limit": 4113,
+        "peak_active": 50
+      },
+      {
+        "ue": {
+          "start_utc": 1797462393.3298464,
+          "end_utc": 1797462452.4799008,
+          "sample_seconds": 59.150054818,
+          "samples": 119,
+          "coverage": 0.9858342469666667,
+          "mean_cpu_m": 579.4683725224472,
+          "peak_memory_mib": 638.859375,
+          "cpu_stat_delta": {
+            "usage_usec": 34275586,
+            "nr_periods": 591,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797462393.325369,
+          "end_utc": 1797462452.4859798,
+          "sample_seconds": 59.160611116,
+          "samples": 119,
+          "coverage": 0.9860101852666666,
+          "mean_cpu_m": 461.0757983299937,
+          "peak_memory_mib": 106.30078125,
+          "cpu_stat_delta": {
+            "usage_usec": 27277526,
+            "nr_periods": 592,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797462393.3284035,
+          "end_utc": 1797462452.486912,
+          "sample_seconds": 59.158508387,
+          "samples": 119,
+          "coverage": 0.9859751397833333,
+          "mean_cpu_m": 280.59732154517553,
+          "peak_memory_mib": 351.89453125,
+          "cpu_stat_delta": {
+            "usage_usec": 16599719,
+            "nr_periods": 592,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-via-ue-cpu1000-rate75-c50-03",
+        "dispatches_per_s_in_window": 58.8,
+        "pending_at_last_arrival": 973,
+        "arrivals_at_active_limit": 4264,
+        "peak_active": 50
+      }
+    ]
+  },
+  {
+    "rate": 75.0,
+    "upf_cpu_m": 1000,
+    "path": "via-ue",
+    "concurrency": 100,
+    "runs": [
+      {
+        "ue": {
+          "start_utc": 1797459387.1305451,
+          "end_utc": 1797459446.8101544,
+          "sample_seconds": 59.679609462,
+          "samples": 120,
+          "coverage": 0.9946601577,
+          "mean_cpu_m": 490.6529929396541,
+          "peak_memory_mib": 612.8203125,
+          "cpu_stat_delta": {
+            "usage_usec": 29281979,
+            "nr_periods": 597,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797459387.1407928,
+          "end_utc": 1797459446.8096862,
+          "sample_seconds": 59.66889349,
+          "samples": 120,
+          "coverage": 0.9944815581666667,
+          "mean_cpu_m": 477.11154564599246,
+          "peak_memory_mib": 232.09375,
+          "cpu_stat_delta": {
+            "usage_usec": 28468718,
+            "nr_periods": 597,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797459387.1292667,
+          "end_utc": 1797459446.8100135,
+          "sample_seconds": 59.680746824,
+          "samples": 120,
+          "coverage": 0.9946791137333334,
+          "mean_cpu_m": 257.58943743341115,
+          "peak_memory_mib": 264.3359375,
+          "cpu_stat_delta": {
+            "usage_usec": 15373130,
+            "nr_periods": 597,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-via-ue-cpu1000-rate75-c100-01",
+        "dispatches_per_s_in_window": 51.0,
+        "pending_at_last_arrival": 1440,
+        "arrivals_at_active_limit": 3833,
+        "peak_active": 100
+      },
+      {
+        "ue": {
+          "start_utc": 1797459789.8271337,
+          "end_utc": 1797459849.0086024,
+          "sample_seconds": 59.181468707,
+          "samples": 119,
+          "coverage": 0.9863578117833334,
+          "mean_cpu_m": 481.7004481780983,
+          "peak_memory_mib": 627.16796875,
+          "cpu_stat_delta": {
+            "usage_usec": 28507740,
+            "nr_periods": 592,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797459789.765716,
+          "end_utc": 1797459849.3921702,
+          "sample_seconds": 59.626454195,
+          "samples": 120,
+          "coverage": 0.9937742365833333,
+          "mean_cpu_m": 466.0723729959841,
+          "peak_memory_mib": 241.42578125,
+          "cpu_stat_delta": {
+            "usage_usec": 27790243,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797459789.8276098,
+          "end_utc": 1797459849.0041344,
+          "sample_seconds": 59.176524479,
+          "samples": 119,
+          "coverage": 0.9862754079833334,
+          "mean_cpu_m": 250.02083394151404,
+          "peak_memory_mib": 268.99609375,
+          "cpu_stat_delta": {
+            "usage_usec": 14795364,
+            "nr_periods": 592,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-via-ue-cpu1000-rate75-c100-02",
+        "dispatches_per_s_in_window": 50.56666666666667,
+        "pending_at_last_arrival": 1466,
+        "arrivals_at_active_limit": 4138,
+        "peak_active": 100
+      },
+      {
+        "ue": {
+          "start_utc": 1797462658.054675,
+          "end_utc": 1797462717.7061646,
+          "sample_seconds": 59.651489223,
+          "samples": 120,
+          "coverage": 0.9941914870499999,
+          "mean_cpu_m": 484.7703280616552,
+          "peak_memory_mib": 724.76953125,
+          "cpu_stat_delta": {
+            "usage_usec": 28917272,
+            "nr_periods": 597,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797462658.057402,
+          "end_utc": 1797462717.7062416,
+          "sample_seconds": 59.648839735,
+          "samples": 120,
+          "coverage": 0.9941473289166667,
+          "mean_cpu_m": 463.9518576211581,
+          "peak_memory_mib": 189.09375,
+          "cpu_stat_delta": {
+            "usage_usec": 27674190,
+            "nr_periods": 597,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797462658.0574808,
+          "end_utc": 1797462717.7060835,
+          "sample_seconds": 59.648602821,
+          "samples": 120,
+          "coverage": 0.9941433803499999,
+          "mean_cpu_m": 252.75509042924546,
+          "peak_memory_mib": 388.34375,
+          "cpu_stat_delta": {
+            "usage_usec": 15076488,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-via-ue-cpu1000-rate75-c100-03",
+        "dispatches_per_s_in_window": 52.416666666666664,
+        "pending_at_last_arrival": 1355,
+        "arrivals_at_active_limit": 4139,
+        "peak_active": 100
+      }
+    ]
+  },
+  {
+    "rate": 95.0,
+    "upf_cpu_m": 500,
+    "path": "direct",
+    "concurrency": 25,
+    "runs": [
+      {
+        "ue": {
+          "start_utc": 1797463115.3577816,
+          "end_utc": 1797463174.9039254,
+          "sample_seconds": 59.546143794,
+          "samples": 120,
+          "coverage": 0.9924357299000001,
+          "mean_cpu_m": 2.6931214984262124,
+          "peak_memory_mib": 596.8984375,
+          "cpu_stat_delta": {
+            "usage_usec": 160365,
+            "nr_periods": 225,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797463115.3577504,
+          "end_utc": 1797463174.9919689,
+          "sample_seconds": 59.634218013,
+          "samples": 120,
+          "coverage": 0.99390363355,
+          "mean_cpu_m": 499.1319915272685,
+          "peak_memory_mib": 106.51953125,
+          "cpu_stat_delta": {
+            "usage_usec": 29765346,
+            "nr_periods": 596,
+            "nr_throttled": 592,
+            "throttled_usec": 6321682
+          },
+          "throttled_fraction": 0.9932885906040269
+        },
+        "app-a": {
+          "start_utc": 1797463115.3784637,
+          "end_utc": 1797463174.9919665,
+          "sample_seconds": 59.613502599,
+          "samples": 120,
+          "coverage": 0.99355837665,
+          "mean_cpu_m": 290.2707984866883,
+          "peak_memory_mib": 371.87890625,
+          "cpu_stat_delta": {
+            "usage_usec": 17304059,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-direct-cpu500-rate95-c25-01",
+        "dispatches_per_s_in_window": 77.1,
+        "pending_at_last_arrival": 1073,
+        "arrivals_at_active_limit": 5610,
+        "peak_active": 25
+      },
+      {
+        "ue": {
+          "start_utc": 1797465801.7458107,
+          "end_utc": 1797465861.2995336,
+          "sample_seconds": 59.553722924,
+          "samples": 120,
+          "coverage": 0.9925620487333333,
+          "mean_cpu_m": 2.954710324735835,
+          "peak_memory_mib": 144.75390625,
+          "cpu_stat_delta": {
+            "usage_usec": 175964,
+            "nr_periods": 227,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797465801.7444701,
+          "end_utc": 1797465861.2938929,
+          "sample_seconds": 59.549422874,
+          "samples": 120,
+          "coverage": 0.9924903812333333,
+          "mean_cpu_m": 500.42332170125877,
+          "peak_memory_mib": 124.61328125,
+          "cpu_stat_delta": {
+            "usage_usec": 29799920,
+            "nr_periods": 596,
+            "nr_throttled": 595,
+            "throttled_usec": 27619053
+          },
+          "throttled_fraction": 0.9983221476510067
+        },
+        "app-a": {
+          "start_utc": 1797465801.7455568,
+          "end_utc": 1797465861.2940261,
+          "sample_seconds": 59.548469551,
+          "samples": 120,
+          "coverage": 0.9924744925166666,
+          "mean_cpu_m": 290.34712613717636,
+          "peak_memory_mib": 91.984375,
+          "cpu_stat_delta": {
+            "usage_usec": 17289727,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-lower-caps\\matrix-direct-cpu500-rate95-c25-02",
+        "dispatches_per_s_in_window": 83.28333333333333,
+        "pending_at_last_arrival": 703,
+        "arrivals_at_active_limit": 5586,
+        "peak_active": 25
+      },
+      {
+        "ue": {
+          "start_utc": 1797466245.1918397,
+          "end_utc": 1797466304.7366517,
+          "sample_seconds": 59.544812055,
+          "samples": 120,
+          "coverage": 0.99241353425,
+          "mean_cpu_m": 3.1905550365079574,
+          "peak_memory_mib": 160.015625,
+          "cpu_stat_delta": {
+            "usage_usec": 189981,
+            "nr_periods": 256,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797466245.168114,
+          "end_utc": 1797466304.7752113,
+          "sample_seconds": 59.607097441,
+          "samples": 120,
+          "coverage": 0.9934516240166666,
+          "mean_cpu_m": 499.13435274128096,
+          "peak_memory_mib": 139.45703125,
+          "cpu_stat_delta": {
+            "usage_usec": 29751950,
+            "nr_periods": 596,
+            "nr_throttled": 559,
+            "throttled_usec": 19790960
+          },
+          "throttled_fraction": 0.9379194630872483
+        },
+        "app-a": {
+          "start_utc": 1797466245.18394,
+          "end_utc": 1797466304.7302704,
+          "sample_seconds": 59.546330648,
+          "samples": 120,
+          "coverage": 0.9924388441333334,
+          "mean_cpu_m": 286.13094735791685,
+          "peak_memory_mib": 108.30859375,
+          "cpu_stat_delta": {
+            "usage_usec": 17038048,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-lower-caps\\matrix-direct-cpu500-rate95-c25-03",
+        "dispatches_per_s_in_window": 79.11666666666666,
+        "pending_at_last_arrival": 953,
+        "arrivals_at_active_limit": 5452,
+        "peak_active": 25
+      }
+    ]
+  },
+  {
+    "rate": 95.0,
+    "upf_cpu_m": 500,
+    "path": "direct",
+    "concurrency": 50,
+    "runs": [
+      {
+        "ue": {
+          "start_utc": 1797463472.7496345,
+          "end_utc": 1797463532.2975726,
+          "sample_seconds": 59.547938142,
+          "samples": 120,
+          "coverage": 0.9924656357,
+          "mean_cpu_m": 2.770423379002643,
+          "peak_memory_mib": 607.5859375,
+          "cpu_stat_delta": {
+            "usage_usec": 164973,
+            "nr_periods": 228,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797463472.6703532,
+          "end_utc": 1797463532.2182646,
+          "sample_seconds": 59.547911438,
+          "samples": 120,
+          "coverage": 0.9924651906333334,
+          "mean_cpu_m": 500.18076672615473,
+          "peak_memory_mib": 152.98046875,
+          "cpu_stat_delta": {
+            "usage_usec": 29784720,
+            "nr_periods": 595,
+            "nr_throttled": 595,
+            "throttled_usec": 21508841
+          },
+          "throttled_fraction": 1.0
+        },
+        "app-a": {
+          "start_utc": 1797463472.7495584,
+          "end_utc": 1797463532.2987204,
+          "sample_seconds": 59.549161753,
+          "samples": 120,
+          "coverage": 0.9924860292166666,
+          "mean_cpu_m": 232.73679413802645,
+          "peak_memory_mib": 57.96484375,
+          "cpu_stat_delta": {
+            "usage_usec": 13859281,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-resume\\matrix-direct-cpu500-rate95-c50-01",
+        "dispatches_per_s_in_window": 58.1,
+        "pending_at_last_arrival": 2047,
+        "arrivals_at_active_limit": 5594,
+        "peak_active": 50
+      },
+      {
+        "ue": {
+          "start_utc": 1797465460.9549637,
+          "end_utc": 1797465520.5040505,
+          "sample_seconds": 59.549086794,
+          "samples": 120,
+          "coverage": 0.9924847799,
+          "mean_cpu_m": 3.255180061292411,
+          "peak_memory_mib": 135.1484375,
+          "cpu_stat_delta": {
+            "usage_usec": 193843,
+            "nr_periods": 262,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797465460.9602976,
+          "end_utc": 1797465520.5176282,
+          "sample_seconds": 59.557330628,
+          "samples": 120,
+          "coverage": 0.9926221771333333,
+          "mean_cpu_m": 500.1447795915142,
+          "peak_memory_mib": 155.125,
+          "cpu_stat_delta": {
+            "usage_usec": 29787288,
+            "nr_periods": 595,
+            "nr_throttled": 578,
+            "throttled_usec": 25379293
+          },
+          "throttled_fraction": 0.9714285714285714
+        },
+        "app-a": {
+          "start_utc": 1797465460.9882107,
+          "end_utc": 1797465520.532393,
+          "sample_seconds": 59.544182376,
+          "samples": 120,
+          "coverage": 0.9924030396,
+          "mean_cpu_m": 245.77319590332564,
+          "peak_memory_mib": 82.91015625,
+          "cpu_stat_delta": {
+            "usage_usec": 14634364,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-lower-caps\\matrix-direct-cpu500-rate95-c50-02",
+        "dispatches_per_s_in_window": 63.56666666666667,
+        "pending_at_last_arrival": 1886,
+        "arrivals_at_active_limit": 5617,
+        "peak_active": 50
+      },
+      {
+        "ue": {
+          "start_utc": 1797466565.0414739,
+          "end_utc": 1797466624.5898037,
+          "sample_seconds": 59.548329914,
+          "samples": 120,
+          "coverage": 0.9924721652333334,
+          "mean_cpu_m": 3.1648746534483707,
+          "peak_memory_mib": 169.36328125,
+          "cpu_stat_delta": {
+            "usage_usec": 188463,
+            "nr_periods": 227,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797466565.0465186,
+          "end_utc": 1797466624.5924277,
+          "sample_seconds": 59.545909476,
+          "samples": 120,
+          "coverage": 0.9924318246,
+          "mean_cpu_m": 499.6390392188289,
+          "peak_memory_mib": 186.8359375,
+          "cpu_stat_delta": {
+            "usage_usec": 29751461,
+            "nr_periods": 595,
+            "nr_throttled": 572,
+            "throttled_usec": 26280236
+          },
+          "throttled_fraction": 0.9613445378151261
+        },
+        "app-a": {
+          "start_utc": 1797466565.069888,
+          "end_utc": 1797466624.615337,
+          "sample_seconds": 59.545448781,
+          "samples": 120,
+          "coverage": 0.99242414635,
+          "mean_cpu_m": 225.3021225743241,
+          "peak_memory_mib": 120.37109375,
+          "cpu_stat_delta": {
+            "usage_usec": 13415716,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-lower-caps\\matrix-direct-cpu500-rate95-c50-03",
+        "dispatches_per_s_in_window": 57.93333333333333,
+        "pending_at_last_arrival": 2048,
+        "arrivals_at_active_limit": 5552,
+        "peak_active": 50
+      }
+    ]
+  },
+  {
+    "rate": 95.0,
+    "upf_cpu_m": 500,
+    "path": "direct",
+    "concurrency": 100,
+    "runs": [
+      {
+        "ue": {
+          "start_utc": 1797463811.9683166,
+          "end_utc": 1797463871.5213344,
+          "sample_seconds": 59.553017902,
+          "samples": 120,
+          "coverage": 0.9925502983666666,
+          "mean_cpu_m": 2.927055691566319,
+          "peak_memory_mib": 617.296875,
+          "cpu_stat_delta": {
+            "usage_usec": 174315,
+            "nr_periods": 225,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797463811.968201,
+          "end_utc": 1797463871.5516064,
+          "sample_seconds": 59.583405788,
+          "samples": 120,
+          "coverage": 0.9930567631333334,
+          "mean_cpu_m": 499.67239378578904,
+          "peak_memory_mib": 268.140625,
+          "cpu_stat_delta": {
+            "usage_usec": 29772183,
+            "nr_periods": 596,
+            "nr_throttled": 582,
+            "throttled_usec": 27012115
+          },
+          "throttled_fraction": 0.9765100671140939
+        },
+        "app-a": {
+          "start_utc": 1797463811.9682505,
+          "end_utc": 1797463871.521665,
+          "sample_seconds": 59.553414381,
+          "samples": 120,
+          "coverage": 0.99255690635,
+          "mean_cpu_m": 254.65065534241413,
+          "peak_memory_mib": 84.67578125,
+          "cpu_stat_delta": {
+            "usage_usec": 15165316,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-resume\\matrix-direct-cpu500-rate95-c100-01",
+        "dispatches_per_s_in_window": 69.8,
+        "pending_at_last_arrival": 1512,
+        "arrivals_at_active_limit": 5467,
+        "peak_active": 100
+      },
+      {
+        "ue": {
+          "start_utc": 1797467824.7838879,
+          "end_utc": 1797467884.3268583,
+          "sample_seconds": 59.542970517,
+          "samples": 120,
+          "coverage": 0.99238284195,
+          "mean_cpu_m": 3.3926254979557218,
+          "peak_memory_mib": 204.4296875,
+          "cpu_stat_delta": {
+            "usage_usec": 202007,
+            "nr_periods": 249,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797467824.7843504,
+          "end_utc": 1797467884.383189,
+          "sample_seconds": 59.598838625,
+          "samples": 120,
+          "coverage": 0.9933139770833334,
+          "mean_cpu_m": 499.78024215232773,
+          "peak_memory_mib": 250.83203125,
+          "cpu_stat_delta": {
+            "usage_usec": 29786322,
+            "nr_periods": 596,
+            "nr_throttled": 591,
+            "throttled_usec": 5596515
+          },
+          "throttled_fraction": 0.9916107382550335
+        },
+        "app-a": {
+          "start_utc": 1797467824.7732377,
+          "end_utc": 1797467884.3198853,
+          "sample_seconds": 59.54664747,
+          "samples": 120,
+          "coverage": 0.9924441245000001,
+          "mean_cpu_m": 259.10489768165615,
+          "peak_memory_mib": 87.72265625,
+          "cpu_stat_delta": {
+            "usage_usec": 15428828,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-direct100\\matrix-direct-cpu500-rate95-c100-02",
+        "dispatches_per_s_in_window": 69.16666666666667,
+        "pending_at_last_arrival": 1550,
+        "arrivals_at_active_limit": 5536,
+        "peak_active": 100
+      },
+      {
+        "ue": {
+          "start_utc": 1797467982.1358094,
+          "end_utc": 1797468041.7006464,
+          "sample_seconds": 59.564836979,
+          "samples": 120,
+          "coverage": 0.9927472829833334,
+          "mean_cpu_m": 3.371149996948605,
+          "peak_memory_mib": 209.08984375,
+          "cpu_stat_delta": {
+            "usage_usec": 200802,
+            "nr_periods": 252,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797467982.1412585,
+          "end_utc": 1797468041.7769423,
+          "sample_seconds": 59.635683817,
+          "samples": 120,
+          "coverage": 0.9939280636166666,
+          "mean_cpu_m": 499.47223027413287,
+          "peak_memory_mib": 276.5,
+          "cpu_stat_delta": {
+            "usage_usec": 29786368,
+            "nr_periods": 597,
+            "nr_throttled": 591,
+            "throttled_usec": 31883373
+          },
+          "throttled_fraction": 0.9899497487437185
+        },
+        "app-a": {
+          "start_utc": 1797467982.141277,
+          "end_utc": 1797468041.7276113,
+          "sample_seconds": 59.586334413,
+          "samples": 120,
+          "coverage": 0.9931055735500001,
+          "mean_cpu_m": 254.67805914721924,
+          "peak_memory_mib": 96.671875,
+          "cpu_stat_delta": {
+            "usage_usec": 15175332,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-direct100\\matrix-direct-cpu500-rate95-c100-03",
+        "dispatches_per_s_in_window": 69.33333333333333,
+        "pending_at_last_arrival": 1540,
+        "arrivals_at_active_limit": 5515,
+        "peak_active": 100
+      }
+    ]
+  },
+  {
+    "rate": 95.0,
+    "upf_cpu_m": 500,
+    "path": "via-ue",
+    "concurrency": 25,
+    "runs": [
+      {
+        "ue": {
+          "start_utc": 1797462956.9646883,
+          "end_utc": 1797463016.5291173,
+          "sample_seconds": 59.564429017,
+          "samples": 120,
+          "coverage": 0.9927404836166667,
+          "mean_cpu_m": 498.15251299616097,
+          "peak_memory_mib": 620.83984375,
+          "cpu_stat_delta": {
+            "usage_usec": 29672170,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797462956.9646726,
+          "end_utc": 1797463016.5778832,
+          "sample_seconds": 59.613210722,
+          "samples": 120,
+          "coverage": 0.9935535120333333,
+          "mean_cpu_m": 499.2078037665136,
+          "peak_memory_mib": 104.41796875,
+          "cpu_stat_delta": {
+            "usage_usec": 29759380,
+            "nr_periods": 596,
+            "nr_throttled": 584,
+            "throttled_usec": 2542449
+          },
+          "throttled_fraction": 0.9798657718120806
+        },
+        "app-a": {
+          "start_utc": 1797462956.9707475,
+          "end_utc": 1797463016.5291607,
+          "sample_seconds": 59.558413379,
+          "samples": 120,
+          "coverage": 0.9926402229833333,
+          "mean_cpu_m": 299.33097590349763,
+          "peak_memory_mib": 368.25,
+          "cpu_stat_delta": {
+            "usage_usec": 17827678,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-via-ue-cpu500-rate95-c25-01",
+        "dispatches_per_s_in_window": 72.01666666666667,
+        "pending_at_last_arrival": 1380,
+        "arrivals_at_active_limit": 5649,
+        "peak_active": 25
+      },
+      {
+        "ue": {
+          "start_utc": 1797465947.1688192,
+          "end_utc": 1797466006.7859235,
+          "sample_seconds": 59.617104253,
+          "samples": 120,
+          "coverage": 0.9936184042166667,
+          "mean_cpu_m": 510.75018455744186,
+          "peak_memory_mib": 178.890625,
+          "cpu_stat_delta": {
+            "usage_usec": 30449447,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797465947.1688433,
+          "end_utc": 1797466006.7771163,
+          "sample_seconds": 59.608273087,
+          "samples": 120,
+          "coverage": 0.9934712181166667,
+          "mean_cpu_m": 499.48982679877986,
+          "peak_memory_mib": 129.609375,
+          "cpu_stat_delta": {
+            "usage_usec": 29773726,
+            "nr_periods": 596,
+            "nr_throttled": 518,
+            "throttled_usec": 17362454
+          },
+          "throttled_fraction": 0.8691275167785235
+        },
+        "app-a": {
+          "start_utc": 1797465947.2319083,
+          "end_utc": 1797466006.8062806,
+          "sample_seconds": 59.574372362,
+          "samples": 120,
+          "coverage": 0.9929062060333333,
+          "mean_cpu_m": 298.6823242027125,
+          "peak_memory_mib": 96.6640625,
+          "cpu_stat_delta": {
+            "usage_usec": 17793812,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-lower-caps\\matrix-via-ue-cpu500-rate95-c25-02",
+        "dispatches_per_s_in_window": 75.6,
+        "pending_at_last_arrival": 1164,
+        "arrivals_at_active_limit": 5663,
+        "peak_active": 25
+      },
+      {
+        "ue": {
+          "start_utc": 1797466099.2418816,
+          "end_utc": 1797466158.7924535,
+          "sample_seconds": 59.550571957,
+          "samples": 120,
+          "coverage": 0.9925095326166667,
+          "mean_cpu_m": 505.70701523648506,
+          "peak_memory_mib": 164.52734375,
+          "cpu_stat_delta": {
+            "usage_usec": 30115142,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797466099.1763866,
+          "end_utc": 1797466158.7776623,
+          "sample_seconds": 59.601275672,
+          "samples": 120,
+          "coverage": 0.9933545945333333,
+          "mean_cpu_m": 500.06396111420463,
+          "peak_memory_mib": 134.3359375,
+          "cpu_stat_delta": {
+            "usage_usec": 29804450,
+            "nr_periods": 596,
+            "nr_throttled": 590,
+            "throttled_usec": 20659311
+          },
+          "throttled_fraction": 0.9899328859060402
+        },
+        "app-a": {
+          "start_utc": 1797466099.2358372,
+          "end_utc": 1797466158.7902863,
+          "sample_seconds": 59.55444929,
+          "samples": 120,
+          "coverage": 0.9925741548333333,
+          "mean_cpu_m": 296.5957407143039,
+          "peak_memory_mib": 101.55078125,
+          "cpu_stat_delta": {
+            "usage_usec": 17663596,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-lower-caps\\matrix-via-ue-cpu500-rate95-c25-03",
+        "dispatches_per_s_in_window": 78.1,
+        "pending_at_last_arrival": 1014,
+        "arrivals_at_active_limit": 5522,
+        "peak_active": 25
+      }
+    ]
+  },
+  {
+    "rate": 95.0,
+    "upf_cpu_m": 500,
+    "path": "via-ue",
+    "concurrency": 50,
+    "runs": [
+      {
+        "ue": {
+          "start_utc": 1797463262.8288443,
+          "end_utc": 1797463322.5076213,
+          "sample_seconds": 59.678776986,
+          "samples": 120,
+          "coverage": 0.9946462831,
+          "mean_cpu_m": 481.38848433069325,
+          "peak_memory_mib": 656.77734375,
+          "cpu_stat_delta": {
+            "usage_usec": 28728676,
+            "nr_periods": 597,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797463262.8387134,
+          "end_utc": 1797463322.483926,
+          "sample_seconds": 59.645212601,
+          "samples": 120,
+          "coverage": 0.9940868766833333,
+          "mean_cpu_m": 488.09776561198646,
+          "peak_memory_mib": 161.41015625,
+          "cpu_stat_delta": {
+            "usage_usec": 29112695,
+            "nr_periods": 596,
+            "nr_throttled": 418,
+            "throttled_usec": 1764102
+          },
+          "throttled_fraction": 0.7013422818791947
+        },
+        "app-a": {
+          "start_utc": 1797463262.8410547,
+          "end_utc": 1797463322.5079277,
+          "sample_seconds": 59.666872655,
+          "samples": 120,
+          "coverage": 0.9944478775833333,
+          "mean_cpu_m": 238.3070934891451,
+          "peak_memory_mib": 381.81640625,
+          "cpu_stat_delta": {
+            "usage_usec": 14219039,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity\\matrix-via-ue-cpu500-rate95-c50-01",
+        "dispatches_per_s_in_window": 52.68333333333333,
+        "pending_at_last_arrival": 2048,
+        "arrivals_at_active_limit": 5575,
+        "peak_active": 50
+      },
+      {
+        "ue": {
+          "start_utc": 1797465629.8686244,
+          "end_utc": 1797465688.9817698,
+          "sample_seconds": 59.113145585,
+          "samples": 119,
+          "coverage": 0.9852190930833333,
+          "mean_cpu_m": 499.609142902626,
+          "peak_memory_mib": 199.19140625,
+          "cpu_stat_delta": {
+            "usage_usec": 29533468,
+            "nr_periods": 591,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797465629.876911,
+          "end_utc": 1797465689.0112896,
+          "sample_seconds": 59.134378765,
+          "samples": 119,
+          "coverage": 0.9855729794166667,
+          "mean_cpu_m": 489.8973592861418,
+          "peak_memory_mib": 154.90625,
+          "cpu_stat_delta": {
+            "usage_usec": 28969776,
+            "nr_periods": 591,
+            "nr_throttled": 489,
+            "throttled_usec": 13215448
+          },
+          "throttled_fraction": 0.8274111675126904
+        },
+        "app-a": {
+          "start_utc": 1797465629.868697,
+          "end_utc": 1797465689.0090957,
+          "sample_seconds": 59.140398792,
+          "samples": 119,
+          "coverage": 0.9856733132,
+          "mean_cpu_m": 231.66260762268146,
+          "peak_memory_mib": 87.6640625,
+          "cpu_stat_delta": {
+            "usage_usec": 13700619,
+            "nr_periods": 592,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-lower-caps\\matrix-via-ue-cpu500-rate95-c50-02",
+        "dispatches_per_s_in_window": 53.93333333333333,
+        "pending_at_last_arrival": 2047,
+        "arrivals_at_active_limit": 5555,
+        "peak_active": 50
+      },
+      {
+        "ue": {
+          "start_utc": 1797466389.230555,
+          "end_utc": 1797466448.896018,
+          "sample_seconds": 59.665462836,
+          "samples": 120,
+          "coverage": 0.9944243806,
+          "mean_cpu_m": 488.1977548731069,
+          "peak_memory_mib": 221.8828125,
+          "cpu_stat_delta": {
+            "usage_usec": 29128545,
+            "nr_periods": 597,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797466389.244089,
+          "end_utc": 1797466448.8919706,
+          "sample_seconds": 59.647881537,
+          "samples": 120,
+          "coverage": 0.99413135895,
+          "mean_cpu_m": 490.3172962120752,
+          "peak_memory_mib": 180.9765625,
+          "cpu_stat_delta": {
+            "usage_usec": 29246388,
+            "nr_periods": 597,
+            "nr_throttled": 501,
+            "throttled_usec": 14270812
+          },
+          "throttled_fraction": 0.8391959798994975
+        },
+        "app-a": {
+          "start_utc": 1797466389.232739,
+          "end_utc": 1797466448.898356,
+          "sample_seconds": 59.665616942,
+          "samples": 120,
+          "coverage": 0.9944269490333333,
+          "mean_cpu_m": 228.61107785509773,
+          "peak_memory_mib": 112.76171875,
+          "cpu_stat_delta": {
+            "usage_usec": 13640221,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-lower-caps\\matrix-via-ue-cpu500-rate95-c50-03",
+        "dispatches_per_s_in_window": 52.083333333333336,
+        "pending_at_last_arrival": 2047,
+        "arrivals_at_active_limit": 5589,
+        "peak_active": 50
+      }
+    ]
+  },
+  {
+    "rate": 95.0,
+    "upf_cpu_m": 500,
+    "path": "via-ue",
+    "concurrency": 100,
+    "runs": [
+      {
+        "ue": {
+          "start_utc": 1797463642.2568347,
+          "end_utc": 1797463701.4038448,
+          "sample_seconds": 59.147010207,
+          "samples": 119,
+          "coverage": 0.98578350345,
+          "mean_cpu_m": 496.57757673986293,
+          "peak_memory_mib": 735.8125,
+          "cpu_stat_delta": {
+            "usage_usec": 29371079,
+            "nr_periods": 592,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797463642.256851,
+          "end_utc": 1797463701.4033098,
+          "sample_seconds": 59.146458856,
+          "samples": 119,
+          "coverage": 0.9857743142666667,
+          "mean_cpu_m": 474.8867564224545,
+          "peak_memory_mib": 228.171875,
+          "cpu_stat_delta": {
+            "usage_usec": 28087870,
+            "nr_periods": 591,
+            "nr_throttled": 302,
+            "throttled_usec": 9746079
+          },
+          "throttled_fraction": 0.5109983079526227
+        },
+        "app-a": {
+          "start_utc": 1797463642.256676,
+          "end_utc": 1797463701.4038126,
+          "sample_seconds": 59.147136871,
+          "samples": 119,
+          "coverage": 0.9857856145166667,
+          "mean_cpu_m": 242.52626177469736,
+          "peak_memory_mib": 95.54296875,
+          "cpu_stat_delta": {
+            "usage_usec": 14344734,
+            "nr_periods": 591,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-resume\\matrix-via-ue-cpu500-rate95-c100-01",
+        "dispatches_per_s_in_window": 55.516666666666666,
+        "pending_at_last_arrival": 2046,
+        "arrivals_at_active_limit": 5506,
+        "peak_active": 100
+      }
+    ]
+  },
+  {
+    "rate": 95.0,
+    "upf_cpu_m": 1000,
+    "path": "direct",
+    "concurrency": 25,
+    "runs": [
+      {
+        "ue": {
+          "start_utc": 1797464118.1795542,
+          "end_utc": 1797464177.724181,
+          "sample_seconds": 59.544626726,
+          "samples": 120,
+          "coverage": 0.9924104454333332,
+          "mean_cpu_m": 2.8986662523595044,
+          "peak_memory_mib": 627.04296875,
+          "cpu_stat_delta": {
+            "usage_usec": 172600,
+            "nr_periods": 236,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797464118.1814544,
+          "end_utc": 1797464177.7235198,
+          "sample_seconds": 59.542065289,
+          "samples": 120,
+          "coverage": 0.9923677548166666,
+          "mean_cpu_m": 582.7429873583874,
+          "peak_memory_mib": 94.68359375,
+          "cpu_stat_delta": {
+            "usage_usec": 34697721,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797464118.1779838,
+          "end_utc": 1797464177.7282043,
+          "sample_seconds": 59.550220529,
+          "samples": 120,
+          "coverage": 0.9925036754833333,
+          "mean_cpu_m": 350.81559420634466,
+          "peak_memory_mib": 84.79296875,
+          "cpu_stat_delta": {
+            "usage_usec": 20891146,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-resume\\matrix-direct-cpu1000-rate95-c25-01",
+        "dispatches_per_s_in_window": 95.0,
+        "pending_at_last_arrival": 1,
+        "arrivals_at_active_limit": 53,
+        "peak_active": 25,
+        "depth_at_0_10_20_30_40_50_last_s": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "ue": {
+          "start_utc": 1797465177.5596597,
+          "end_utc": 1797465237.1079159,
+          "sample_seconds": 59.548255893,
+          "samples": 120,
+          "coverage": 0.99247093155,
+          "mean_cpu_m": 2.984453487929798,
+          "peak_memory_mib": 124.97265625,
+          "cpu_stat_delta": {
+            "usage_usec": 177719,
+            "nr_periods": 243,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797465177.559904,
+          "end_utc": 1797465237.1182516,
+          "sample_seconds": 59.558347656,
+          "samples": 120,
+          "coverage": 0.9926391276000001,
+          "mean_cpu_m": 599.9702544870748,
+          "peak_memory_mib": 124.53515625,
+          "cpu_stat_delta": {
+            "usage_usec": 35733237,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797465177.559691,
+          "end_utc": 1797465237.1186466,
+          "sample_seconds": 59.558955574,
+          "samples": 120,
+          "coverage": 0.9926492595666667,
+          "mean_cpu_m": 362.06660765243055,
+          "peak_memory_mib": 66.53515625,
+          "cpu_stat_delta": {
+            "usage_usec": 21564309,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-lower-caps\\matrix-direct-cpu1000-rate95-c25-02",
+        "dispatches_per_s_in_window": 95.0,
+        "pending_at_last_arrival": 1,
+        "arrivals_at_active_limit": 155,
+        "peak_active": 25,
+        "depth_at_0_10_20_30_40_50_last_s": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "ue": {
+          "start_utc": 1797466892.7474062,
+          "end_utc": 1797466952.3191774,
+          "sample_seconds": 59.571771166,
+          "samples": 120,
+          "coverage": 0.9928628527666666,
+          "mean_cpu_m": 3.0079011668242734,
+          "peak_memory_mib": 179.3671875,
+          "cpu_stat_delta": {
+            "usage_usec": 179186,
+            "nr_periods": 238,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797466892.7462742,
+          "end_utc": 1797466952.2923017,
+          "sample_seconds": 59.546027282,
+          "samples": 120,
+          "coverage": 0.9924337880333333,
+          "mean_cpu_m": 562.5947948021497,
+          "peak_memory_mib": 96.046875,
+          "cpu_stat_delta": {
+            "usage_usec": 33500285,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797466892.7462428,
+          "end_utc": 1797466952.3107362,
+          "sample_seconds": 59.564493346,
+          "samples": 120,
+          "coverage": 0.9927415557666667,
+          "mean_cpu_m": 342.0339510260963,
+          "peak_memory_mib": 126.3828125,
+          "cpu_stat_delta": {
+            "usage_usec": 20373079,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-lower-caps\\matrix-direct-cpu1000-rate95-c25-03",
+        "dispatches_per_s_in_window": 94.98333333333333,
+        "pending_at_last_arrival": 1,
+        "arrivals_at_active_limit": 36,
+        "peak_active": 25,
+        "depth_at_0_10_20_30_40_50_last_s": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "rate": 95.0,
+    "upf_cpu_m": 1000,
+    "path": "direct",
+    "concurrency": 50,
+    "runs": [
+      {
+        "ue": {
+          "start_utc": 1797464428.0635426,
+          "end_utc": 1797464487.6199992,
+          "sample_seconds": 59.556456529,
+          "samples": 120,
+          "coverage": 0.9926076088166667,
+          "mean_cpu_m": 2.8198621910661186,
+          "peak_memory_mib": 636.75,
+          "cpu_stat_delta": {
+            "usage_usec": 167941,
+            "nr_periods": 233,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797464428.063439,
+          "end_utc": 1797464487.6182232,
+          "sample_seconds": 59.554784172,
+          "samples": 120,
+          "coverage": 0.9925797362,
+          "mean_cpu_m": 773.8941151543797,
+          "peak_memory_mib": 171.18359375,
+          "cpu_stat_delta": {
+            "usage_usec": 46089097,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797464428.0634463,
+          "end_utc": 1797464487.6191716,
+          "sample_seconds": 59.555725142,
+          "samples": 120,
+          "coverage": 0.9925954190333334,
+          "mean_cpu_m": 360.9939254158834,
+          "peak_memory_mib": 95.73046875,
+          "cpu_stat_delta": {
+            "usage_usec": 21499255,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-resume\\matrix-direct-cpu1000-rate95-c50-01",
+        "dispatches_per_s_in_window": 86.8,
+        "pending_at_last_arrival": 492,
+        "arrivals_at_active_limit": 5277,
+        "peak_active": 50,
+        "depth_at_0_10_20_30_40_50_last_s": [
+          1,
+          50,
+          117,
+          212,
+          273,
+          389,
+          492
+        ]
+      },
+      {
+        "ue": {
+          "start_utc": 1797464863.768047,
+          "end_utc": 1797464923.3241253,
+          "sample_seconds": 59.556078161,
+          "samples": 120,
+          "coverage": 0.9926013026833334,
+          "mean_cpu_m": 2.4709652573524834,
+          "peak_memory_mib": 114.8828125,
+          "cpu_stat_delta": {
+            "usage_usec": 147161,
+            "nr_periods": 173,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797464863.7680461,
+          "end_utc": 1797464923.3236322,
+          "sample_seconds": 59.55558605,
+          "samples": 120,
+          "coverage": 0.9925931008333334,
+          "mean_cpu_m": 785.4766798991141,
+          "peak_memory_mib": 148.43359375,
+          "cpu_stat_delta": {
+            "usage_usec": 46779524,
+            "nr_periods": 596,
+            "nr_throttled": 1,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0016778523489932886
+        },
+        "app-a": {
+          "start_utc": 1797464863.8496566,
+          "end_utc": 1797464922.9168072,
+          "sample_seconds": 59.067150678,
+          "samples": 119,
+          "coverage": 0.9844525113,
+          "mean_cpu_m": 362.0348324667837,
+          "peak_memory_mib": 67.1640625,
+          "cpu_stat_delta": {
+            "usage_usec": 21384366,
+            "nr_periods": 591,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-lower-caps\\matrix-direct-cpu1000-rate95-c50-02",
+        "dispatches_per_s_in_window": 88.16666666666667,
+        "pending_at_last_arrival": 412,
+        "arrivals_at_active_limit": 5573,
+        "peak_active": 50,
+        "depth_at_0_10_20_30_40_50_last_s": [
+          1,
+          109,
+          216,
+          267,
+          324,
+          355,
+          412
+        ]
+      },
+      {
+        "ue": {
+          "start_utc": 1797467198.3616047,
+          "end_utc": 1797467257.9927444,
+          "sample_seconds": 59.631139857,
+          "samples": 120,
+          "coverage": 0.99385233095,
+          "mean_cpu_m": 3.0503525580124817,
+          "peak_memory_mib": 189.10546875,
+          "cpu_stat_delta": {
+            "usage_usec": 181896,
+            "nr_periods": 242,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797467198.3617885,
+          "end_utc": 1797467257.981732,
+          "sample_seconds": 59.619943317,
+          "samples": 120,
+          "coverage": 0.99366572195,
+          "mean_cpu_m": 612.3796496396458,
+          "peak_memory_mib": 161.69140625,
+          "cpu_stat_delta": {
+            "usage_usec": 36510040,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797467198.3815308,
+          "end_utc": 1797467257.978432,
+          "sample_seconds": 59.596901111,
+          "samples": 120,
+          "coverage": 0.9932816851833334,
+          "mean_cpu_m": 347.4660865576092,
+          "peak_memory_mib": 137.2890625,
+          "cpu_stat_delta": {
+            "usage_usec": 20707902,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-lower-caps\\matrix-direct-cpu1000-rate95-c50-03",
+        "dispatches_per_s_in_window": 94.23333333333333,
+        "pending_at_last_arrival": 47,
+        "arrivals_at_active_limit": 691,
+        "peak_active": 50,
+        "depth_at_0_10_20_30_40_50_last_s": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          47
+        ]
+      }
+    ]
+  },
+  {
+    "rate": 95.0,
+    "upf_cpu_m": 1000,
+    "path": "direct",
+    "concurrency": 100,
+    "runs": [
+      {
+        "ue": {
+          "start_utc": 1797467539.1433063,
+          "end_utc": 1797467598.7860875,
+          "sample_seconds": 59.642781315,
+          "samples": 120,
+          "coverage": 0.99404635525,
+          "mean_cpu_m": 2.5565373820293646,
+          "peak_memory_mib": 193.69140625,
+          "cpu_stat_delta": {
+            "usage_usec": 152479,
+            "nr_periods": 200,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797467539.1775832,
+          "end_utc": 1797467598.796202,
+          "sample_seconds": 59.618618744,
+          "samples": 120,
+          "coverage": 0.9936436457333334,
+          "mean_cpu_m": 702.388077452974,
+          "peak_memory_mib": 248.5546875,
+          "cpu_stat_delta": {
+            "usage_usec": 41875407,
+            "nr_periods": 596,
+            "nr_throttled": 8,
+            "throttled_usec": 9612
+          },
+          "throttled_fraction": 0.013422818791946308
+        },
+        "app-a": {
+          "start_utc": 1797467539.15041,
+          "end_utc": 1797467598.79392,
+          "sample_seconds": 59.643510161,
+          "samples": 120,
+          "coverage": 0.9940585026833334,
+          "mean_cpu_m": 350.0775347332428,
+          "peak_memory_mib": 82.265625,
+          "cpu_stat_delta": {
+            "usage_usec": 20879853,
+            "nr_periods": 597,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-direct100\\matrix-direct-cpu1000-rate95-c100-01",
+        "dispatches_per_s_in_window": 89.86666666666666,
+        "pending_at_last_arrival": 308,
+        "arrivals_at_active_limit": 5198,
+        "peak_active": 100,
+        "depth_at_0_10_20_30_40_50_last_s": [
+          1,
+          89,
+          171,
+          195,
+          251,
+          301,
+          308
+        ]
+      },
+      {
+        "ue": {
+          "start_utc": 1797467675.6340208,
+          "end_utc": 1797467735.2798655,
+          "sample_seconds": 59.645844912,
+          "samples": 120,
+          "coverage": 0.9940974152000001,
+          "mean_cpu_m": 3.2806476341930773,
+          "peak_memory_mib": 199.125,
+          "cpu_stat_delta": {
+            "usage_usec": 195677,
+            "nr_periods": 254,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797467675.6379583,
+          "end_utc": 1797467735.2303765,
+          "sample_seconds": 59.59241814,
+          "samples": 120,
+          "coverage": 0.9932069689999999,
+          "mean_cpu_m": 719.3409050676929,
+          "peak_memory_mib": 281.2890625,
+          "cpu_stat_delta": {
+            "usage_usec": 42867264,
+            "nr_periods": 596,
+            "nr_throttled": 6,
+            "throttled_usec": 8238
+          },
+          "throttled_fraction": 0.010067114093959731
+        },
+        "app-a": {
+          "start_utc": 1797467675.6421852,
+          "end_utc": 1797467735.299906,
+          "sample_seconds": 59.657720649,
+          "samples": 120,
+          "coverage": 0.99429534415,
+          "mean_cpu_m": 358.5264868874692,
+          "peak_memory_mib": 88.46484375,
+          "cpu_stat_delta": {
+            "usage_usec": 21388873,
+            "nr_periods": 597,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-direct100\\matrix-direct-cpu1000-rate95-c100-02",
+        "dispatches_per_s_in_window": 88.85,
+        "pending_at_last_arrival": 369,
+        "arrivals_at_active_limit": 5259,
+        "peak_active": 100,
+        "depth_at_0_10_20_30_40_50_last_s": [
+          1,
+          50,
+          100,
+          143,
+          223,
+          309,
+          369
+        ]
+      },
+      {
+        "ue": {
+          "start_utc": 1797468150.371705,
+          "end_utc": 1797468209.917359,
+          "sample_seconds": 59.545654069,
+          "samples": 120,
+          "coverage": 0.9924275678166666,
+          "mean_cpu_m": 2.9776480378323207,
+          "peak_memory_mib": 214.15625,
+          "cpu_stat_delta": {
+            "usage_usec": 177306,
+            "nr_periods": 229,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797468150.4174738,
+          "end_utc": 1797468209.9839168,
+          "sample_seconds": 59.566442883,
+          "samples": 120,
+          "coverage": 0.99277404805,
+          "mean_cpu_m": 580.0428114847316,
+          "peak_memory_mib": 109.67578125,
+          "cpu_stat_delta": {
+            "usage_usec": 34551087,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797468150.3804672,
+          "end_utc": 1797468209.9192927,
+          "sample_seconds": 59.538825494,
+          "samples": 120,
+          "coverage": 0.9923137582333333,
+          "mean_cpu_m": 349.05142699017983,
+          "peak_memory_mib": 86.19140625,
+          "cpu_stat_delta": {
+            "usage_usec": 20782112,
+            "nr_periods": 595,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-direct100\\matrix-direct-cpu1000-rate95-c100-03",
+        "dispatches_per_s_in_window": 95.0,
+        "pending_at_last_arrival": 1,
+        "arrivals_at_active_limit": 0,
+        "peak_active": 44,
+        "depth_at_0_10_20_30_40_50_last_s": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "rate": 95.0,
+    "upf_cpu_m": 1000,
+    "path": "via-ue",
+    "concurrency": 25,
+    "runs": [
+      {
+        "ue": {
+          "start_utc": 1797463979.6689851,
+          "end_utc": 1797464038.7332141,
+          "sample_seconds": 59.064229243,
+          "samples": 119,
+          "coverage": 0.9844038207166667,
+          "mean_cpu_m": 604.5364928592843,
+          "peak_memory_mib": 651.98046875,
+          "cpu_stat_delta": {
+            "usage_usec": 35706482,
+            "nr_periods": 591,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797463979.2313282,
+          "end_utc": 1797464038.8267508,
+          "sample_seconds": 59.595422624,
+          "samples": 120,
+          "coverage": 0.9932570437333333,
+          "mean_cpu_m": 584.2462804513797,
+          "peak_memory_mib": 98.06640625,
+          "cpu_stat_delta": {
+            "usage_usec": 34818404,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797463979.2315516,
+          "end_utc": 1797464038.8372533,
+          "sample_seconds": 59.605701654,
+          "samples": 120,
+          "coverage": 0.9934283609,
+          "mean_cpu_m": 351.4836570771928,
+          "peak_memory_mib": 86.44921875,
+          "cpu_stat_delta": {
+            "usage_usec": 20950430,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-resume\\matrix-via-ue-cpu1000-rate95-c25-01",
+        "dispatches_per_s_in_window": 88.05,
+        "pending_at_last_arrival": 417,
+        "arrivals_at_active_limit": 5610,
+        "peak_active": 25,
+        "depth_at_0_10_20_30_40_50_last_s": [
+          1,
+          81,
+          146,
+          203,
+          288,
+          348,
+          417
+        ]
+      },
+      {
+        "ue": {
+          "start_utc": 1797465310.7281654,
+          "end_utc": 1797465370.3244085,
+          "sample_seconds": 59.596243068,
+          "samples": 120,
+          "coverage": 0.9932707178,
+          "mean_cpu_m": 611.5791553909299,
+          "peak_memory_mib": 167.03515625,
+          "cpu_stat_delta": {
+            "usage_usec": 36447820,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797465310.728187,
+          "end_utc": 1797465370.3240612,
+          "sample_seconds": 59.595874138,
+          "samples": 120,
+          "coverage": 0.9932645689666667,
+          "mean_cpu_m": 565.7797035063602,
+          "peak_memory_mib": 115.01953125,
+          "cpu_stat_delta": {
+            "usage_usec": 33718136,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797465310.6694775,
+          "end_utc": 1797465370.22789,
+          "sample_seconds": 59.55841271,
+          "samples": 120,
+          "coverage": 0.9926402118333333,
+          "mean_cpu_m": 353.05381797842074,
+          "peak_memory_mib": 74.90234375,
+          "cpu_stat_delta": {
+            "usage_usec": 21027325,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-lower-caps\\matrix-via-ue-cpu1000-rate95-c25-02",
+        "dispatches_per_s_in_window": 85.16666666666667,
+        "pending_at_last_arrival": 592,
+        "arrivals_at_active_limit": 5621,
+        "peak_active": 25,
+        "depth_at_0_10_20_30_40_50_last_s": [
+          1,
+          135,
+          258,
+          360,
+          467,
+          539,
+          592
+        ]
+      },
+      {
+        "ue": {
+          "start_utc": 1797466748.373885,
+          "end_utc": 1797466807.9871492,
+          "sample_seconds": 59.61326432,
+          "samples": 120,
+          "coverage": 0.9935544053333333,
+          "mean_cpu_m": 607.5396711306951,
+          "peak_memory_mib": 208.53125,
+          "cpu_stat_delta": {
+            "usage_usec": 36217423,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797466748.4033332,
+          "end_utc": 1797466808.0068212,
+          "sample_seconds": 59.603487956,
+          "samples": 120,
+          "coverage": 0.9933914659333334,
+          "mean_cpu_m": 577.4046315109243,
+          "peak_memory_mib": 95.69140625,
+          "cpu_stat_delta": {
+            "usage_usec": 34415330,
+            "nr_periods": 597,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797466748.4032333,
+          "end_utc": 1797466808.0000224,
+          "sample_seconds": 59.596789286,
+          "samples": 120,
+          "coverage": 0.9932798214333334,
+          "mean_cpu_m": 349.35519596675607,
+          "peak_memory_mib": 121.9765625,
+          "cpu_stat_delta": {
+            "usage_usec": 20820448,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-lower-caps\\matrix-via-ue-cpu1000-rate95-c25-03",
+        "dispatches_per_s_in_window": 84.88333333333334,
+        "pending_at_last_arrival": 608,
+        "arrivals_at_active_limit": 5663,
+        "peak_active": 25,
+        "depth_at_0_10_20_30_40_50_last_s": [
+          1,
+          111,
+          213,
+          325,
+          428,
+          539,
+          608
+        ]
+      }
+    ]
+  },
+  {
+    "rate": 95.0,
+    "upf_cpu_m": 1000,
+    "path": "via-ue",
+    "concurrency": 50,
+    "runs": [
+      {
+        "ue": {
+          "start_utc": 1797464256.113901,
+          "end_utc": 1797464315.7811103,
+          "sample_seconds": 59.667209445,
+          "samples": 120,
+          "coverage": 0.99445349075,
+          "mean_cpu_m": 509.6363192253862,
+          "peak_memory_mib": 694.88671875,
+          "cpu_stat_delta": {
+            "usage_usec": 30408577,
+            "nr_periods": 591,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797464256.0346742,
+          "end_utc": 1797464315.6865728,
+          "sample_seconds": 59.651898507,
+          "samples": 120,
+          "coverage": 0.99419830845,
+          "mean_cpu_m": 489.4412203255176,
+          "peak_memory_mib": 156.859375,
+          "cpu_stat_delta": {
+            "usage_usec": 29196098,
+            "nr_periods": 588,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797464256.1125689,
+          "end_utc": 1797464315.7253609,
+          "sample_seconds": 59.612791968,
+          "samples": 120,
+          "coverage": 0.9935465328,
+          "mean_cpu_m": 240.71506343307794,
+          "peak_memory_mib": 92.54296875,
+          "cpu_stat_delta": {
+            "usage_usec": 14349697,
+            "nr_periods": 591,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-resume\\matrix-via-ue-cpu1000-rate95-c50-01",
+        "dispatches_per_s_in_window": 56.36666666666667,
+        "pending_at_last_arrival": 2047,
+        "arrivals_at_active_limit": 5582,
+        "peak_active": 50,
+        "depth_at_0_10_20_30_40_50_last_s": [
+          1,
+          386,
+          773,
+          1173,
+          1557,
+          1943,
+          2047
+        ]
+      },
+      {
+        "ue": {
+          "start_utc": 1797465003.5663786,
+          "end_utc": 1797465063.1902547,
+          "sample_seconds": 59.623876141,
+          "samples": 120,
+          "coverage": 0.9937312690166666,
+          "mean_cpu_m": 580.0218174044393,
+          "peak_memory_mib": 183.74609375,
+          "cpu_stat_delta": {
+            "usage_usec": 34583149,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797465003.5764606,
+          "end_utc": 1797465063.1903472,
+          "sample_seconds": 59.61388659,
+          "samples": 120,
+          "coverage": 0.9935647765,
+          "mean_cpu_m": 454.35511001464465,
+          "peak_memory_mib": 103.99609375,
+          "cpu_stat_delta": {
+            "usage_usec": 27085874,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797465003.6444414,
+          "end_utc": 1797465062.7879965,
+          "sample_seconds": 59.143555115,
+          "samples": 119,
+          "coverage": 0.9857259185833332,
+          "mean_cpu_m": 276.9304274684368,
+          "peak_memory_mib": 65.8984375,
+          "cpu_stat_delta": {
+            "usage_usec": 16378650,
+            "nr_periods": 591,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-lower-caps\\matrix-via-ue-cpu1000-rate95-c50-02",
+        "dispatches_per_s_in_window": 62.93333333333333,
+        "pending_at_last_arrival": 1925,
+        "arrivals_at_active_limit": 5595,
+        "peak_active": 50,
+        "depth_at_0_10_20_30_40_50_last_s": [
+          1,
+          298,
+          630,
+          946,
+          1271,
+          1593,
+          1925
+        ]
+      },
+      {
+        "ue": {
+          "start_utc": 1797467030.1972198,
+          "end_utc": 1797467089.8774607,
+          "sample_seconds": 59.680240895,
+          "samples": 120,
+          "coverage": 0.9946706815833333,
+          "mean_cpu_m": 527.2200233802357,
+          "peak_memory_mib": 250.21484375,
+          "cpu_stat_delta": {
+            "usage_usec": 31464618,
+            "nr_periods": 597,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "upf-a": {
+          "start_utc": 1797467030.1970344,
+          "end_utc": 1797467089.8143194,
+          "sample_seconds": 59.617285066,
+          "samples": 120,
+          "coverage": 0.9936214177666667,
+          "mean_cpu_m": 492.5995701999584,
+          "peak_memory_mib": 161.36328125,
+          "cpu_stat_delta": {
+            "usage_usec": 29367449,
+            "nr_periods": 597,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "app-a": {
+          "start_utc": 1797467030.2003376,
+          "end_utc": 1797467089.878657,
+          "sample_seconds": 59.678319393,
+          "samples": 120,
+          "coverage": 0.99463865655,
+          "mean_cpu_m": 246.68685629452906,
+          "peak_memory_mib": 132.94921875,
+          "cpu_stat_delta": {
+            "usage_usec": 14721857,
+            "nr_periods": 596,
+            "nr_throttled": 0,
+            "throttled_usec": 0
+          },
+          "throttled_fraction": 0.0
+        },
+        "directory": "results\\concurrency-sensitivity-lower-caps\\matrix-via-ue-cpu1000-rate95-c50-03",
+        "dispatches_per_s_in_window": 55.88333333333333,
+        "pending_at_last_arrival": 2042,
+        "arrivals_at_active_limit": 5630,
+        "peak_active": 50,
+        "depth_at_0_10_20_30_40_50_last_s": [
+          1,
+          385,
+          707,
+          1120,
+          1554,
+          1957,
+          2042
+        ]
+      }
+    ]
+  }
+]

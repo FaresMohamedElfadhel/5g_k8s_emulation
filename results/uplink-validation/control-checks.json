@@ -1,0 +1,99 @@
+{
+  "before": {
+    "namespace": "slice-a",
+    "slice_id": "slice-a",
+    "replicas": 1,
+    "ready_replicas": 1,
+    "resources": {
+      "limits": {
+        "cpu": "800m",
+        "memory": "512Mi"
+      },
+      "requests": {
+        "cpu": "800m",
+        "memory": "512Mi"
+      }
+    },
+    "quota_hard": {
+      "limits.cpu": "1",
+      "limits.memory": "1Gi"
+    },
+    "quota_allocated": {
+      "limits.cpu": "1",
+      "limits.memory": "768Mi"
+    },
+    "app_a_allocated": {
+      "cpu_m": 200,
+      "memory_mib": 256
+    }
+  },
+  "scale_action": {
+    "replicas": 2,
+    "cpu_m": 400,
+    "memory_mib": 256,
+    "generation": 4
+  },
+  "after": {
+    "namespace": "slice-a",
+    "slice_id": "slice-a",
+    "replicas": 2,
+    "ready_replicas": 2,
+    "resources": {
+      "limits": {
+        "cpu": "400m",
+        "memory": "256Mi"
+      },
+      "requests": {
+        "cpu": "400m",
+        "memory": "256Mi"
+      }
+    },
+    "quota_hard": {
+      "limits.cpu": "1",
+      "limits.memory": "1Gi"
+    },
+    "quota_allocated": {
+      "limits.cpu": "1",
+      "limits.memory": "768Mi"
+    },
+    "app_a_allocated": {
+      "cpu_m": 200,
+      "memory_mib": 256
+    }
+  },
+  "old_ticket_served_by": [
+    "upf-a-5d476b9dcc-6rrsq",
+    "upf-a-5d476b9dcc-jvcpd"
+  ],
+  "warmup": [],
+  "control_quota_rejection": "{\"detail\":\"Desired UPF limits plus App-A exceed the slice-a namespace budget\"}",
+  "kubernetes_quota_rejection": "Error from server (Forbidden): error when creating \"STDIN\": pods \"quota-validation\" is forbidden: exceeded quota: upf-budget, requested: limits.cpu=400m, used: limits.cpu=1, limited: limits.cpu=1",
+  "restored": {
+    "namespace": "slice-a",
+    "slice_id": "slice-a",
+    "replicas": 1,
+    "ready_replicas": 1,
+    "resources": {
+      "limits": {
+        "cpu": "800m",
+        "memory": "512Mi"
+      },
+      "requests": {
+        "cpu": "800m",
+        "memory": "512Mi"
+      }
+    },
+    "quota_hard": {
+      "limits.cpu": "1",
+      "limits.memory": "1Gi"
+    },
+    "quota_allocated": {
+      "limits.cpu": "1",
+      "limits.memory": "768Mi"
+    },
+    "app_a_allocated": {
+      "cpu_m": 200,
+      "memory_mib": 256
+    }
+  }
+}

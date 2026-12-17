@@ -1,0 +1,18 @@
+﻿[
+    {
+        "pod":  "app-a-6b945cf677-kpl8l",
+        "restartCount":  1,
+        "lastTermination":  {
+                                "containerID":  "containerd://81111b6d38e1528714cf24c6b57296fafdbe0a1331c298215a69d382e6b639d7",
+                                "exitCode":  137,
+                                "finishedAt":  "2026-12-09T22:28:26Z",
+                                "reason":  "OOMKilled",
+                                "startedAt":  "2026-12-09T22:26:19Z"
+                            }
+    },
+    {
+        "pod":  "upf-a-66df99787c-ttwfq",
+        "restartCount":  0,
+        "lastTermination":  null
+    }
+]

@@ -1,0 +1,64 @@
+{
+  "run_id": "8bb8cdf23398",
+  "ues_configured": 30,
+  "upload_concurrency_configured": 10,
+  "upload_size_bytes": 65539,
+  "upload_sizes_bytes": [
+    65539
+  ],
+  "chunk_size_bytes": 4096,
+  "upload_start_rate_limit_per_second": 10.0,
+  "burst_requested": false,
+  "launch_window_seconds": 0.45,
+  "per_upload_timeout_seconds": 130,
+  "registration_concurrency": 30,
+  "registration_attempted": 30,
+  "registered": 30,
+  "registration_seconds": 0.469,
+  "registration_failures": {},
+  "ticket_refresh_attempts": 0,
+  "ticket_refresh_failed": 0,
+  "ticket_refresh_wall_seconds_sum": 0.0,
+  "uploads_attempted": 5,
+  "uploads_not_attempted": 25,
+  "registered_without_upload_attempt": 25,
+  "uploads_admitted_confirmed": 5,
+  "uploads_rejected_confirmed": 0,
+  "uploads_admission_unknown": 0,
+  "uploads_completed": 5,
+  "uploads_with_recorded_outcome": 5,
+  "uploads_successful": 5,
+  "uploads_failed": 0,
+  "upload_failures": {},
+  "uploads_interrupted": 0,
+  "peak_client_uploads_in_flight": 1,
+  "peak_upf_admission_snapshot": {
+    "upf-a-6fdc67fdb5-nm2zd": 1
+  },
+  "successful_uploads_by_upf_pod": {
+    "upf-a-6fdc67fdb5-nm2zd": 5
+  },
+  "successful_bytes": 327695,
+  "upload_phase_seconds": 0.437,
+  "successful_payload_mbps": 5.998,
+  "successful_payload_mib_per_s": 0.715,
+  "successful_uploads_per_s": 11.441,
+  "successful_latency_ms": {
+    "average": 11.318,
+    "p50": 12,
+    "p95": 14,
+    "p99": 14
+  },
+  "metrics_samples": {
+    "unavailable": 1
+  },
+  "metrics_requested": true,
+  "interrupted": "",
+  "measurement_limits": [
+    "Admission is a lower bound confirmed by UPF response headers; lost responses may hide admissions.",
+    "Client in-flight includes connection establishment and is not simultaneous CPU use.",
+    "Upload phase includes the client, port-forward, all three HTTP hops, and any ticket refresh stalls.",
+    "Latency percentiles are histogram upper estimates, roughly 1 ms or 1% bucket granularity.",
+    "Metrics samples are snapshots; a short burst can finish between samples."
+  ]
+}

@@ -1,0 +1,14 @@
+﻿{
+    "name":  "ue-75f598f9d5-8dpkw",
+    "uid":  "ef68ade2-c9bf-4c59-8cb1-05ab97197b74",
+    "restartCount":  1,
+    "lastState":  {
+                      "terminated":  {
+                                         "containerID":  "containerd://21e2c4b8635ae7b19a030c064ef7f2045e71156b9f19f766369e747c2f7ade37",
+                                         "exitCode":  137,
+                                         "finishedAt":  "2026-12-13T02:32:41Z",
+                                         "reason":  "OOMKilled",
+                                         "startedAt":  "2026-12-13T02:28:46Z"
+                                     }
+                  }
+}

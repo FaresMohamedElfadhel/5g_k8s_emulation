@@ -1,0 +1,60 @@
+
+0.000s core/ue rc=0 (before)
+ue-7f45f76b57-2w9cl emulator 163.955555m 68.94921875Mi
+
+0.000s slice-a/upf-a rc=0 (before)
+upf-a-7ccdb845cb-4zdwm emulator 57.500187999999994m 50.11328125Mi
+upf-a-7ccdb845cb-xfb6t emulator 64.015805m 52.15625Mi
+
+0.000s apps/app-a rc=0 (before)
+app-a-7566df8648-4jjbc emulator 41.848448m 46.9296875Mi
+
+1.553s core/ue rc=0 (upload)
+ue-7f45f76b57-2w9cl emulator 163.955555m 68.94921875Mi
+
+1.553s slice-a/upf-a rc=0 (upload)
+upf-a-7ccdb845cb-4zdwm emulator 57.500187999999994m 50.11328125Mi
+upf-a-7ccdb845cb-xfb6t emulator 64.015805m 52.15625Mi
+
+1.553s apps/app-a rc=0 (upload)
+app-a-7566df8648-4jjbc emulator 41.848448m 46.9296875Mi
+
+2.555s core/ue rc=0 (upload)
+ue-7f45f76b57-2w9cl emulator 163.955555m 68.94921875Mi
+
+2.555s slice-a/upf-a rc=0 (upload)
+upf-a-7ccdb845cb-4zdwm emulator 57.500187999999994m 50.11328125Mi
+upf-a-7ccdb845cb-xfb6t emulator 64.015805m 52.15625Mi
+
+2.555s apps/app-a rc=0 (upload)
+app-a-7566df8648-4jjbc emulator 41.848448m 46.9296875Mi
+
+3.559s core/ue rc=0 (upload)
+ue-7f45f76b57-2w9cl emulator 163.955555m 68.94921875Mi
+
+3.559s slice-a/upf-a rc=0 (upload)
+upf-a-7ccdb845cb-4zdwm emulator 57.500187999999994m 50.11328125Mi
+upf-a-7ccdb845cb-xfb6t emulator 64.015805m 52.15625Mi
+
+3.559s apps/app-a rc=0 (upload)
+app-a-7566df8648-4jjbc emulator 41.848448m 46.9296875Mi
+
+4.572s core/ue rc=0 (upload)
+ue-7f45f76b57-2w9cl emulator 163.955555m 68.94921875Mi
+
+4.572s slice-a/upf-a rc=0 (upload)
+upf-a-7ccdb845cb-4zdwm emulator 57.500187999999994m 50.11328125Mi
+upf-a-7ccdb845cb-xfb6t emulator 64.015805m 52.15625Mi
+
+4.572s apps/app-a rc=0 (upload)
+app-a-7566df8648-4jjbc emulator 41.848448m 46.9296875Mi
+
+4.790s core/ue rc=0 (after)
+ue-7f45f76b57-2w9cl emulator 163.955555m 68.94921875Mi
+
+4.790s slice-a/upf-a rc=0 (after)
+upf-a-7ccdb845cb-4zdwm emulator 57.500187999999994m 50.11328125Mi
+upf-a-7ccdb845cb-xfb6t emulator 64.015805m 52.15625Mi
+
+4.790s apps/app-a rc=0 (after)
+app-a-7566df8648-4jjbc emulator 41.848448m 46.9296875Mi

@@ -1,0 +1,13 @@
+elapsed_s,phase,namespace,component,pod,pod_uid,pod_created_utc,container,metrics_timestamp_utc,metrics_window,cpu_m,memory_mib,cpu_request_m,memory_request_mib,cpu_limit_m,memory_limit_mib,ready,restart_count,last_termination_reason,last_termination_utc
+0.0,before,core,ue,ue-7f45f76b57-2w9cl,c1224ce3-bb81-4840-bdee-1384c5bd3ae8,2026-12-13T02:35:07Z,emulator,2026-12-13T03:49:42Z,12.842s,8.293956999999999,134.6171875,25.0,48.0,2000.0,768.0,True,0,,
+0.0,before,slice-a,upf-a,upf-a-7ccdb845cb-9szcd,4a5be953-9dd8-4fde-8b01-afbfeda931f7,2026-12-13T03:49:02Z,emulator,2026-12-13T03:49:34Z,16.257s,8.917512,42.5234375,500.0,256.0,500.0,256.0,True,0,,
+0.0,before,slice-a,upf-a,upf-a-7ccdb845cb-c96k4,0d54391c-e2b4-45ac-91a4-a33faed2a422,2026-12-13T03:49:02Z,emulator,2026-12-13T03:49:39Z,11.341s,7.7114009999999995,44.2890625,500.0,256.0,500.0,256.0,True,0,,
+0.0,before,apps,app-a,app-a-7566df8648-4jjbc,9d33424c-4c27-4258-b5e4-7e221ccd81e7,2026-12-13T02:35:07Z,emulator,2026-12-13T03:49:33Z,13.432s,7.243075999999999,64.97265625,250.0,256.0,500.0,768.0,True,0,,
+0.402,upload,core,ue,ue-7f45f76b57-2w9cl,c1224ce3-bb81-4840-bdee-1384c5bd3ae8,2026-12-13T02:35:07Z,emulator,2026-12-13T03:49:57Z,15.55s,13.187845,134.55859375,25.0,48.0,2000.0,768.0,True,0,,
+0.402,upload,slice-a,upf-a,upf-a-7ccdb845cb-9szcd,4a5be953-9dd8-4fde-8b01-afbfeda931f7,2026-12-13T03:49:02Z,emulator,2026-12-13T03:49:47Z,12.876s,7.8699129999999995,44.33203125,500.0,256.0,500.0,256.0,True,0,,
+0.402,upload,slice-a,upf-a,upf-a-7ccdb845cb-c96k4,0d54391c-e2b4-45ac-91a4-a33faed2a422,2026-12-13T03:49:02Z,emulator,2026-12-13T03:49:51Z,11.502s,7.29134,43.27734375,500.0,256.0,500.0,256.0,True,0,,
+0.402,upload,apps,app-a,app-a-7566df8648-4jjbc,9d33424c-4c27-4258-b5e4-7e221ccd81e7,2026-12-13T02:35:07Z,emulator,2026-12-13T03:49:47Z,14.535s,7.106363,66.2421875,250.0,256.0,500.0,768.0,True,0,,
+0.688,after,core,ue,ue-7f45f76b57-2w9cl,c1224ce3-bb81-4840-bdee-1384c5bd3ae8,2026-12-13T02:35:07Z,emulator,2026-12-13T03:49:57Z,15.55s,13.187845,134.55859375,25.0,48.0,2000.0,768.0,True,0,,
+0.688,after,slice-a,upf-a,upf-a-7ccdb845cb-9szcd,4a5be953-9dd8-4fde-8b01-afbfeda931f7,2026-12-13T03:49:02Z,emulator,2026-12-13T03:49:47Z,12.876s,7.8699129999999995,44.33203125,500.0,256.0,500.0,256.0,True,0,,
+0.688,after,slice-a,upf-a,upf-a-7ccdb845cb-c96k4,0d54391c-e2b4-45ac-91a4-a33faed2a422,2026-12-13T03:49:02Z,emulator,2026-12-13T03:49:51Z,11.502s,7.29134,43.27734375,500.0,256.0,500.0,256.0,True,0,,
+0.688,after,apps,app-a,app-a-7566df8648-4jjbc,9d33424c-4c27-4258-b5e4-7e221ccd81e7,2026-12-13T02:35:07Z,emulator,2026-12-13T03:49:47Z,14.535s,7.106363,66.2421875,250.0,256.0,500.0,768.0,True,0,,

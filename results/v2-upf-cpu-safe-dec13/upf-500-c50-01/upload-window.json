@@ -1,0 +1,40 @@
+{
+  "upload_started_utc": null,
+  "upload_finished_utc": null,
+  "directory": "upf-500-c50-01",
+  "status": "failed",
+  "unstable": false,
+  "successful_uploads": 0,
+  "detail": "{'summary.json': 'cat: /tmp/capacity-results/summary.json: No such file or directory\\ncommand terminated with exit code 1'}",
+  "throughput_mib_s": null,
+  "latency_s": {
+    "p50": 0.729974,
+    "p95": 1.6857829999999998,
+    "p99": 2.296523
+  },
+  "successful_bytes": 0,
+  "upload_seconds": null,
+  "admitted": 0,
+  "peak_concurrency": null,
+  "serving_pods": {},
+  "admission_peaks": {},
+  "upload_failures": {},
+  "registration_failures": {},
+  "upload_cgroups": {
+    "upf-a-5cb7fdbc88-hlnvt": {
+      "component": "upf-a",
+      "uid": "84979c68-3eba-4150-adf2-453ef31ae76a",
+      "error": "Missing cgroup log or upload boundaries"
+    },
+    "app-a-69b75c5d4c-tg592": {
+      "component": "app-a",
+      "uid": "d720d84c-4c0c-4da8-bc42-e6c054468339",
+      "error": "Missing cgroup log or upload boundaries"
+    }
+  },
+  "generator": {},
+  "app_headroom": false,
+  "generator_headroom": false,
+  "restarts": null,
+  "oom": null
+}

@@ -1,0 +1,50 @@
+
+0.000s core/ue rc=0 (before)
+ue-7f45f76b57-2w9cl emulator 38.230879m 77.765625Mi
+
+0.000s slice-a/upf-a rc=0 (before)
+upf-a-7ccdb845cb-4zdwm emulator 26.702537m 48.1484375Mi
+upf-a-7ccdb845cb-xfb6t emulator 14.603430999999999m 48.921875Mi
+
+0.000s apps/app-a rc=0 (before)
+app-a-7566df8648-4jjbc emulator 45.366807m 46.77734375Mi
+
+1.830s core/ue rc=0 (upload)
+ue-7f45f76b57-2w9cl emulator 38.230879m 77.765625Mi
+
+1.830s slice-a/upf-a rc=0 (upload)
+upf-a-7ccdb845cb-4zdwm emulator 26.702537m 48.1484375Mi
+upf-a-7ccdb845cb-xfb6t emulator 14.603430999999999m 48.921875Mi
+
+1.830s apps/app-a rc=0 (upload)
+app-a-7566df8648-4jjbc emulator 45.366807m 46.77734375Mi
+
+2.833s core/ue rc=0 (upload)
+ue-7f45f76b57-2w9cl emulator 38.230879m 77.765625Mi
+
+2.833s slice-a/upf-a rc=0 (upload)
+upf-a-7ccdb845cb-4zdwm emulator 26.702537m 48.1484375Mi
+upf-a-7ccdb845cb-xfb6t emulator 14.603430999999999m 48.921875Mi
+
+2.833s apps/app-a rc=0 (upload)
+app-a-7566df8648-4jjbc emulator 45.366807m 46.77734375Mi
+
+3.841s core/ue rc=0 (upload)
+ue-7f45f76b57-2w9cl emulator 38.230879m 77.765625Mi
+
+3.841s slice-a/upf-a rc=0 (upload)
+upf-a-7ccdb845cb-4zdwm emulator 26.702537m 48.1484375Mi
+upf-a-7ccdb845cb-xfb6t emulator 14.603430999999999m 48.921875Mi
+
+3.841s apps/app-a rc=0 (upload)
+app-a-7566df8648-4jjbc emulator 45.366807m 46.77734375Mi
+
+4.709s core/ue rc=0 (after)
+ue-7f45f76b57-2w9cl emulator 38.230879m 77.765625Mi
+
+4.709s slice-a/upf-a rc=0 (after)
+upf-a-7ccdb845cb-4zdwm emulator 26.702537m 48.1484375Mi
+upf-a-7ccdb845cb-xfb6t emulator 14.603430999999999m 48.921875Mi
+
+4.709s apps/app-a rc=0 (after)
+app-a-7566df8648-4jjbc emulator 45.366807m 46.77734375Mi

@@ -1,0 +1,38 @@
+{
+  "before": [
+    {
+      "pod": "app-a-55fd9db5fb-w2hsx",
+      "uid": "892e6326-764c-44f4-90df-f1c9cccd7110",
+      "restart_count": 0,
+      "last_state": {}
+    }
+  ],
+  "after": [
+    {
+      "pod": "app-a-55fd9db5fb-w2hsx",
+      "uid": "892e6326-764c-44f4-90df-f1c9cccd7110",
+      "restart_count": 0,
+      "last_state": {}
+    }
+  ],
+  "events": [
+    "LAST SEEN   TYPE      REASON              OBJECT                        MESSAGE",
+    "3m50s       Normal    SuccessfulCreate    replicaset/app-a-64f79474c    Created pod: app-a-64f79474c-w7qhd",
+    "3m50s       Normal    Pulled              pod/app-a-64f79474c-w7qhd     Container image \"5g-core-emulator:78d9b155690e\" already present on machine and can be accessed by the pod",
+    "3m50s       Normal    ScalingReplicaSet   deployment/app-a              Scaled up replica set app-a-64f79474c from 0 to 1",
+    "3m50s       Normal    Created             pod/app-a-64f79474c-w7qhd     Container created",
+    "3m50s       Normal    Scheduled           pod/app-a-64f79474c-w7qhd     Successfully assigned apps/app-a-64f79474c-w7qhd to minikube",
+    "3m49s       Warning   Unhealthy           pod/app-a-64f79474c-w7qhd     Readiness probe failed: Get \"http://10.244.0.21:8080/readyz\": dial tcp 10.244.0.21:8080: connect: connection refused",
+    "3m49s       Normal    Started             pod/app-a-64f79474c-w7qhd     Container started",
+    "2m7s        Normal    SuccessfulDelete    replicaset/app-a-64f79474c    Deleted pod: app-a-64f79474c-w7qhd",
+    "2m7s        Normal    Killing             pod/app-a-64f79474c-w7qhd     Stopping container emulator",
+    "2m7s        Normal    ScalingReplicaSet   deployment/app-a              Scaled down replica set app-a-64f79474c from 1 to 0",
+    "2m6s        Normal    SuccessfulCreate    replicaset/app-a-55fd9db5fb   Created pod: app-a-55fd9db5fb-w2hsx",
+    "2m6s        Normal    Scheduled           pod/app-a-55fd9db5fb-w2hsx    Successfully assigned apps/app-a-55fd9db5fb-w2hsx to minikube",
+    "2m6s        Normal    ScalingReplicaSet   deployment/app-a              Scaled up replica set app-a-55fd9db5fb from 0 to 1",
+    "2m5s        Normal    Pulled              pod/app-a-55fd9db5fb-w2hsx    Container image \"5g-core-emulator:56dad71b9ee3\" already present on machine and can be accessed by the pod",
+    "2m5s        Normal    Started             pod/app-a-55fd9db5fb-w2hsx    Container started",
+    "2m5s        Normal    Created             pod/app-a-55fd9db5fb-w2hsx    Container created",
+    "2m4s        Warning   Unhealthy           pod/app-a-55fd9db5fb-w2hsx    Readiness probe failed: Get \"http://10.244.0.27:8080/readyz\": dial tcp 10.244.0.27:8080: connect: connection refused"
+  ]
+}

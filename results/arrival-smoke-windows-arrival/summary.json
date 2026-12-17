@@ -1,0 +1,212 @@
+{
+  "run_id": "a91f8e626cc7",
+  "ues_configured": 12,
+  "upload_concurrency_configured": 4,
+  "workload_mode": "arrival",
+  "registration_url": "http://127.0.0.1:8075/register",
+  "upload_url": "http://127.0.0.1:8075/upload",
+  "upload_started_utc": 1797293319.2244787,
+  "upload_finished_utc": 1797293321.2257328,
+  "client_usage": {
+    "source": "generator_process",
+    "pod": null,
+    "error": "",
+    "peak_sampled_cpu_m": 124.152288,
+    "average_cpu_m": 31.230273,
+    "cpu_peak_basis": "samples_at_least_150ms",
+    "cpu_stat_delta": {}
+  },
+  "upload_size_bytes": 65536,
+  "upload_sizes_bytes": [
+    65536
+  ],
+  "chunk_size_bytes": 65536,
+  "upload_start_rate_limit_per_second": null,
+  "burst_requested": false,
+  "launch_window_seconds": 2.0,
+  "per_upload_timeout_seconds": 130,
+  "registration_concurrency": 12,
+  "registration_attempted": 12,
+  "registered": 12,
+  "registration_seconds": 0.161,
+  "registration_failures": {},
+  "ticket_refresh_attempts": 0,
+  "ticket_refresh_failed": 0,
+  "ticket_refresh_wall_seconds_sum": 0.0,
+  "uploads_attempted": 12,
+  "uploads_not_attempted": 0,
+  "registered_without_upload_attempt": 0,
+  "uploads_admitted_confirmed": 12,
+  "uploads_rejected_confirmed": 0,
+  "uploads_admission_unknown": 0,
+  "uploads_completed": 12,
+  "uploads_with_recorded_outcome": 12,
+  "uploads_successful": 12,
+  "uploads_failed": 0,
+  "upload_failures": {},
+  "uploads_interrupted": 0,
+  "peak_client_uploads_in_flight": 1,
+  "peak_upf_admission_snapshot": {
+    "upf-a-5c9665db64-rm9wb": 1
+  },
+  "successful_uploads_by_upf_pod": {
+    "upf-a-5c9665db64-rm9wb": 12
+  },
+  "successful_bytes": 786432,
+  "upload_phase_seconds": 2.001,
+  "successful_payload_mbps": 3.144,
+  "successful_payload_mib_per_s": 0.375,
+  "successful_uploads_per_s": 5.996,
+  "successful_latency_ms": {
+    "average": 9.608,
+    "p50": 9,
+    "p95": 15,
+    "p99": 15
+  },
+  "metrics_samples": {
+    "available": 1,
+    "unavailable": 2
+  },
+  "metrics_requested": true,
+  "interrupted": "",
+  "resource_monitoring": {
+    "experiment_started_utc": "2026-12-15T00:08:38.944692+00:00",
+    "upload_started_utc": 1797293319.2244787,
+    "upload_finished_utc": 1797293321.2257328,
+    "components": {
+      "ue": {
+        "namespace": "core",
+        "samples": {
+          "available": 3
+        },
+        "pods": {
+          "c1224ce3-bb81-4840-bdee-1384c5bd3ae8": {
+            "name": "ue-7f45f76b57-2w9cl",
+            "containers": {
+              "emulator": {
+                "samples": 3,
+                "unique_upload_samples": 1,
+                "restart_count": 1,
+                "restarts_during_run": 0,
+                "last_termination_reason": "Unknown",
+                "peak_cpu_m": 62.153934,
+                "peak_memory_mib": 237.21875
+              }
+            }
+          }
+        },
+        "peak_cpu_m": 62.153934,
+        "peak_memory_mib": 237.21875
+      },
+      "upf-a": {
+        "namespace": "slice-a",
+        "samples": {
+          "unavailable": 3
+        },
+        "pods": {
+          "69e746c9-6ab6-4956-8d72-ff6b3bf45c74": {
+            "name": "upf-a-5c9665db64-rm9wb",
+            "containers": {
+              "emulator": {
+                "samples": 0,
+                "unique_upload_samples": 0,
+                "restart_count": 0,
+                "restarts_during_run": 0
+              }
+            }
+          }
+        }
+      },
+      "app-a": {
+        "namespace": "apps",
+        "samples": {
+          "unavailable": 3
+        },
+        "pods": {
+          "0ddf480b-e1b0-40c4-974d-2f5b44879d89": {
+            "name": "app-a-7566df8648-jwdtw",
+            "containers": {
+              "emulator": {
+                "samples": 0,
+                "unique_upload_samples": 0,
+                "restart_count": 0,
+                "restarts_during_run": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "restarts_during_run": 0,
+    "terminations_during_run": [],
+    "oom_killed_observed": 0,
+    "errors": {}
+  },
+  "measurement_limits": [
+    "Admission is a lower bound confirmed by UPF response headers; lost responses may hide admissions.",
+    "Client in-flight includes connection establishment and is not simultaneous CPU use.",
+    "Upload phase covers the selected HTTP upload path and any ticket refresh stalls.",
+    "Latency percentiles are histogram upper estimates, roughly 1 ms or 1% bucket granularity.",
+    "Metrics samples are snapshots; a short burst can finish between samples."
+  ],
+  "arrival": {
+    "arrival_process": "constant",
+    "offered_rate_per_s": 6.0,
+    "offered_window_s": 2.0,
+    "scheduled_demands": 12,
+    "recorded_outcomes": 12,
+    "actually_scheduled_demands": 12,
+    "arrivals_in_window": 12,
+    "arrivals_per_s_in_window": 6.0,
+    "dispatched_demands": 12,
+    "dispatches_in_window": 12,
+    "dispatches_per_s_in_window": 6.0,
+    "successful_demands": 12,
+    "successful_completions_in_window": 12,
+    "successful_completions_per_s_in_window": 6.0,
+    "failed_dispatched_demands": 0,
+    "unserved_demands": 0,
+    "queue_overflow_drops": 0,
+    "outcomes": {
+      "successful": 12
+    },
+    "max_pending_configured": 8,
+    "peak_pending": 1,
+    "pending_at_last_arrival": 1,
+    "peak_active": 1,
+    "arrivals_at_active_limit": 0,
+    "sla_deadline_ms": 2000,
+    "sla_met_demands": 12,
+    "sla_violations": 0,
+    "sla_success_pct": 100.0,
+    "sla_violation_pct": 0.0,
+    "successful_delay_client_wait_pct": 29.540068452098136,
+    "successful_delay_scheduler_pct": 28.962266549091467,
+    "scheduling_delay_ms": {
+      "average": 3.949,
+      "p50": 4,
+      "p95": 13,
+      "p99": 13
+    },
+    "queue_wait_ms": {
+      "average": 4.028,
+      "p50": 4,
+      "p95": 13,
+      "p99": 13
+    },
+    "upload_latency_ms": {
+      "average": 9.608,
+      "p50": 9,
+      "p95": 15,
+      "p99": 15
+    },
+    "demand_to_completion_ms": {
+      "average": 13.636,
+      "p50": 14,
+      "p95": 21,
+      "p99": 21
+    },
+    "successful_completions_per_s_through_drain": 5.996,
+    "successful_payload_mib_per_s_through_drain": 0.375
+  }
+}

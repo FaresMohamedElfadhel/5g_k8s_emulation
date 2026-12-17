@@ -1,0 +1,18 @@
+
+0.718s rc=1
+error: Metrics API not available
+
+5.999s rc=1
+error: Metrics API not available
+
+11.246s rc=1
+error: Metrics API not available
+
+16.528s rc=1
+error: Metrics API not available
+
+21.762s rc=1
+error: Metrics API not available
+
+26.884s rc=1
+error: Metrics API not available

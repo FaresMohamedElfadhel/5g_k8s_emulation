@@ -1,0 +1,264 @@
+{
+  "configuration": {
+    "replicas": 2,
+    "cpu_m": 500,
+    "memory_mib": 256
+  },
+  "before": [
+    {
+      "namespace": "core",
+      "component": "ue",
+      "pod": "ue-7f45f76b57-2w9cl",
+      "uid": "c1224ce3-bb81-4840-bdee-1384c5bd3ae8",
+      "container_id": "containerd://da999e359dcb7847d4cb598195a88bf53a3da32ed6091dc5c4e74111bde536a9",
+      "restart_count": 0,
+      "last_state": {},
+      "resources": {
+        "limits": {
+          "cpu": "2",
+          "memory": "768Mi"
+        },
+        "requests": {
+          "cpu": "25m",
+          "memory": "48Mi"
+        }
+      },
+      "image": "5g-core-emulator:564c81295d8c"
+    },
+    {
+      "namespace": "slice-a",
+      "component": "upf-a",
+      "pod": "upf-a-7ccdb845cb-4p4xl",
+      "uid": "35df18e9-f55f-4318-adcf-fac43fcc5279",
+      "container_id": "containerd://579b74afe7dbef5b0d9dc18139dd66791be36585fa167746543f6fa378cc8147",
+      "restart_count": 0,
+      "last_state": {},
+      "resources": {
+        "limits": {
+          "cpu": "500m",
+          "memory": "256Mi"
+        },
+        "requests": {
+          "cpu": "500m",
+          "memory": "256Mi"
+        }
+      },
+      "image": "5g-core-emulator:564c81295d8c"
+    },
+    {
+      "namespace": "slice-a",
+      "component": "upf-a",
+      "pod": "upf-a-7ccdb845cb-6pnkz",
+      "uid": "8cb9abd0-df09-434d-8c13-44e8a79f6935",
+      "container_id": "containerd://889a548c31a1f9c49f880f6dfb49c16b26ab04b7ab8e2c37abe513ec5bf7103d",
+      "restart_count": 0,
+      "last_state": {},
+      "resources": {
+        "limits": {
+          "cpu": "500m",
+          "memory": "256Mi"
+        },
+        "requests": {
+          "cpu": "500m",
+          "memory": "256Mi"
+        }
+      },
+      "image": "5g-core-emulator:564c81295d8c"
+    },
+    {
+      "namespace": "apps",
+      "component": "app-a",
+      "pod": "app-a-7566df8648-4jjbc",
+      "uid": "9d33424c-4c27-4258-b5e4-7e221ccd81e7",
+      "container_id": "containerd://c4027ce7a3db41f1d1c943651adaa70e23c5cad2646b43b54b126edde18a60fe",
+      "restart_count": 0,
+      "last_state": {},
+      "resources": {
+        "limits": {
+          "cpu": "500m",
+          "memory": "768Mi"
+        },
+        "requests": {
+          "cpu": "250m",
+          "memory": "256Mi"
+        }
+      },
+      "image": "5g-core-emulator:564c81295d8c"
+    }
+  ],
+  "cpu_stat_before": {
+    "c1224ce3-bb81-4840-bdee-1384c5bd3ae8": {
+      "usage_usec": 157572407,
+      "user_usec": 132443702,
+      "system_usec": 25128704,
+      "nice_usec": 0,
+      "nr_periods": 10530,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    },
+    "35df18e9-f55f-4318-adcf-fac43fcc5279": {
+      "usage_usec": 588840,
+      "user_usec": 474035,
+      "system_usec": 114805,
+      "nice_usec": 0,
+      "nr_periods": 84,
+      "nr_throttled": 8,
+      "throttled_usec": 267939,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    },
+    "8cb9abd0-df09-434d-8c13-44e8a79f6935": {
+      "usage_usec": 603261,
+      "user_usec": 499633,
+      "system_usec": 103627,
+      "nice_usec": 0,
+      "nr_periods": 76,
+      "nr_throttled": 9,
+      "throttled_usec": 496649,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    },
+    "9d33424c-4c27-4258-b5e4-7e221ccd81e7": {
+      "usage_usec": 57814775,
+      "user_usec": 51127590,
+      "system_usec": 6687184,
+      "nice_usec": 0,
+      "nr_periods": 9607,
+      "nr_throttled": 12,
+      "throttled_usec": 84361,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "after": [
+    {
+      "namespace": "core",
+      "component": "ue",
+      "pod": "ue-7f45f76b57-2w9cl",
+      "uid": "c1224ce3-bb81-4840-bdee-1384c5bd3ae8",
+      "container_id": "containerd://da999e359dcb7847d4cb598195a88bf53a3da32ed6091dc5c4e74111bde536a9",
+      "restart_count": 0,
+      "last_state": {},
+      "resources": {
+        "limits": {
+          "cpu": "2",
+          "memory": "768Mi"
+        },
+        "requests": {
+          "cpu": "25m",
+          "memory": "48Mi"
+        }
+      },
+      "image": "5g-core-emulator:564c81295d8c"
+    },
+    {
+      "namespace": "slice-a",
+      "component": "upf-a",
+      "pod": "upf-a-7ccdb845cb-4p4xl",
+      "uid": "35df18e9-f55f-4318-adcf-fac43fcc5279",
+      "container_id": "containerd://579b74afe7dbef5b0d9dc18139dd66791be36585fa167746543f6fa378cc8147",
+      "restart_count": 0,
+      "last_state": {},
+      "resources": {
+        "limits": {
+          "cpu": "500m",
+          "memory": "256Mi"
+        },
+        "requests": {
+          "cpu": "500m",
+          "memory": "256Mi"
+        }
+      },
+      "image": "5g-core-emulator:564c81295d8c"
+    },
+    {
+      "namespace": "slice-a",
+      "component": "upf-a",
+      "pod": "upf-a-7ccdb845cb-6pnkz",
+      "uid": "8cb9abd0-df09-434d-8c13-44e8a79f6935",
+      "container_id": "containerd://889a548c31a1f9c49f880f6dfb49c16b26ab04b7ab8e2c37abe513ec5bf7103d",
+      "restart_count": 0,
+      "last_state": {},
+      "resources": {
+        "limits": {
+          "cpu": "500m",
+          "memory": "256Mi"
+        },
+        "requests": {
+          "cpu": "500m",
+          "memory": "256Mi"
+        }
+      },
+      "image": "5g-core-emulator:564c81295d8c"
+    },
+    {
+      "namespace": "apps",
+      "component": "app-a",
+      "pod": "app-a-7566df8648-4jjbc",
+      "uid": "9d33424c-4c27-4258-b5e4-7e221ccd81e7",
+      "container_id": "containerd://c4027ce7a3db41f1d1c943651adaa70e23c5cad2646b43b54b126edde18a60fe",
+      "restart_count": 0,
+      "last_state": {},
+      "resources": {
+        "limits": {
+          "cpu": "500m",
+          "memory": "768Mi"
+        },
+        "requests": {
+          "cpu": "250m",
+          "memory": "256Mi"
+        }
+      },
+      "image": "5g-core-emulator:564c81295d8c"
+    }
+  ],
+  "cpu_stat_after": {
+    "c1224ce3-bb81-4840-bdee-1384c5bd3ae8": {
+      "usage_usec": 170399737,
+      "user_usec": 143079194,
+      "system_usec": 27320543,
+      "nice_usec": 0,
+      "nr_periods": 10935,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    },
+    "35df18e9-f55f-4318-adcf-fac43fcc5279": {
+      "usage_usec": 7504883,
+      "user_usec": 6285836,
+      "system_usec": 1219047,
+      "nice_usec": 0,
+      "nr_periods": 481,
+      "nr_throttled": 9,
+      "throttled_usec": 302723,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    },
+    "8cb9abd0-df09-434d-8c13-44e8a79f6935": {
+      "usage_usec": 5966880,
+      "user_usec": 4937337,
+      "system_usec": 1029543,
+      "nice_usec": 0,
+      "nr_periods": 436,
+      "nr_throttled": 9,
+      "throttled_usec": 496649,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    },
+    "9d33424c-4c27-4258-b5e4-7e221ccd81e7": {
+      "usage_usec": 63148905,
+      "user_usec": 55930029,
+      "system_usec": 7218875,
+      "nice_usec": 0,
+      "nr_periods": 9914,
+      "nr_throttled": 12,
+      "throttled_usec": 84361,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "changed_containers": []
+}

@@ -1,0 +1,111 @@
+{
+  "namespaces": [
+    "namespace/core",
+    "namespace/slice-a",
+    "namespace/apps"
+  ],
+  "app_permissions": {
+    "slice-a:get": "no",
+    "slice-a:patch": "no",
+    "apps:get": "no",
+    "apps:patch": "no"
+  },
+  "vertical_action": {
+    "replicas": 1,
+    "cpu_m": 1000,
+    "memory_mib": 512,
+    "generation": 16
+  },
+  "vertical": {
+    "namespace": "slice-a",
+    "slice_id": "slice-a",
+    "replicas": 1,
+    "ready_replicas": 1,
+    "resources": {
+      "limits": {
+        "cpu": "1",
+        "memory": "512Mi"
+      },
+      "requests": {
+        "cpu": "1",
+        "memory": "512Mi"
+      }
+    },
+    "quota_hard": {
+      "limits.cpu": "1",
+      "limits.memory": "1Gi"
+    },
+    "quota_allocated": {
+      "limits.cpu": "1",
+      "limits.memory": "512Mi"
+    }
+  },
+  "horizontal_action": {
+    "replicas": 2,
+    "cpu_m": 500,
+    "memory_mib": 256,
+    "generation": 17
+  },
+  "horizontal": {
+    "namespace": "slice-a",
+    "slice_id": "slice-a",
+    "replicas": 2,
+    "ready_replicas": 2,
+    "resources": {
+      "limits": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      },
+      "requests": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      }
+    },
+    "quota_hard": {
+      "limits.cpu": "1",
+      "limits.memory": "1Gi"
+    },
+    "quota_allocated": {
+      "limits.cpu": "1",
+      "limits.memory": "512Mi"
+    }
+  },
+  "one_ticket_served_by": [
+    "upf-a-754bb47c76-m6l8m",
+    "upf-a-754bb47c76-vtldr"
+  ],
+  "horizontal_run": "two-500m-validated",
+  "third_replica_rejected": {
+    "status": 409,
+    "detail": "Desired UPF limits exceed the slice-a namespace budget"
+  },
+  "memory_change_rejected": {
+    "status": 409,
+    "detail": "Desired UPF limits exceed the slice-a namespace budget"
+  },
+  "kubernetes_quota_rejection": "Error from server (Forbidden): error when creating \"STDIN\": pods \"quota-validation\" is forbidden: exceeded quota: upf-budget, requested: limits.cpu=500m, used: limits.cpu=1, limited: limits.cpu=1",
+  "restored": {
+    "namespace": "slice-a",
+    "slice_id": "slice-a",
+    "replicas": 1,
+    "ready_replicas": 1,
+    "resources": {
+      "limits": {
+        "cpu": "800m",
+        "memory": "512Mi"
+      },
+      "requests": {
+        "cpu": "800m",
+        "memory": "512Mi"
+      }
+    },
+    "quota_hard": {
+      "limits.cpu": "1",
+      "limits.memory": "1Gi"
+    },
+    "quota_allocated": {
+      "limits.cpu": "800m",
+      "limits.memory": "512Mi"
+    }
+  }
+}

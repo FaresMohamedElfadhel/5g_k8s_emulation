@@ -1,0 +1,4 @@
+ue_id,request_id,started_offset_ms,latency_ms,status,admission,upf_pod,upf_active,requested_bytes,bytes,failure,detail
+ue-e10332e7de2f-1,636058b296c941359a352040ff54dc41,0.099,438.265,200,admitted,upf-a-6fdc67fdb5-nm2zd,1,1048576,1048576,,
+ue-e10332e7de2f-2,6f3f669f62404166aadb58ed52d39af2,2.913,443.975,200,admitted,upf-a-6fdc67fdb5-nm2zd,3,5242880,5242880,,
+ue-e10332e7de2f-3,1485b5cdaf534f378cb6ca0b596372a5,1.748,452.957,200,admitted,upf-a-6fdc67fdb5-nm2zd,2,10485760,10485760,,

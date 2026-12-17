@@ -1,0 +1,13 @@
+elapsed_s,phase,namespace,component,pod,pod_uid,pod_created_utc,container,metrics_timestamp_utc,metrics_window,cpu_m,memory_mib,cpu_request_m,memory_request_mib,cpu_limit_m,memory_limit_mib,ready,restart_count,last_termination_reason,last_termination_utc
+0.636,before,core,ue,ue-7f45f76b57-2w9cl,c1224ce3-bb81-4840-bdee-1384c5bd3ae8,2026-12-13T02:35:07Z,emulator,2026-12-17T00:30:16Z,51.579s,6.179181,187.91796875,25.0,48.0,2000.0,768.0,True,2,OOMKilled,2026-12-16T23:42:50Z
+0.636,before,slice-a,upf-a,upf-a-5c9665db64-ltqrn,ca7d35c1-4056-4b67-82f9-6e72ea23965c,2026-12-17T00:27:43Z,emulator,2026-12-17T00:30:27Z,1m10.835s,2.8444689999999997,42.71484375,800.0,512.0,800.0,512.0,True,0,,
+0.636,before,apps,app-a,app-a-7566df8648-ckdl4,39ed7b9a-7dcf-4f92-8a46-eb0262cb9f0a,2026-12-17T00:27:45Z,emulator,2026-12-17T00:30:27Z,1m3.046s,1.851394,34.640625,250.0,256.0,500.0,768.0,True,0,,
+0.636,before,core,load-generator,upf-load-23a4af53b77a-54fj6,c703ba2c-0ed4-476c-8b17-45d8e48f9b84,2026-12-17T00:30:32Z,generator,,,,,500.0,256.0,3000.0,1024.0,True,0,,
+0.803,job,core,ue,ue-7f45f76b57-2w9cl,c1224ce3-bb81-4840-bdee-1384c5bd3ae8,2026-12-13T02:35:07Z,emulator,2026-12-17T00:30:16Z,51.579s,6.179181,187.91796875,25.0,48.0,2000.0,768.0,True,2,OOMKilled,2026-12-16T23:42:50Z
+0.803,job,slice-a,upf-a,upf-a-5c9665db64-ltqrn,ca7d35c1-4056-4b67-82f9-6e72ea23965c,2026-12-17T00:27:43Z,emulator,2026-12-17T00:30:27Z,1m10.835s,2.8444689999999997,42.71484375,800.0,512.0,800.0,512.0,True,0,,
+0.803,job,apps,app-a,app-a-7566df8648-ckdl4,39ed7b9a-7dcf-4f92-8a46-eb0262cb9f0a,2026-12-17T00:27:45Z,emulator,2026-12-17T00:30:27Z,1m3.046s,1.851394,34.640625,250.0,256.0,500.0,768.0,True,0,,
+0.803,job,core,load-generator,upf-load-23a4af53b77a-54fj6,c703ba2c-0ed4-476c-8b17-45d8e48f9b84,2026-12-17T00:30:32Z,generator,,,,,500.0,256.0,3000.0,1024.0,True,0,,
+6.575,after,core,ue,ue-7f45f76b57-2w9cl,c1224ce3-bb81-4840-bdee-1384c5bd3ae8,2026-12-13T02:35:07Z,emulator,2026-12-17T00:30:16Z,51.579s,6.179181,187.91796875,25.0,48.0,2000.0,768.0,True,2,OOMKilled,2026-12-16T23:42:50Z
+6.575,after,slice-a,upf-a,upf-a-5c9665db64-ltqrn,ca7d35c1-4056-4b67-82f9-6e72ea23965c,2026-12-17T00:27:43Z,emulator,2026-12-17T00:30:27Z,1m10.835s,2.8444689999999997,42.71484375,800.0,512.0,800.0,512.0,True,0,,
+6.575,after,apps,app-a,app-a-7566df8648-ckdl4,39ed7b9a-7dcf-4f92-8a46-eb0262cb9f0a,2026-12-17T00:27:45Z,emulator,2026-12-17T00:30:27Z,1m3.046s,1.851394,34.640625,250.0,256.0,500.0,768.0,True,0,,
+6.575,after,core,load-generator,upf-load-23a4af53b77a-54fj6,c703ba2c-0ed4-476c-8b17-45d8e48f9b84,2026-12-17T00:30:32Z,generator,,,,,500.0,256.0,3000.0,1024.0,True,0,,

@@ -1,0 +1,6 @@
+{
+  "unknown_slice": 400,
+  "cross_slice_session": 404,
+  "wrong_ue": 404,
+  "excessive_work": 422
+}

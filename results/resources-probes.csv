@@ -1,0 +1,8 @@
+start_s,end_s,registration_status,traffic_status,upf_pod,ok,error
+0.0,0.06,200,200,upf-a-86b4dd445b-xdwz5,True,
+0.31,0.377,200,200,upf-a-86b4dd445b-xdwz5,True,
+0.628,0.658,503,,,False,"{""detail"":""Downstream unavailable: http://upf-a.slice-a.svc.cluster.local:8080""}"
+0.908,2.917,0,,,False,timed out
+3.168,3.207,503,,,False,"{""detail"":""Downstream unavailable: http://upf-a.slice-a.svc.cluster.local:8080""}"
+3.458,3.475,503,,,False,"{""detail"":""Downstream unavailable: http://upf-a.slice-a.svc.cluster.local:8080""}"
+3.726,3.794,200,200,upf-a-66844bc576-zzrft,True,

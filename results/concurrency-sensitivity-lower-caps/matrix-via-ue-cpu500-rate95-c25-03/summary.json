@@ -1,0 +1,281 @@
+{
+  "run_id": "29d8ea3c27f8",
+  "ues_configured": 5700,
+  "upload_concurrency_configured": 25,
+  "workload_mode": "arrival",
+  "registration_url": "http://ue.core.svc.cluster.local:8080/register",
+  "upload_url": "http://ue.core.svc.cluster.local:8080/upload",
+  "upload_started_utc": 1797466098.9248023,
+  "upload_finished_utc": 1797466172.1744432,
+  "client_usage": {
+    "source": "container_cgroup",
+    "pod": "upf-load-86314d1bd2e4-82pd5",
+    "error": "",
+    "peak_sampled_memory_mib": 35.117188,
+    "peak_sampled_cpu_m": 331.584506,
+    "average_cpu_m": 229.4805,
+    "cpu_peak_basis": "samples_at_least_150ms",
+    "cpu_stat_delta": {
+      "usage_usec": 16809364,
+      "user_usec": 13463802,
+      "system_usec": 3345563,
+      "nice_usec": 0,
+      "nr_periods": 733,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "upload_size_bytes": 2097152,
+  "upload_sizes_bytes": [
+    2097152
+  ],
+  "chunk_size_bytes": 65536,
+  "upload_start_rate_limit_per_second": null,
+  "burst_requested": false,
+  "launch_window_seconds": 60.0,
+  "per_upload_timeout_seconds": 30.0,
+  "registration_concurrency": 32,
+  "registration_attempted": 5700,
+  "registered": 5700,
+  "registration_seconds": 70.966,
+  "registration_failures": {},
+  "ticket_refresh_attempts": 0,
+  "ticket_refresh_failed": 0,
+  "ticket_refresh_wall_seconds_sum": 0.0,
+  "uploads_attempted": 5700,
+  "uploads_not_attempted": 0,
+  "registered_without_upload_attempt": 0,
+  "uploads_admitted_confirmed": 5700,
+  "uploads_rejected_confirmed": 0,
+  "uploads_admission_unknown": 0,
+  "uploads_completed": 5700,
+  "uploads_with_recorded_outcome": 5700,
+  "uploads_successful": 5700,
+  "uploads_failed": 0,
+  "upload_failures": {},
+  "uploads_interrupted": 0,
+  "peak_client_uploads_in_flight": 25,
+  "peak_upf_admission_snapshot": {
+    "upf-a-5cb7fdbc88-8p5sm": 25
+  },
+  "successful_uploads_by_upf_pod": {
+    "upf-a-5cb7fdbc88-8p5sm": 5700
+  },
+  "successful_bytes": 11953766400,
+  "upload_phase_seconds": 73.25,
+  "successful_payload_mbps": 1305.537,
+  "successful_payload_mib_per_s": 155.632,
+  "successful_uploads_per_s": 77.816,
+  "successful_latency_ms": {
+    "average": 314.318,
+    "p50": 305,
+    "p95": 412,
+    "p99": 486
+  },
+  "metrics_samples": {
+    "available": 115,
+    "unavailable": 5
+  },
+  "metrics_requested": true,
+  "interrupted": "",
+  "resource_monitoring": {
+    "experiment_started_utc": "2026-12-17T00:07:06.513255+00:00",
+    "upload_started_utc": 1797466098.9248023,
+    "upload_finished_utc": 1797466172.1744432,
+    "components": {
+      "ue": {
+        "namespace": "core",
+        "samples": {
+          "available": 32
+        },
+        "pods": {
+          "c1224ce3-bb81-4840-bdee-1384c5bd3ae8": {
+            "name": "ue-7f45f76b57-2w9cl",
+            "containers": {
+              "emulator": {
+                "samples": 32,
+                "unique_upload_samples": 4,
+                "restart_count": 2,
+                "restarts_during_run": 0,
+                "last_termination_reason": "OOMKilled",
+                "peak_cpu_m": 501.919903,
+                "peak_memory_mib": 160.527344
+              }
+            }
+          }
+        },
+        "peak_cpu_m": 501.919903,
+        "peak_memory_mib": 160.527344
+      },
+      "upf-a": {
+        "namespace": "slice-a",
+        "samples": {
+          "available": 32
+        },
+        "pods": {
+          "a82b6408-af46-4768-8cd9-744a25578f84": {
+            "name": "upf-a-5cb7fdbc88-8p5sm",
+            "containers": {
+              "emulator": {
+                "samples": 32,
+                "unique_upload_samples": 4,
+                "restart_count": 0,
+                "restarts_during_run": 0,
+                "peak_cpu_m": 499.959784,
+                "peak_memory_mib": 125.6875
+              }
+            }
+          }
+        },
+        "peak_cpu_m": 499.959784,
+        "peak_memory_mib": 125.6875
+      },
+      "app-a": {
+        "namespace": "apps",
+        "samples": {
+          "available": 32
+        },
+        "pods": {
+          "17663d46-84c0-4926-8fdc-71cb454464db": {
+            "name": "app-a-69b75c5d4c-skzf2",
+            "containers": {
+              "emulator": {
+                "samples": 32,
+                "unique_upload_samples": 4,
+                "restart_count": 0,
+                "restarts_during_run": 0,
+                "peak_cpu_m": 295.888341,
+                "peak_memory_mib": 100.15625
+              }
+            }
+          }
+        },
+        "peak_cpu_m": 295.888341,
+        "peak_memory_mib": 100.15625
+      },
+      "load-generator": {
+        "namespace": "core",
+        "samples": {
+          "unavailable": 6,
+          "available": 26
+        },
+        "pods": {
+          "86f90466-c424-45df-b6a7-c06bda8381b0": {
+            "name": "upf-load-86314d1bd2e4-82pd5",
+            "containers": {
+              "generator": {
+                "samples": 26,
+                "unique_upload_samples": 3,
+                "restart_count": 0,
+                "restarts_during_run": 0,
+                "peak_cpu_m": 230.224896,
+                "peak_memory_mib": 30.527344
+              }
+            }
+          }
+        },
+        "peak_cpu_m": 230.224896,
+        "peak_memory_mib": 30.527344
+      }
+    },
+    "restarts_during_run": 0,
+    "terminations_during_run": [],
+    "oom_killed_observed": 0,
+    "errors": {}
+  },
+  "measurement_limits": [
+    "Admission is a lower bound confirmed by UPF response headers; lost responses may hide admissions.",
+    "Client in-flight includes connection establishment and is not simultaneous CPU use.",
+    "Upload phase covers the selected HTTP upload path and any ticket refresh stalls.",
+    "Latency percentiles are histogram upper estimates, roughly 1 ms or 1% bucket granularity.",
+    "Metrics samples are snapshots; a short burst can finish between samples."
+  ],
+  "arrival": {
+    "arrival_process": "constant",
+    "offered_rate_per_s": 95.0,
+    "offered_window_s": 60.0,
+    "scheduled_demands": 5700,
+    "recorded_outcomes": 5700,
+    "actually_scheduled_demands": 5700,
+    "arrivals_in_window": 5700,
+    "arrivals_per_s_in_window": 95.0,
+    "dispatched_demands": 5700,
+    "dispatches_in_window": 4686,
+    "dispatches_per_s_in_window": 78.1,
+    "successful_demands": 5700,
+    "successful_completions_in_window": 4661,
+    "successful_completions_per_s_in_window": 77.68333333333334,
+    "successful_bytes_in_window": 9774825472,
+    "successful_payload_mib_per_s_in_window": 155.36666666666667,
+    "failed_dispatched_demands": 0,
+    "unserved_demands": 0,
+    "queue_overflow_drops": 0,
+    "outcomes": {
+      "successful": 5700
+    },
+    "max_pending_configured": 2048,
+    "peak_pending": 1016,
+    "pending_at_last_arrival": 1014,
+    "peak_active": 25,
+    "arrivals_at_active_limit": 5522,
+    "sla_deadline_ms": 2000.0,
+    "sla_met_demands": 842,
+    "sla_violations": 4858,
+    "sla_success_pct": 14.771929824561404,
+    "sla_violation_pct": 85.2280701754386,
+    "successful_delay_client_wait_pct": 95.27105387336361,
+    "successful_delay_scheduler_pct": 0.011479664243374564,
+    "scheduling_delay_ms": {
+      "average": 0.763,
+      "p50": 1,
+      "p95": 2,
+      "p99": 3
+    },
+    "queue_wait_ms": {
+      "average": 6332.356,
+      "p50": 6364.665,
+      "p95": 12645.917,
+      "p99": 13029.101
+    },
+    "upload_latency_ms": {
+      "average": 314.318,
+      "p50": 305,
+      "p95": 412,
+      "p99": 486
+    },
+    "demand_to_completion_ms": {
+      "average": 6646.674,
+      "p50": 6623.096,
+      "p95": 12900.1,
+      "p99": 13290.985
+    },
+    "successful_completions_per_s_through_drain": 77.816,
+    "successful_payload_mib_per_s_through_drain": 155.632
+  },
+  "job_exit_code": 0,
+  "upload_window_usage": {
+    "ue": {
+      "polls": 14,
+      "peak_cpu_m": 501.919903,
+      "peak_memory_mib": 160.527344
+    },
+    "upf-a": {
+      "polls": 14,
+      "peak_cpu_m": 499.959784,
+      "peak_memory_mib": 125.6875
+    },
+    "app-a": {
+      "polls": 14,
+      "peak_cpu_m": 295.888341,
+      "peak_memory_mib": 100.15625
+    },
+    "load-generator": {
+      "polls": 14,
+      "peak_cpu_m": 230.224896,
+      "peak_memory_mib": 30.527344
+    }
+  },
+  "path": "via-ue"
+}

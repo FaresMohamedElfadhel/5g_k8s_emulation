@@ -1,0 +1,66 @@
+{
+  "run_id": "847e77eed147",
+  "ues_configured": 1000,
+  "upload_concurrency_configured": 1000,
+  "upload_size_bytes": 1048576,
+  "upload_sizes_bytes": [
+    1048576
+  ],
+  "chunk_size_bytes": 65536,
+  "upload_start_rate_limit_per_second": null,
+  "burst_requested": true,
+  "launch_window_seconds": null,
+  "per_upload_timeout_seconds": 130,
+  "registration_concurrency": 32,
+  "registration_attempted": 1000,
+  "registered": 1000,
+  "registration_seconds": 14.364,
+  "registration_failures": {},
+  "ticket_refresh_attempts": 0,
+  "ticket_refresh_failed": 0,
+  "ticket_refresh_wall_seconds_sum": 0.0,
+  "uploads_attempted": 1000,
+  "uploads_not_attempted": 0,
+  "registered_without_upload_attempt": 0,
+  "uploads_admitted_confirmed": 289,
+  "uploads_rejected_confirmed": 0,
+  "uploads_admission_unknown": 711,
+  "uploads_completed": 1000,
+  "uploads_with_recorded_outcome": 1000,
+  "uploads_successful": 289,
+  "uploads_failed": 711,
+  "upload_failures": {
+    "ue_http_502": 711
+  },
+  "uploads_interrupted": 0,
+  "peak_client_uploads_in_flight": 1000,
+  "peak_upf_admission_snapshot": {
+    "upf-a-79d9684c64-xrg7c": 242
+  },
+  "successful_uploads_by_upf_pod": {
+    "upf-a-79d9684c64-xrg7c": 289
+  },
+  "successful_bytes": 303038464,
+  "upload_phase_seconds": 27.103,
+  "successful_payload_mbps": 89.449,
+  "successful_payload_mib_per_s": 10.663,
+  "successful_uploads_per_s": 10.663,
+  "successful_latency_ms": {
+    "average": 23826.215,
+    "p50": 26146.322,
+    "p95": 26407.785,
+    "p99": 26407.785
+  },
+  "metrics_samples": {
+    "unavailable": 10
+  },
+  "metrics_requested": true,
+  "interrupted": "",
+  "measurement_limits": [
+    "Admission is a lower bound confirmed by UPF response headers; lost responses may hide admissions.",
+    "Client in-flight includes connection establishment and is not simultaneous CPU use.",
+    "Upload phase includes the client, port-forward, all three HTTP hops, and any ticket refresh stalls.",
+    "Latency percentiles are histogram upper estimates, roughly 1 ms or 1% bucket granularity.",
+    "Metrics samples are snapshots; a short burst can finish between samples."
+  ]
+}

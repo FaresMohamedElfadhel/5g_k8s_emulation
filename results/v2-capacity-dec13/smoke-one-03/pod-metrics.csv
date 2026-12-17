@@ -1,0 +1,10 @@
+elapsed_s,phase,namespace,component,pod,pod_uid,pod_created_utc,container,metrics_timestamp_utc,metrics_window,cpu_m,memory_mib,cpu_request_m,memory_request_mib,cpu_limit_m,memory_limit_mib,ready,restart_count,last_termination_reason,last_termination_utc
+0.0,before,core,ue,ue-7f45f76b57-2w9cl,c1224ce3-bb81-4840-bdee-1384c5bd3ae8,2026-12-13T02:35:07Z,emulator,2026-12-13T03:15:00Z,24.085s,1.998962,36.80078125,25.0,48.0,2000.0,768.0,True,0,,
+0.0,before,slice-a,upf-a,upf-a-7b67bd587b-plcqf,938eb54a-9f25-46e7-a6c9-6c8ca2ba5409,2026-12-13T03:14:49Z,emulator,2026-12-13T03:15:14Z,13.879s,17.61647,45.70703125,1000.0,512.0,1000.0,512.0,True,0,,
+0.0,before,apps,app-a,app-a-7566df8648-4jjbc,9d33424c-4c27-4258-b5e4-7e221ccd81e7,2026-12-13T02:35:07Z,emulator,2026-12-13T03:15:10Z,17.219s,6.272488999999999,36.24609375,250.0,256.0,500.0,768.0,True,0,,
+0.287,upload,core,ue,ue-7f45f76b57-2w9cl,c1224ce3-bb81-4840-bdee-1384c5bd3ae8,2026-12-13T02:35:07Z,emulator,2026-12-13T03:15:00Z,24.085s,1.998962,36.80078125,25.0,48.0,2000.0,768.0,True,0,,
+0.287,upload,slice-a,upf-a,upf-a-7b67bd587b-plcqf,938eb54a-9f25-46e7-a6c9-6c8ca2ba5409,2026-12-13T03:14:49Z,emulator,2026-12-13T03:15:14Z,13.879s,17.61647,45.70703125,1000.0,512.0,1000.0,512.0,True,0,,
+0.287,upload,apps,app-a,app-a-7566df8648-4jjbc,9d33424c-4c27-4258-b5e4-7e221ccd81e7,2026-12-13T02:35:07Z,emulator,2026-12-13T03:15:10Z,17.219s,6.272488999999999,36.24609375,250.0,256.0,500.0,768.0,True,0,,
+0.488,after,core,ue,ue-7f45f76b57-2w9cl,c1224ce3-bb81-4840-bdee-1384c5bd3ae8,2026-12-13T02:35:07Z,emulator,2026-12-13T03:15:00Z,24.085s,1.998962,36.80078125,25.0,48.0,2000.0,768.0,True,0,,
+0.488,after,slice-a,upf-a,upf-a-7b67bd587b-plcqf,938eb54a-9f25-46e7-a6c9-6c8ca2ba5409,2026-12-13T03:14:49Z,emulator,2026-12-13T03:15:14Z,13.879s,17.61647,45.70703125,1000.0,512.0,1000.0,512.0,True,0,,
+0.488,after,apps,app-a,app-a-7566df8648-4jjbc,9d33424c-4c27-4258-b5e4-7e221ccd81e7,2026-12-13T02:35:07Z,emulator,2026-12-13T03:15:10Z,17.219s,6.272488999999999,36.24609375,250.0,256.0,500.0,768.0,True,0,,

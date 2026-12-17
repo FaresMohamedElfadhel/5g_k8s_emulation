@@ -1,0 +1,72 @@
+
+0.736s core/ue rc=0 (before)
+ue-7f45f76b57-2w9cl emulator 105.01464299999999m 125.21484375Mi
+
+0.736s slice-a/upf-a rc=0 (before)
+upf-a-7b67bd587b-8kbc6 emulator 105.791585m 57.80078125Mi
+
+0.736s apps/app-a rc=0 (before)
+app-a-7566df8648-4jjbc emulator 51.561327999999996m 63.43359375Mi
+
+0.736s core/load-generator rc=0 (before)
+upf-load-ad6ea5291ad5-8jjft generator unavailablem unavailableMi
+
+0.926s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 105.01464299999999m 125.21484375Mi
+
+0.926s slice-a/upf-a rc=0 (job)
+upf-a-7b67bd587b-8kbc6 emulator 105.791585m 57.80078125Mi
+
+0.926s apps/app-a rc=0 (job)
+app-a-7566df8648-4jjbc emulator 51.561327999999996m 63.43359375Mi
+
+0.926s core/load-generator rc=0 (job)
+upf-load-ad6ea5291ad5-8jjft generator unavailablem unavailableMi
+
+1.933s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 105.01464299999999m 125.21484375Mi
+
+1.933s slice-a/upf-a rc=0 (job)
+upf-a-7b67bd587b-8kbc6 emulator 105.791585m 57.80078125Mi
+
+1.933s apps/app-a rc=0 (job)
+app-a-7566df8648-4jjbc emulator 51.561327999999996m 63.43359375Mi
+
+1.933s core/load-generator rc=0 (job)
+upf-load-ad6ea5291ad5-8jjft generator unavailablem unavailableMi
+
+2.938s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 105.01464299999999m 125.21484375Mi
+
+2.938s slice-a/upf-a rc=0 (job)
+upf-a-7b67bd587b-8kbc6 emulator 105.791585m 57.80078125Mi
+
+2.938s apps/app-a rc=0 (job)
+app-a-7566df8648-4jjbc emulator 51.561327999999996m 63.43359375Mi
+
+2.938s core/load-generator rc=0 (job)
+upf-load-ad6ea5291ad5-8jjft generator unavailablem unavailableMi
+
+3.940s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 105.01464299999999m 125.21484375Mi
+
+3.940s slice-a/upf-a rc=0 (job)
+upf-a-7b67bd587b-8kbc6 emulator 105.791585m 57.80078125Mi
+
+3.940s apps/app-a rc=0 (job)
+app-a-7566df8648-4jjbc emulator 51.561327999999996m 63.43359375Mi
+
+3.940s core/load-generator rc=0 (job)
+upf-load-ad6ea5291ad5-8jjft generator unavailablem unavailableMi
+
+4.932s core/ue rc=0 (after)
+ue-7f45f76b57-2w9cl emulator 105.01464299999999m 125.21484375Mi
+
+4.932s slice-a/upf-a rc=0 (after)
+upf-a-7b67bd587b-8kbc6 emulator 105.791585m 57.80078125Mi
+
+4.932s apps/app-a rc=0 (after)
+app-a-7566df8648-4jjbc emulator 51.561327999999996m 63.43359375Mi
+
+4.932s core/load-generator rc=0 (after)
+upf-load-ad6ea5291ad5-8jjft generator unavailablem unavailableMi

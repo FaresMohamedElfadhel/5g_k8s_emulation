@@ -1,0 +1,11 @@
+ue_id,request_id,started_offset_ms,latency_ms,status,admission,upf_pod,upf_active,requested_bytes,bytes,failure,detail
+ue-334b8f4c295e-1,58baf042389441a1879d7b4411940124,0.455,54.647,200,admitted,upf-a-7ccdb845cb-9szcd,1,65536,65536,,
+ue-334b8f4c295e-4,0ed5263a09dd4e01b11074ac4a1e8b56,1.342,69.183,200,admitted,upf-a-7ccdb845cb-9szcd,1,65536,65536,,
+ue-334b8f4c295e-5,d0a667ef9e6a4eb58aeb9ca18e7644fa,3.086,71.617,200,admitted,upf-a-7ccdb845cb-9szcd,1,65536,65536,,
+ue-334b8f4c295e-7,a9318922ae73469c91d4c50850e8bc64,4.504,75.734,200,admitted,upf-a-7ccdb845cb-9szcd,2,65536,65536,,
+ue-334b8f4c295e-3,eeb962b2b45e4522910ef487bea31d94,2.595,82.608,200,admitted,upf-a-7ccdb845cb-9szcd,2,65536,65536,,
+ue-334b8f4c295e-6,fbda6b99dc5048939413c2605346a8db,4.934,84.616,200,admitted,upf-a-7ccdb845cb-c96k4,1,65536,65536,,
+ue-334b8f4c295e-10,a3bafc1c3c22409cb683f1ed5f46e005,4.063,89.185,200,admitted,upf-a-7ccdb845cb-9szcd,1,65536,65536,,
+ue-334b8f4c295e-2,da91635d3fa04b7f980583a32f69e006,2.062,96.731,200,admitted,upf-a-7ccdb845cb-9szcd,2,65536,65536,,
+ue-334b8f4c295e-8,c96c4ba3df544ce7ae7c1b6c215cc756,5.442,95.211,200,admitted,upf-a-7ccdb845cb-c96k4,1,65536,65536,,
+ue-334b8f4c295e-9,36f4a9def7e44394873d4bda4758cbd8,3.604,98.708,200,admitted,upf-a-7ccdb845cb-9szcd,1,65536,65536,,

@@ -1,0 +1,156 @@
+
+0.740s core/ue rc=0 (before)
+ue-7f45f76b57-2w9cl emulator 113.445585m 124.59375Mi
+
+0.740s slice-a/upf-a rc=0 (before)
+upf-a-7b67bd587b-7kz4w emulator 826.148233m 182.90625Mi
+
+0.740s apps/app-a rc=0 (before)
+app-a-69b75c5d4c-tg592 emulator 245.033658m 111.8515625Mi
+
+0.740s core/load-generator rc=0 (before)
+upf-load-46bca97b20d8-kh642 generator unavailablem unavailableMi
+
+0.944s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 113.445585m 124.59375Mi
+
+0.944s slice-a/upf-a rc=0 (job)
+upf-a-7b67bd587b-7kz4w emulator 826.148233m 182.90625Mi
+
+0.944s apps/app-a rc=0 (job)
+app-a-69b75c5d4c-tg592 emulator 245.033658m 111.8515625Mi
+
+0.944s core/load-generator rc=0 (job)
+upf-load-46bca97b20d8-kh642 generator unavailablem unavailableMi
+
+5.947s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 1.643633m 123.859375Mi
+
+5.947s slice-a/upf-a rc=0 (job)
+upf-a-7b67bd587b-7kz4w emulator 738.0334919999999m 117.89453125Mi
+
+5.947s apps/app-a rc=0 (job)
+app-a-69b75c5d4c-tg592 emulator 312.137289m 111.3046875Mi
+
+5.947s core/load-generator rc=0 (job)
+upf-load-46bca97b20d8-kh642 generator unavailablem unavailableMi
+
+10.961s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 1.643633m 123.859375Mi
+
+10.961s slice-a/upf-a rc=0 (job)
+upf-a-7b67bd587b-7kz4w emulator 738.0334919999999m 117.89453125Mi
+
+10.961s apps/app-a rc=0 (job)
+app-a-69b75c5d4c-tg592 emulator 312.137289m 111.3046875Mi
+
+10.961s core/load-generator rc=0 (job)
+upf-load-46bca97b20d8-kh642 generator unavailablem unavailableMi
+
+15.976s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 1.643633m 123.859375Mi
+
+15.976s slice-a/upf-a rc=0 (job)
+upf-a-7b67bd587b-7kz4w emulator 738.0334919999999m 117.89453125Mi
+
+15.976s apps/app-a rc=0 (job)
+app-a-69b75c5d4c-tg592 emulator 312.137289m 111.3046875Mi
+
+15.976s core/load-generator rc=0 (job)
+upf-load-46bca97b20d8-kh642 generator unavailablem unavailableMi
+
+20.989s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 150.52565099999998m 124.26171875Mi
+
+20.989s slice-a/upf-a rc=0 (job)
+upf-a-7b67bd587b-7kz4w emulator 52.938705m 113.91796875Mi
+
+20.989s apps/app-a rc=0 (job)
+app-a-69b75c5d4c-tg592 emulator 8.007095999999999m 115.515625Mi
+
+20.989s core/load-generator rc=0 (job)
+upf-load-46bca97b20d8-kh642 generator 113.614178m 26.4140625Mi
+
+25.997s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 150.52565099999998m 124.26171875Mi
+
+25.997s slice-a/upf-a rc=0 (job)
+upf-a-7b67bd587b-7kz4w emulator 52.938705m 113.91796875Mi
+
+25.997s apps/app-a rc=0 (job)
+app-a-69b75c5d4c-tg592 emulator 8.007095999999999m 115.515625Mi
+
+25.997s core/load-generator rc=0 (job)
+upf-load-46bca97b20d8-kh642 generator 113.614178m 26.4140625Mi
+
+31.013s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 150.52565099999998m 124.26171875Mi
+
+31.013s slice-a/upf-a rc=0 (job)
+upf-a-7b67bd587b-7kz4w emulator 52.938705m 113.91796875Mi
+
+31.013s apps/app-a rc=0 (job)
+app-a-69b75c5d4c-tg592 emulator 8.007095999999999m 115.515625Mi
+
+31.013s core/load-generator rc=0 (job)
+upf-load-46bca97b20d8-kh642 generator 113.614178m 26.4140625Mi
+
+36.016s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 199.176684m 124.5625Mi
+
+36.016s slice-a/upf-a rc=0 (job)
+upf-a-7b67bd587b-7kz4w emulator 86.11174m 114.1015625Mi
+
+36.016s apps/app-a rc=0 (job)
+app-a-69b75c5d4c-tg592 emulator 3.8450659999999997m 115.5390625Mi
+
+36.016s core/load-generator rc=0 (job)
+upf-load-46bca97b20d8-kh642 generator 107.603151m 26.37109375Mi
+
+41.029s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 199.176684m 124.5625Mi
+
+41.029s slice-a/upf-a rc=0 (job)
+upf-a-7b67bd587b-7kz4w emulator 86.11174m 114.1015625Mi
+
+41.029s apps/app-a rc=0 (job)
+app-a-69b75c5d4c-tg592 emulator 3.8450659999999997m 115.5390625Mi
+
+41.029s core/load-generator rc=0 (job)
+upf-load-46bca97b20d8-kh642 generator 107.603151m 26.37109375Mi
+
+46.033s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 199.176684m 124.5625Mi
+
+46.033s slice-a/upf-a rc=0 (job)
+upf-a-7b67bd587b-7kz4w emulator 86.11174m 114.1015625Mi
+
+46.033s apps/app-a rc=0 (job)
+app-a-69b75c5d4c-tg592 emulator 3.8450659999999997m 115.5390625Mi
+
+46.033s core/load-generator rc=0 (job)
+upf-load-46bca97b20d8-kh642 generator 107.603151m 26.37109375Mi
+
+51.037s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 199.176684m 124.5625Mi
+
+51.037s slice-a/upf-a rc=0 (job)
+upf-a-7b67bd587b-7kz4w emulator 406.562407m 137.67578125Mi
+
+51.037s apps/app-a rc=0 (job)
+app-a-69b75c5d4c-tg592 emulator 269.66976999999997m 115.8828125Mi
+
+51.037s core/load-generator rc=0 (job)
+upf-load-46bca97b20d8-kh642 generator 250.47223799999998m 29.27734375Mi
+
+55.985s core/ue rc=0 (after)
+ue-7f45f76b57-2w9cl emulator 199.176684m 124.5625Mi
+
+55.985s slice-a/upf-a rc=0 (after)
+upf-a-7b67bd587b-7kz4w emulator 406.562407m 137.67578125Mi
+
+55.985s apps/app-a rc=0 (after)
+app-a-69b75c5d4c-tg592 emulator 269.66976999999997m 115.8828125Mi
+
+55.985s core/load-generator rc=0 (after)
+upf-load-46bca97b20d8-kh642 generator 250.47223799999998m 29.27734375Mi

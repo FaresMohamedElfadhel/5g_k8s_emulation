@@ -1,0 +1,63 @@
+{
+  "before": {
+    "pod": "upf-a-66844bc576-zzrft",
+    "uid": "c090972a-8203-42bb-aa86-813a622ef02a",
+    "resources": {
+      "limits": {
+        "cpu": "500m",
+        "memory": "128Mi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "48Mi"
+      }
+    }
+  },
+  "after": {
+    "pod": "upf-a-66844bc576-6q4bh",
+    "uid": "7136086b-ddc6-41e5-a707-42894fee0326",
+    "resources": {
+      "limits": {
+        "cpu": "500m",
+        "memory": "128Mi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "48Mi"
+      }
+    }
+  },
+  "total_probes": 6,
+  "failed_probes": 3,
+  "first_failed_probe_s": 0.336,
+  "last_failed_probe_s": 2.919,
+  "first_replacement_success_s": 3.231,
+  "old_session_status": 404,
+  "old_session_error": "{\"detail\":\"Unknown session. Register again.\"}",
+  "fresh_route": {
+    "registration": {
+      "registered": true,
+      "amf": "amf",
+      "request_id": "58dcd869884940b1868896ae4a39f69d",
+      "smf": "smf",
+      "upf_url": "http://upf-a.slice-a.svc.cluster.local:8080",
+      "ue_id": "demo-2e0ca3037d",
+      "slice_id": "slice-a",
+      "session_id": "1e396baa90ac4204948eead99fb5efa5",
+      "upf": "upf-a",
+      "upf_pod": "upf-a-66844bc576-6q4bh"
+    },
+    "traffic": {
+      "application": "app-a",
+      "application_pod": "app-a-58d45cbb7f-wsfg7",
+      "slice_id": "slice-a",
+      "ue_id": "demo-2e0ca3037d",
+      "session_id": "1e396baa90ac4204948eead99fb5efa5",
+      "payload": "hello",
+      "request_id": "38744aec04164e44886726675beae4c7",
+      "upf": "upf-a",
+      "upf_pod": "upf-a-66844bc576-6q4bh",
+      "work_iterations": 0
+    }
+  }
+}

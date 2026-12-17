@@ -1,0 +1,1001 @@
+ue_id,request_id,started_offset_ms,latency_ms,status,admission,upf_pod,upf_active,requested_bytes,bytes,failure,detail
+ue-af0d0b56cc67-1,2f8013dba1ee4593a2d0b5eebf5d25b1,0.063,2234.437,200,admitted,upf-a-79d9684c64-7c4jl,1,1048576,1048576,,
+ue-af0d0b56cc67-2,99b559a898db4ed2a95734ba52181f3b,0.919,2323.522,200,admitted,upf-a-79d9684c64-7c4jl,2,1048576,1048576,,
+ue-af0d0b56cc67-9,79add7b12bde4cbe8d1aef9d0ccc1997,2.423,2826.902,200,admitted,upf-a-79d9684c64-7c4jl,3,1048576,1048576,,
+ue-af0d0b56cc67-6,2a5149bc38ba41afae498a0f61257943,4.166,7014.957,200,admitted,upf-a-79d9684c64-7c4jl,4,1048576,1048576,,
+ue-af0d0b56cc67-16,6a4471944c6b4c47922c7562530ca264,9.622,8706.748,200,admitted,upf-a-79d9684c64-7c4jl,8,1048576,1048576,,
+ue-af0d0b56cc67-4,b94915a619f044fa828a2c2496f197cf,3.612,8716.707,200,admitted,upf-a-79d9684c64-7c4jl,6,1048576,1048576,,
+ue-af0d0b56cc67-17,d7b0db0315834583840bfc04527ccbb6,6.77,8713.761,200,admitted,upf-a-79d9684c64-7c4jl,7,1048576,1048576,,
+ue-af0d0b56cc67-5,72f0f49dd5c04eeeae2691438e22d793,1.488,9202.944,200,admitted,upf-a-79d9684c64-7c4jl,8,1048576,1048576,,
+ue-af0d0b56cc67-3,15c8f642fcc24402976c5c988af69c71,1.964,10545.137,200,admitted,upf-a-79d9684c64-7c4jl,5,1048576,1048576,,
+ue-af0d0b56cc67-13,827c6bc66c344a78b5c26d31bf53518d,5.79,10541.44,200,admitted,upf-a-79d9684c64-7c4jl,8,1048576,1048576,,
+ue-af0d0b56cc67-19,c7c69c7878334c3baec703b63644addb,13.889,10852.236,200,admitted,upf-a-79d9684c64-7c4jl,10,1048576,1048576,,
+ue-af0d0b56cc67-36,68938a80766d49b4b855dfbc22317a90,9.049,10857.202,200,admitted,upf-a-79d9684c64-7c4jl,9,1048576,1048576,,
+ue-af0d0b56cc67-14,9b531420725a49128b45539197800e1d,7.284,10931.585,200,admitted,upf-a-79d9684c64-7c4jl,13,1048576,1048576,,
+ue-af0d0b56cc67-38,a45bcba4aab14288969603620cd7e7b5,19.487,10919.517,200,admitted,upf-a-79d9684c64-7c4jl,11,1048576,1048576,,
+ue-af0d0b56cc67-26,f00dec4fa65341c8881e6b360ceeb977,10.511,10928.588,200,admitted,upf-a-79d9684c64-7c4jl,12,1048576,1048576,,
+ue-af0d0b56cc67-30,1592d230eb57497889f2c7e3a764c39f,16.458,11025.785,200,admitted,upf-a-79d9684c64-7c4jl,14,1048576,1048576,,
+ue-af0d0b56cc67-43,b02b5decd4d2416eb531a6bd7bbebbe9,25.14,11113.995,200,admitted,upf-a-79d9684c64-7c4jl,15,1048576,1048576,,
+ue-af0d0b56cc67-37,63bd20fe4a604d41bf0fca224eec9984,14.491,11124.903,200,admitted,upf-a-79d9684c64-7c4jl,9,1048576,1048576,,
+ue-af0d0b56cc67-49,1a057d999bba4fe1887d559359e26c2d,23.316,11116.237,200,admitted,upf-a-79d9684c64-7c4jl,17,1048576,1048576,,
+ue-af0d0b56cc67-7,58e4228d56d54a659aa2dcb4117f0305,5.178,11135.872,200,admitted,upf-a-79d9684c64-7c4jl,16,1048576,1048576,,
+ue-af0d0b56cc67-21,1c6774bd88424e2fbb5a005512000b22,12.544,11212.426,200,admitted,upf-a-79d9684c64-7c4jl,18,1048576,1048576,,
+ue-af0d0b56cc67-68,fab18e65aa684435882ec4bd14f100b1,38.365,11231.211,200,admitted,upf-a-79d9684c64-7c4jl,23,1048576,1048576,,
+ue-af0d0b56cc67-18,4befb702ad7148c588abc21cea3e0c9a,15.809,11256.986,200,admitted,upf-a-79d9684c64-7c4jl,19,1048576,1048576,,
+ue-af0d0b56cc67-44,f829eb7d591746418b2f7e082deae375,21.483,11251.425,200,admitted,upf-a-79d9684c64-7c4jl,21,1048576,1048576,,
+ue-af0d0b56cc67-35,96214078adca481b9a98f108547da70b,7.923,11265.053,200,admitted,upf-a-79d9684c64-7c4jl,20,1048576,1048576,,
+ue-af0d0b56cc67-58,1378323424ce425ead3210780223990a,31.23,11242.582,200,admitted,upf-a-79d9684c64-7c4jl,22,1048576,1048576,,
+ue-af0d0b56cc67-51,02a2889a72a14e888a9d27e3adeae313,35.206,11442.754,200,admitted,upf-a-79d9684c64-7c4jl,25,1048576,1048576,,
+ue-af0d0b56cc67-10,eec6566162814f01aa3106f9bc1400a5,4.655,11473.404,200,admitted,upf-a-79d9684c64-7c4jl,26,1048576,1048576,,
+ue-af0d0b56cc67-77,4ba8150bac064bfeb027d12b86d0c4e9,45.588,11432.559,200,admitted,upf-a-79d9684c64-7c4jl,24,1048576,1048576,,
+ue-af0d0b56cc67-59,67bfb6a1c43441fd8e4f0394f7be0dc6,26.48,11886.115,200,admitted,upf-a-79d9684c64-7c4jl,27,1048576,1048576,,
+ue-af0d0b56cc67-61,ef2ffe8a7e85445aa0279885c167a6c5,28.442,11886.589,200,admitted,upf-a-79d9684c64-7c4jl,29,1048576,1048576,,
+ue-af0d0b56cc67-34,d9829771beda4b14ba5d5827ade12ce6,11.806,11904.414,200,admitted,upf-a-79d9684c64-7c4jl,28,1048576,1048576,,
+ue-af0d0b56cc67-853,9b7e77ae9b3a46fda9bfee551e4dc468,568.098,18664.456,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-738,57c42ce662e3435b814e0d992c43f0b4,484.5,18748.932,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-901,5d007585698e4dfe859ba3e5654da983,607.563,18626.651,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-805,7639e158ea2d49fa950f74d717329b96,535.317,18699.792,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-934,1dde59485dba4c80a88eab15914cc703,640.898,18595.114,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-926,a5eab3843e9c40e587a5ccd0fdc1f2ec,639.956,18596.814,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-925,71cea02e497f421298b62bf811e81f56,641.778,18595.719,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-810,972cb4b1bcce495faf8f127bca1b228d,542.815,18695.476,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-806,914428b9a1bf4daeb5109314d8d1726c,534.613,18704.472,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-838,12dee8845619495fb686d9c09d9952bc,557.551,18682.396,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-881,7fb4269acf6f4ac09bf995d6e5115dcc,590.738,18649.94,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-903,69898bb63356416c87ef79c7b17830df,616.708,18624.999,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-898,ed55b560cd18425dbd2659e4704663a9,635.678,18606.833,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-775,ef6d10a73916444fbb834636619c05c1,519.701,18723.626,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-888,472a729b14c6435da4c93edf2b9f9ad3,619.968,18624.159,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-787,50dc506afb8f4c7db4f77322749c7f5c,545.44,18699.513,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-880,73af41ba5caf4f2399023de2e429853b,588.838,18656.849,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-788,9b1478d420eb4a8b9dadf086699ab79e,518.957,18727.504,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-825,a3a6b54963c7410ca50455a4efe63b3f,583.815,18663.404,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-718,92bad0abbebc4bf3b49d82eb71097cb4,478.424,18769.642,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-816,85c75455d81a4401834d16093adf302e,540.102,18708.796,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-919,70409af9e15a4d6d9d2c3c633434974c,655.626,18594.025,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-835,23db4ccf879c4381a52c25d60b01fed0,549.419,18701.002,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-948,27451a398e4d46b1983937da0441ba92,652.815,18598.3,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-867,e69020bc0ac04a0899a725cf9897c1b0,574.953,18676.933,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-778,6a291f87f9904f3ab0608ad830f58331,515.822,18736.759,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-754,15647ed7fdeb479a9ed470b0ce6b9f2e,493.528,18759.836,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-792,015bd027c3064f9dac28f6569eacf682,521.213,18732.905,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-842,90925fb3bb9944b8a96c1f04929c42c2,587.853,18666.937,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-906,b4a3fae513944e05a95a537f77e3c9e9,611.717,18643.814,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-920,7474d87e56514917bf8246a62d8f52a8,637.741,18618.496,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-954,3e7c61a9ec89441681b81291f90bf369,668.473,18588.556,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-819,a124bbb5140f49a6958ba2762f017317,542.144,18715.652,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-823,8ef6926a96444440af7cc077e94fa78a,543.47,18715.072,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-955,ebd78d59cdc9471597fd5fc075ebc4df,670.159,18589.112,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-902,d00492b963824d8090ce859aa269508f,614.713,18645.386,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-917,3c4aa96b2b9248ce81ca740f10b2bf95,622.913,18637.977,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-824,813d4a3e5d5649a7b6824ffbec926e9f,576.697,18684.924,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-938,730700ba4d774fd49f53e9e544b142ef,645.656,18616.676,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-896,5333f5229a9848bea05ff3b9ad7f8b07,647.595,18615.427,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-809,99b4804a4b844d39a5ee33a64ed20678,538.753,18725.098,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-844,03b6b94a9d3e42a4873e93cdf471d3ab,561.675,18702.941,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-745,32178fe76d3043e0ad035a99fb6b7738,487.442,18777.934,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-759,3d7676730c89459abf19ed878df305d5,497.231,18768.849,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-822,8f2917d4123a4cfa97582340ad4a79e4,539.43,18727.343,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-904,544fa965c8e344f9b616591aa4ef7846,630.346,18637.331,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-642,4c1c8e9feb4944e2a99e91619e860d4e,481.518,18786.95,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-730,111a43dab1ed4deba580bf9d9d89fb6d,472.2,18797.05,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-944,11deb712cd9541569c822a50bcec02fb,657.449,18612.505,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-769,9a3d16b1b9f54e09a7278b3aa7e817ab,513.414,18757.259,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-927,ff525580179e4894a58ab951ab9c236b,642.612,18628.752,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-877,0e03d7216dbd42a7aa1cb288dd46d8eb,601.456,18670.623,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-828,9e76a446beb143d0aef30093a683b3ec,553.963,18718.811,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-797,84c524048c56445db12de1a76cf37385,536.04,18737.468,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-905,dcaa59dcbc54480da0fa8a254392e916,603.528,18670.706,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-796,4816433b571e48fba8f4362c44f8afbc,524.8,18750.083,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-876,c22e1f671cba45bb8b1c5ca9a0b1dc9a,621.96,18653.79,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-707,bf27761a83cf4316ac01f348121c3ef8,475.37,18801.184,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-841,640200f14f444561b396332ee0ce5803,558.187,18719.239,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-985,46e813bded744654aa1229f7ca5a2c37,687.777,18590.401,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-942,8cb60f089651454d92a7d38f6f68212e,679.183,18599.844,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-826,db1c376f78b248618719d7369f496ca2,550.821,18729.137,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-879,138c74d0f85a462f8c9b52ec870051f4,597.009,18683.747,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-872,af25c3df4f2748ad966203e0ff94e5cb,584.821,18696.766,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-804,cdd96bf7f3b9490fb66a2d2357b30cc4,522.645,18759.766,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-890,1c470dcfd22f4b959cc3b25ae482ea24,606.61,18676.697,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-913,733df507182e4996935d16fbb4aa9a7e,618.798,18665.816,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-883,9672ba7627fe4ec9a69b8dbbd620e7cf,589.851,18695.527,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-794,afcac4619c314de7b468b5afcb213dac,523.368,18762.854,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-780,1e60db6b72434977a805b5351fd83bcb,515.029,18771.963,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-811,fb95c49e69264c16a29140bd11486bc0,553.26,18734.55,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-973,e2ca96e2026d4336b541e84762d6114b,678.42,18610.178,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-995,caabbf8c820344bdb653c06bf4187b61,689.909,18599.449,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-749,40d534e14e304f4e8b9b9849639354ec,490.218,18799.813,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-813,b6254e90d5e74ac9a00f4bf9dbb59dd7,554.626,18736.082,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-909,b4d74c389cde4681bb4296c907e53eff,617.797,18673.608,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-957,9113e7d2e546445d887ad51f9b6db22a,673.397,18618.813,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-999,1fb5a7a16c9644cfabce124c0871be8e,695.125,18597.869,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-976,20c4438418b847ae98d9c6aa3c4cfc4f,677.532,18616.268,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-839,232499c9df0946249da905914e78feea,559.628,18734.89,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-972,12de0196be6243ef8cc837e4643c7a37,686.084,18609.168,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-961,b63878897af241278a86f68b67781245,666.615,18629.368,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-980,3dfe3d982fe740a09e182282908e25a9,689.246,18607.441,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-836,8bf6f62ad93647b2819ceb5accbdef54,550.135,18747.231,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-895,a8e8f40d32c9455a8716c13a66a954b6,609.416,18688.657,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-846,a8869a2d60a641abbeb563dbb698b1d5,570.37,18728.381,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-884,88d9f091c6e546c184f8630c2ad7c986,594.497,18704.914,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-802,cec8355374c9460ebe1d522f46f85635,531.365,18768.739,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-914,7794515371f847608d41169f9c6f662c,625.609,18675.176,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-710,356a63c79eb2400cbda7c72752d00df7,468.731,18832.714,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-945,07abc2a0e03545a59335f87b31edd09e,654.616,18647.507,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-782,be9d3a8d1c8443a4999d617629688115,517.341,18785.543,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-753,e939a63c2b274e4d8cbe8dbc079eb1c9,502.656,18801.214,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-719,5eba2ed9f9be4d32a8c0dab2a700b0b3,499.812,18804.809,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-800,543b501847c54547b406b9b83f58f8de,527.319,18778.119,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-912,37d9eabf8af64ead92cd575fecd79b22,610.363,18695.778,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-680,b1692850dea845f3b60f6288202b10a0,461.851,18845.176,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-686,16358a30f6e8468bb8fdfbd8f520f696,465.269,18842.769,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-661,cd32de2d04a6477a8e8c3a532dc84fc2,444.89,18863.904,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-742,89f5cb8000c94cefa45c73771213af50,494.111,18815.384,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-764,1a63eee1e97044d6b3c05e9c6c071a93,498.01,18812.194,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-696,b9e34ad07f4b4a67a5bc04f57ce1b5ad,452.395,18858.637,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-894,c187f29ac6f144a89a305ce37d283643,605.464,18706.604,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-705,d253124c0e274343a6513acf88ab4d23,458.544,18854.347,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-875,474b250f7daa4fe59be746530f7dc71e,591.748,18722.15,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-882,eae3e6f231ab4f73abedd294deae9130,600.57,18714.129,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-748,dfb301fb095c4490b7f7ee7f0728715f,487.996,18827.687,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-687,65872febe3204beca354fca8f00dddf7,448.742,18867.771,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-870,21e8f15435e7446893de59543a4327e2,575.684,18741.853,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-889,6da92fccaaef4212a93594fced08ac24,596.202,18722.14,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-868,200e3ba5907d4a6baf3f2c68cd08b79c,582.225,18736.945,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-924,f259ff735d7947989e0acb653ff513b4,646.577,18673.561,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-827,1218730a2814426895050756ea2142d6,546.263,18774.675,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-916,54812161dceb408eb95462763db7e91e,620.962,18700.839,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-981,ae50a4bceea44abe86611cc41ba1902f,686.876,18635.784,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-854,e71b904da21c4c5ea69d19bf7e57eb37,573.455,18750.111,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-871,153dd70d7ab44595be2cf7438f03c4ba,586.94,18737.407,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-907,8ad7ee776fab43229463569e217add97,631.462,18693.623,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-801,b1cd433f5d6d49da89737b9088ece8b8,578.667,18747.162,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-977,74224d06ed6148989de682af46c4549f,691.307,18635.22,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-933,3b5fa31a101f48eaa930763f628cb05d,650.428,18676.848,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-956,b25725833b9f45359a5bb594aeb85ec5,665.411,18662.643,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-950,7805e9b700d94742bef1899915ba93db,662.02,18666.799,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-858,46ad9113627f45e280f20e29e352ceec,571.093,18758.496,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-863,59706a26217d4729adf2953bc6df28e2,571.872,18758.423,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-861,edb9002ab00e41c48273ed148c14bf76,574.152,18756.82,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-897,7e86eade5dd5424baa011afea15a8fbd,608.454,18723.26,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-953,0516714b87fa4a09a7be6a72e07c2b13,660.15,18672.324,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-866,bfb9fd2016874780a8a914e477bebe34,579.532,18753.737,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-833,a272bcf5fe574528bf8027805d051a31,552.557,18781.513,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-852,04f17681e7684f47a53303242f5831cf,560.349,18774.462,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-848,77f458113e60402495aac0ae4654fd0c,563.707,18771.817,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-767,00efa89cdc6840b3b8481a8e1c20f7bd,506.498,18829.757,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-793,4f0fbe93c66646d59b673501d2bc92af,533.114,18803.84,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-814,ef67540012064a08a09866a4c1d8fba9,536.743,18800.949,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-820,6590c6e13b7b4f8ca7528563e7790c10,541.44,18796.987,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-832,dc042fae60d44f3db61d31137b4dfc41,548.712,18790.515,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-774,ab85dd99a2d54dd3841fe347a95e0c73,511.861,18828.121,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-878,b7acd999478a4b93bbab1e187e08f0f0,597.846,18742.828,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-859,85be13d1d0bc4f5084c4897681575276,568.751,18772.617,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-869,35404eaf6c2f41a5bbb3224ddcb8ec45,599.717,18742.397,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-860,d029a1435392467485aeffbf6490099f,593.639,18749.231,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-785,62a24d26674f435fade7c5807d2d0102,528.81,18815.347,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-971,caf632c1d9a140a68eec7bd06a9d65cf,681.361,18663.593,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-773,140495361f174da38f7e3eeacbd3078b,509.33,18836.545,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-949,f766353c2d734115afe9c9ba197c7431,661.135,18685.612,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-789,08c1ba395cd24054916a1444457d2ece,532.323,18815.373,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-837,83b213da57f445e6be01d5cd08f0f76d,565.331,18783.336,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-834,0a191961379d4086b5fdd8bea36f4d38,556.878,18792.638,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-996,080b50b09ee846c8916e0d05efbe29de,705.027,18645.441,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-990,8c2bb0d86cf642a2b17a6a6414d7f859,697.172,18654.106,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-970,60f689c299c0477ca0765bffc0b6d7cc,674.132,18677.919,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-808,6387a3fef6a6427b8ade50f634aac916,556.184,18796.788,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-865,0ce0e2c071de481f978db0e34d9d368d,632.441,18721.459,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-812,c10fa7cb5a1345d887a0e82670929f37,546.988,18807.856,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-781,cf8381f9c98d47aaa10454e2beb258f7,538.078,18817.606,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-850,86d95967fb5d4f9184076ec40c716c95,562.925,18793.563,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-1000,5581c3955f044825b7342f690a1c78b2,699.103,18658.148,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-915,1804e75df46b43d18dbc4d98c818f700,626.515,18731.501,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-929,0f139edd083f4a66b54d808c659166ac,658.244,18700.506,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-937,ebc0a9f2209044268fcb6c720ea1efb1,648.655,18710.821,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-963,9f96d9faf8fb41fda31c548fdc7947eb,667.631,18692.631,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-946,deabac1083ec4e58baf601156655e4c6,649.576,18711.426,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-975,b77def523bad4b638a725f9f76fb0c08,698.474,18663.272,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-864,9d4c627c757f4959b2c6fa6103a1c188,585.782,18776.661,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-851,9ba5fcf38fa04413bd87e04cb6b288ef,572.704,18790.461,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-698,406a5f3c456d438caf3f1f93ccd1d430,455.527,18908.384,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-986,208112a8aa964a02ab792a56f7ab8283,683.073,18681.553,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-873,7a77a29a6f374d6dba682948e338ecda,583.032,18782.288,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-941,2a7639a596c04af1babfa880b50d1595,675.748,18690.293,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-893,4c1eb16ae065433595250e21fe61e558,602.481,18764.226,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-908,f0425652b9c84594b4c0b7dea862e445,636.686,18730.778,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-843,895e15461def491ab21fa824cb1014db,564.51,18803.65,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-928,a36924144ab64a3899af15415995cdd0,634.377,18734.5,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-964,a397e3bbc5da49a8b45fac2320430f80,676.721,18692.976,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-984,5392df33d7684ec1a462dc7fdaa280d0,699.714,18670.757,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-962,96ef9f1e8091412cafc7a4c1141c9fda,695.812,18675.411,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-786,4a5708a423ee441596ecb589657a1d0a,530.528,18841.421,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-855,81518f0bf98e4654aa11025b0a87f1ba,566.809,18805.848,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-967,8a10095d558b42169821a87a03e64fd4,670.983,18702.39,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-891,466a559dfdb546e5b0ea3cfcaefeb9c8,598.685,18775.489,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-900,f579653d16854a6c87a202d6b576193e,612.636,18762.278,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-887,aa968b3717fa4271970535d6bfe3ef0d,592.744,18782.947,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-886,98329e0f24e248668dc25d29ff446a20,595.366,18781.08,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-911,51f503e74e7644dfbfd80c788f03d7c7,624.686,18752.508,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-989,4875643eaf734c31b02b8d624994d3f6,697.824,18680.196,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-930,ef03c56847534704acf18f690e4d2054,656.596,18722.221,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-921,8a52c7c0d22042e2b95b25158bd13424,627.496,18752.084,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-958,e5179e9a083e4fa8bf78668e9c671201,664.505,18715.807,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-969,c205f0e9ca534fa1b90d9d186f22beca,701.577,18679.537,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-799,e722007ed78e44789269829d66425c9a,528.104,18853.865,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-885,831ceda19a5c478281338520b4e43f07,604.472,18778.346,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-991,0ba4a2f11c264624a458282345d4adfd,704.344,18679.219,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-849,45e0cb43e81845f7ae706e3f5b566e30,679.906,18704.367,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-840,12fe0635a6704c8484b175665dd81bb0,580.439,18804.526,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-943,7ebec2ac77d246598a6a5df33d993f29,653.696,18732.043,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-761,45545ebedafa4c828727179326cb63e5,511.073,18875.538,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-951,70383b6153ec44f194724b8a58375d57,659.022,18728.326,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-993,f02f779b11cd4983947e33887f4340be,692.897,18695.132,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-960,d522ead5ce0d4195852d2188f5092366,680.664,18708.022,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-910,b3a09a97b9d248c2ae844ce9b265a1c0,613.659,18775.707,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-983,b4f4b951899e4f31ba6e7b7b7a667ac2,682.174,18707.939,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-892,1c3b92ddf1824baab23f033ecbcc5dd9,628.43,18762.504,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-862,121d7f47de1b4f27898eb1df320f47df,581.374,18810.29,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-922,8f0f9f50ed2747bdb7dff4b80f7c4a0e,629.36,18763.071,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-899,4dec89ec728b4107a40fee91c452c7e6,623.815,18769.315,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-978,e7fefb77e1e24c0eae38f44d744fd2d7,692.047,18701.729,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-932,36f05420be804440affe496fde4048c2,638.611,18756.066,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-923,8842ca15911940b38c7a76841d2a64e7,633.363,18762.055,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-998,0520e21083294a268c07fa9fe4a951b0,700.332,18695.819,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-763,a218b900d75244399c3abe1d26a23603,501.651,18895.183,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-829,a30f856b6fcd47a0961b0a8ab7e6247c,544.79,18852.691,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-988,205bffe19f5248ba9b926a74a3c3dc0a,702.82,18695.427,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-992,c908538d95924f33a2385e32d1ed7ae3,702.188,18696.796,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-966,129df390d8974894a3758f23b61b9123,674.843,18725.153,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-952,a1120808828a49a9b94fcf92f6563a26,662.996,18737.698,0,unknown,,0,1048576,0,connection_or_protocol,RemoteProtocolError: Server disconnected without sending a response.
+ue-af0d0b56cc67-116,8352f3a1c58f43d7b1aaaa1021bc2910,67.797,19566.432,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-108,bb3c4ff25bf04eab8f8eec22fe1326ea,71.008,19563.809,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-126,d723eb30666f41909e739e7ccb45187e,80.204,19555.092,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-648,180773cef9874393ac89e0776d294fb8,425.298,19210.481,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-11,69e7143de8224eb483f008fd8a18dd55,6.293,19633.957,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-54,66977199cd4c4bb08ae925d7d6e95a94,41.929,19598.622,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-95,d03ef08ca2a14e09b601230ecad32ddf,59.461,19581.351,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-94,e692e9486d3f4991878305087d74fc03,52.807,19588.253,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-104,dde4ed52742c4464bf4dde05ac980b1f,60.181,19581.128,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-136,29f7190ee08444e3a0b8a08fcbb4b013,80.755,19560.799,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-99,45cca0d1eafb4da9bf594e38c4a22bfe,79.094,19562.694,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-86,db01ca475e5a41d2b45be30c48177063,47.081,19594.94,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-111,c4bb6fcb9ad44482a83b984d8115ec8b,79.627,19562.629,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-89,706dba0c54d44562840fb6126f4f876e,46.173,19596.329,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-101,7b7a7b9943674bb7b787cfa8735d9b0b,61.902,19580.856,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-112,ad15ce6e143448b59676f340c0f22469,65.924,19577.087,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-70,2d1d437089464dd39724a97ae79ea317,57.108,19586.144,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-120,16e1d623cd724a419a6cb7aa621eb876,78.566,19564.923,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-133,539e968df90e4f9ba4333bd7ecd6e674,77.459,19566.26,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-103,96c32e8c5a4f4bd9a27a683ad2467051,58.785,19585.168,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-142,663cdfde9968404d966815f4188c6b1d,88.768,19555.423,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-107,8bc29a0aa48a41c68039370c65d1d373,58.233,19586.196,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-81,67cedd999e7d4887acfb6fe239119cd4,55.349,19589.33,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-85,7ffa026724004418b7dd5c25baa3d319,74.453,19570.471,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-41,c3b4d649e7b543f0ab79002b341587e5,20.198,19624.962,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-33,c60e5b3f7e384acf907746e9ea8ad870,25.75,19619.648,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-75,d37a02dbc7ba460ebed0a75a497a52f3,50.598,19595.038,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-137,d6e2dbc0169448529980da859c002edc,76.867,19569.005,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-67,41c2d593518b4047b6ce9db0d3670fbc,44.811,19601.303,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-83,e92e9eed7084466dbf898f725312dd06,60.712,19585.63,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-62,08d296025f8547a8aabbfa4c33365fe4,42.497,19604.079,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-55,17c0ff39dfa649c78e7d926d5452be20,30.569,19616.261,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-72,36711f3729b642cab90db1d31a3e9cff,37.699,19609.372,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-50,29e566cba6be49288a6a809e147a2324,53.901,19593.422,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-8,d65e2f334ed84b4aad6ef93037b705cb,2.964,19644.609,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-45,a9ae658b6a18417296e6c5062460ebb2,29.029,19618.8,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-64,baf3431113294977aa9cd08d00aa021d,43.645,19604.439,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-88,5c7236b5a5fa482b910027e4644a139b,55.944,19592.487,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-122,6015db1304944abaa75762c078fb9d31,73.869,19575.066,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-102,dfde5053c27743ad94c558dd0a9d6f25,54.537,19594.726,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-79,ea1f4f2593a24c7bb0c0669a310e9ab3,41.384,19608.175,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-47,8d41f31a308e47629118a53579a2a504,35.888,19613.972,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-76,c3d743c836a74bab99fc62a42e02d14d,57.686,19592.603,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-32,9a226db684d341b9b179046b514e35c6,17.075,19633.588,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-22,6aa919d5b0744e448cc04d60fd264041,8.478,19642.481,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-71,3b4f69e8ed2a4662a06298c38f6ebd3a,47.825,19603.408,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-23,3c62c7159a46484ca41228a1d3794ec0,20.843,19630.683,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-65,95c49cc7a7374ea397ea3e274d07360c,33.895,19617.902,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-27,e8e1e414165946e39f9b334f6262401e,17.978,19634.103,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-96,b7a085b07b6b4e23b0d9ee130157d884,65.302,19587.051,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-87,1e128d52679f4028a9ad83f10fdfb070,62.911,19589.91,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-115,bcadb420ef474bbc98951ad495dc57a8,69.689,19583.49,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-92,3471f248f1df483aaa87e577620d8ca4,53.381,19600.101,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-24,43c0c60959d34c53a85f9b75fccc700a,22.104,19631.666,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-131,ddf698b1a4c1463da0a3bebb008c9aff,76.307,19577.737,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-98,3f877afafe1b4d1c8bc6792b783d9cf1,64.774,19589.566,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-78,bafedd20935d47ac91d077e0cf5e47b7,40.305,19614.309,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-123,b0547ff0ee4d4ea88ebdc1c9f8ceda70,72.695,19582.193,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-63,9fac861baec14c2586f27c804f784dd1,37.171,19617.99,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-29,cb7244949da24da89eb8f57fdd510f90,27.841,19627.606,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-66,36b00b8302494282a1038296a1bc3eba,34.552,19621.167,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-69,e628c11260af45998312a964bc4c2101,51.454,19604.531,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-97,fbddf591534e4bd2b03556e6c14fe517,56.471,19599.87,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-53,11ef2cb3dcd54f70a7918f4772c1372a,39.014,19617.855,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-93,1f32b4f36c224029acf003ac81424147,52.081,19605.141,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-113,35f35521f5e84ec782b7dad508b37bc2,68.907,19588.603,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-80,fd052343d42d4a73a3eee6d8777868c1,44.241,19613.537,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-20,c98e38e5c99540bcb7eba6ed1767901d,13.231,19644.799,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-82,1ce52f2e2e78460a8e3c9c5c0322f10a,49.497,19608.78,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-91,10c82cf0cdb443f28d04c38e4e539972,67.012,19591.642,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-48,4ac1593ac934434fbfccd5eab7022fed,24.558,19634.4,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-15,1c194bf047fe4a868580471d0e9cd618,32.713,19626.512,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-31,0ab794fff2224eb58c40cb11bf301212,27.182,19632.341,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-25,b55f28791b764b299302db805ff5c279,32.064,19627.717,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-100,1c9f571b47b24810a672773576f042a0,64.188,19595.846,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-52,81034ee9c7604875bf8791afc1602572,48.395,19611.917,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-42,3697b484bbf440c1824201ca16919f3c,33.283,19627.297,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-84,985ba017d40a40e890a0e03b8cad3bea,50.058,19610.768,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-74,017fae1357e84d5998c4b8daf8a272eb,40.849,19620.222,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-109,60858882a7e74483b3fd042dcd803b33,61.212,19600.111,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-56,99721986507f4261b20d6a2210dcda62,75.036,19586.531,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-57,6e8d5ff3965d425791a5cc529fa43f5d,39.731,19622.074,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-12,5ecf6b6d5d484f4585d14936365952e5,11.133,19650.913,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-40,3828bb1b85a146a9aaa7d7cf86049a65,18.746,19643.542,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-90,fe74c3533047472b8d48403de5ae0588,48.932,19613.624,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-39,b41db8d85da14f28b98061b313fffee8,23.95,19638.857,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-60,7cbbe1e89ebe4f1989636bbcbec7da2b,29.726,19633.325,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-46,4889256977fc426fbe4afcf03e4f2249,22.707,19640.586,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-73,c0f4e9b372c345199911e1a9cee9f76f,36.606,19627.058,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-656,3c6d76b7e38342139b2cd1c9c2d6058e,424.041,19239.901,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-28,005449d8e2074a549e721a2ad85b341a,15.081,19649.115,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-117,a1dbcb6cea274754941f1b6e1a081a21,66.486,19598.026,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-105,40f0eebc7fa64933b00770ae4e863b91,68.38,19596.395,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-114,59075626e7af44a2b7e70fd8a9533c9c,71.861,19593.167,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-119,8d252b2db7b5431fa92bf5327fbe782d,73.302,19591.976,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-125,51416c10e15b4878ad00a24ad0087a83,75.588,19589.934,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-135,c30942158c434f39a305ee59b2072601,78.024,19587.786,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-141,ad4ad87e1c344c96abbeeae1604d7d68,81.308,19584.748,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-143,7d0da84f667c4745bb921e904c9705d4,81.857,19584.442,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-110,e885b84050344b31808a2192586c7f91,82.415,19584.146,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-134,811883370b8941ba80c46c70812eb008,82.956,19583.883,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-128,9bdd0d61767143659f3dc4e22c15fcc6,83.498,19583.607,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-146,fbc35f517f2b4262819e026ec2f75202,84.057,19583.329,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-132,f7b5c650ef9042f98401b91a5162f2b6,84.762,19582.873,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-147,a1055eb2d2f64b71af517ffc360bf4a3,85.292,19582.584,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-121,6da3985ed23a4398babd3fc89616dee9,85.857,19582.264,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-138,8d60819505374b089136baa8612e8331,86.394,19581.994,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-130,a43abaaff064403387b17b659e93e6af,86.935,19581.704,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-106,ed08376d8bdd45de8dbe9de0ee44fbcb,87.523,19581.358,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-140,abc762995a2a4fc5901e303e1a8aaa7d,88.089,19581.042,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-151,5db778c54619477ba6f113da529283ae,89.374,19580.005,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-157,1306dd1b5e6043a8a41b1bda216508f9,89.927,19579.704,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-158,9bec581f12ca475fa85545b4303d8d87,90.558,19579.332,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-159,b0563e4b34a44d11b631f043e0c7a7a5,91.15,19578.984,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-139,8cd9ab9dfa4343429aa5aaa724ac6578,91.83,19578.538,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-145,4ec2889de53c49e3851d4765453c45bb,92.527,19578.079,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-152,b0f546669c274cfe957b07b0d1b0c7c5,93.13,19577.711,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-154,bda5aa3dc7014d69bf457e6836288c64,93.732,19577.398,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-153,c11be007d37b4247b5eab1fbe92b5cac,94.334,19577.327,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-162,db160d5258d0413b9d5097560bb9506d,95.042,19576.953,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-118,0a34f9053dea464da1cff4c4459ea9a3,95.89,19576.375,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-144,5b04a0233cbf4051bc23c653124b0aff,96.574,19576.052,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-148,4fbbd9513c924a8e8ab207981c86f65d,97.242,19575.641,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-155,3840aaf5fc2c4053826ec89a8aa05384,97.869,19575.337,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-129,510b8b4bdb9949d0a7322467a01c5072,98.503,19574.971,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-171,9f024a524cbb44d78e03b28ac81b06ef,99.152,19574.576,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-164,0d1b7a2fdf5d4a31bbc9542241c6bb96,99.76,19574.215,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-169,b6528660c0cf420a83b0560133dacb3b,100.391,19573.83,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-156,1cc95d429b084998853aa2ddc9d5a4f4,101.049,19573.427,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-160,f53a21e350e34842b6d9bc80b6e1961f,101.664,19573.059,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-127,d577ecbb4c45424a99db5cbede6e7c2a,102.26,19572.697,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-167,3038487b78f9454ab43bb269692621e2,102.858,19572.349,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-124,111240cc1c064714a711fcdd0db46134,105.22,19570.229,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-172,64a5719ef478440cbc1fdab4785daae4,105.934,19569.751,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-173,b970a40728ed43d785d7b75ae576ff30,106.56,19569.358,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-165,4c348f62cbb84a3d9622db6583f4fc5b,107.153,19569.001,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-168,fc5466530da7417386ce3850bc9baf32,107.985,19568.404,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-174,293800b8f9894a6a94b0b570ceed9d91,108.635,19567.989,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-178,6a811161e0794af5a0b1ba47cb222ac1,109.371,19567.48,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-180,1fdf9e683e144a60bd7abb3117326ad0,110.406,19566.851,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-177,6c5cff3ae80f4684b89b8b8d12215148,111.092,19566.501,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-184,b97fd46fa9734f2b9e60deb7dfe78e70,111.899,19566.164,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-175,27ab373f33a64f949de2d29442b13c1c,112.59,19565.785,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-190,9521e329a94a4bf5856490d591e1a7ae,122.994,19555.673,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-188,169a290c105348de86e8bc7c19458a27,114.047,19564.876,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-186,72e4d8f1d91a44d8af9a01b4749cf31f,114.698,19564.468,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-194,3cd6c51f961941fd923d52a6fabfa45f,118.644,19560.772,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-150,91a3ef8df0064a679e0a1e85aedf1bcd,116.736,19562.914,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-170,cc9e5d8a173f4aaab0764da6fb32698e,123.558,19556.316,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-179,8353537cce244d258672391262f94d09,113.316,19566.79,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-166,cddd0a3b78aa4428ba5d17a2c67f34d9,115.429,19564.902,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-163,58686c4fcf4b48d28a9d260908770eec,116.073,19564.498,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-187,a589cfd75f8f4deaa02c63270cc5f680,117.397,19563.395,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-199,1414dd99a9914aebad27883e068502d7,118.021,19562.987,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-198,744d8150233b42778c793097516e876a,119.322,19561.901,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-189,894ab003e506474ca4fc23de4f5aa620,119.946,19561.51,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-195,8b234bdcf762470aaa569ff53fb50449,120.559,19561.118,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-200,90cbc0d56c624f229ff37a16a2774646,121.169,19560.732,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-192,d35d2aa36f6f4ba796ea7b93eed89cea,121.809,19560.308,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-191,67d3c30feeea49c38d1cccfc2230c4fe,122.405,19559.923,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-203,13ffc3d5a701432da67d04ba2981efcc,124.162,19558.382,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-202,1a2beae4854c4584942250740acef1a4,124.907,19557.862,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-201,b91aabc510ee4d2ba3e90d4fc33c6d70,125.527,19557.46,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-205,8d4d9231ddc14d699b5f4c2f47ba0ccf,126.125,19557.08,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-149,3f8e004d17ae4ee7b9c14f343c72258a,126.707,19556.793,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-208,1765934c9aac4c23b97ce48775999b00,127.29,19556.585,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-182,a2ee5a1e1b6f46d889f8201cd7f3a20f,127.874,19556.298,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-215,f344962b6da74bbaa632324771cd4a39,128.491,19555.943,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-161,748fc423a1ee4d159aee385f12111792,129.099,19555.592,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-212,3350a77dfcc54af7854e371b8d082252,129.684,19555.268,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-196,2c70516a5bb54cff84875ff3047bceaa,130.257,19554.929,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-206,013dd29cb5a0476fbcec26e5d97b794e,130.868,19554.537,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-214,5a1f62276d38443cb3cfb1616d506c4e,131.459,19554.156,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-185,673f8ab95e98489c9a05d9a4358734c3,132.04,19554.067,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-218,0173911c6b0c4d2683ee80b519ce2d31,132.612,19553.783,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-197,d2212d7a88ae4396ab427d00ab5ad1ff,133.233,19553.392,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-183,a33465a7de9446d19738537fc2de8176,133.832,19553.013,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-223,95507797693e43899781da1369f89f2b,134.401,19552.652,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-222,7acb40528ee44e83b225705102485c15,134.994,19552.266,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-213,0822ffcc6f3c439ea07aba9d4bc4ee15,135.699,19551.764,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-217,90e41a2b304447c1a7af6ccde36008b6,136.514,19551.167,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-207,5646ebec1387402e815aad39d05216de,137.183,19550.698,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-225,21e52db6811b496eb97e82873a9779a7,137.802,19550.282,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-216,004cf9eeb6584bdabfff4491ebeaebff,138.543,19549.749,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-209,c8102fa741134765ac06f4ed9208e081,139.187,19549.311,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-228,378e2fd297084174ae3e32e6d4e43726,139.85,19548.851,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-230,b9349965d1154c139a20abc46a0a25ef,140.485,19548.425,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-224,0d9d87fdac94418c925bb6a7ec5ed30a,141.271,19547.85,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-227,f9e2d38ab8f9408db8395d0a5e91e8e0,141.878,19547.438,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-204,2415a22bd72146d0904a64162b7c32c0,142.543,19546.967,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-176,46c00683fc5f489a9adb6753d0e741a2,143.179,19546.646,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-211,b34fdfb5b2184ce39782b80b9d0a9dfa,143.92,19546.321,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-193,da98ec06c054422582ca3ae50e358cfa,144.584,19545.946,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-181,109d7129424346ccb142c9b997ab6a75,145.243,19545.511,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-220,6fc94904f2364c06be1074ca52eee0e7,145.938,19545.032,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-234,a59a9dd99834450b828e5b6da3f8cd56,146.949,19544.227,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-242,a9f8cc6053524a8496d5bc4341214b0a,147.815,19543.561,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-226,d0eee815f918456eb1ea6b3cbc7d4168,148.528,19543.038,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-239,13deaeaa61b64f299fbb59494dd8d6fa,149.229,19542.529,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-237,c124ad293f2d4f1bab5397fd2268af91,149.916,19542.154,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-238,228da7c12a1d4791a6f3795d1da90232,150.623,19541.698,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-240,3392ca43588847f283ee8add9319a0af,151.348,19541.207,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-233,04ce1a95a6524951ac80f06f7e6b9643,152.034,19540.743,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-236,b3e7de6bf98646a3b2a77aafb2539c15,152.723,19540.261,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-244,367a815cda1d4366b8677c8e23fe1af8,153.436,19539.75,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-243,93ebb931979a47a2b28b1538041c54ea,154.127,19539.252,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-241,38188ecda33945bcb782e3e46822ba3d,154.817,19538.806,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-232,abb01c492aec49d391054c06f7968fb3,155.482,19538.344,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-221,7267517c9efe4ceb80f8988d11b6c409,156.154,19537.859,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-210,28acb6e383a248cbaff2e5b749acea24,156.846,19537.354,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-252,99df44610b5a4bc5b75853e66851d8b5,157.513,19536.88,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-246,af0527bf0dd143a180c9b1a05b7c45f9,158.164,19536.416,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-245,8441731b749b4d7195a64e118b16dda1,158.859,19535.905,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-235,af25a1d0d5174f6fa7f1461aaad7aa24,159.659,19535.294,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-256,c20f1f642ab14092b8802e28ecdefba7,160.294,19534.852,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-259,654de2d2eef648f2a44b4bfdfe043b15,160.931,19534.404,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-247,f8a15e66ca874a37b4404127d4a2720c,161.58,19533.945,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-231,70ec158370694735a9ea6e2ba32b28e1,162.195,19533.528,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-262,28c71c338cb64c8e9ac52b938f988a77,162.815,19533.099,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-258,51579e1667524db5800e8508647b9670,163.422,19532.689,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-261,7c5db720297c44e6b46362d8282e0af5,164.027,19532.274,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-219,96d75034004941d59fb0d3cfb1465571,164.629,19531.864,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-248,5b7825c8c8dc4db9aaac7e413e2d7fcd,165.239,19531.45,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-265,6b5fad24a2f7488598df667be1d15e4d,165.852,19531.025,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-229,caa764aa06d9488fa6beb82f86d54a93,166.456,19530.613,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-253,702fc091619944aea67102bf28c8becc,167.038,19530.256,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-263,be3b8a1b4fa34813a07c741abc729681,167.608,19529.877,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-271,930795342a954f098a569db7e8b6e2e5,168.187,19529.491,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-260,e1e8e357fdf54019b509827dfd10fb33,168.782,19529.099,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-249,86b84f581cd44aa3a6e444ac56579b96,169.352,19528.719,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-273,d81dfb2738a9412e9ea37bb86755d020,169.92,19528.358,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-270,40689dd42429453497c388d5ca935ab2,170.488,19527.977,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-275,7473a5f73ad74420916a68f46c8d46a2,171.066,19527.587,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-269,50a29c520ea84d81aec42638618dc86f,171.651,19527.21,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-251,9272b8711ec441dbb3039bbfc902ff75,172.436,19526.615,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-276,4ae278925a594d75938870726430808e,173.065,19526.181,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-250,75897f31034846838b0fb9473d791aef,173.778,19525.661,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-254,088af52200bc48dd9596f2c236535f39,174.384,19525.24,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-257,b4dec0bb14604fcf95dc15261e22e00d,174.95,19524.859,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-278,db550459c2814a3f9f3e0577515553cc,175.653,19524.344,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-266,ab385128fe534ff7ad76b52330eb2cb4,176.29,19523.895,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-264,bb7d3cf8618a4647b0a658bc424389c0,176.894,19523.501,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-277,d3a9f7ce6e8f46b08001f30083d5dccc,177.497,19523.097,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-284,ab3a08eabc6347ad8614116056e149c4,178.071,19522.719,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-272,602b7fa590ab4d0f8ec189a710f02671,178.662,19522.324,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-282,aa418dd5a15b44c7bb9c2fdfd159311e,179.244,19521.95,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-255,320bcb449c0a418c9eaa3f5953dbb75f,179.816,19521.581,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-281,a310b85c1e014d0e8be8d7af070f7553,180.403,19521.19,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-268,677f6efdafcd4dbf916738df51487b1f,180.977,19520.811,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-291,b84548b6cad44d7f83c07df86d988472,181.538,19520.452,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-274,0440256598a1491eb8b8a9c15e40c30f,182.084,19520.113,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-294,0e1ed0013cad41d7af199154b04653c4,182.635,19519.765,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-286,e0b35dba55ce49ebafed08122f3a42ec,183.217,19519.389,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-279,a7600b2f66b1437a815419883d7bc814,183.898,19518.943,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-295,0b2cc011f7814afcb40f93faa0271a08,184.599,19518.436,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-299,d0c1bcaf178d4193a2cf7e6e82f48d05,185.167,19518.084,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-297,3c8c40a180c74e4d91220d4cae47197e,185.737,19517.723,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-280,0c98cc21f39e4d90a005891ce52a37e4,186.302,19517.358,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-287,2237011cd93c4ffeab305105d2e49ca2,186.854,19516.998,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-301,818b3c4315c049c8ae65b5df0cab67a0,187.399,19516.644,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-285,bef6bd13ad0b4845b6783157f9ea5484,187.957,19516.274,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-302,6dd6041c1fbb4f06947a4de33a83d822,188.502,19515.918,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-292,663cc2b888544932aaf0b6ca682fc7b0,189.042,19515.578,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-298,4a86ebb9bf854c6fa70a37ce67f74f28,189.612,19515.201,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-304,124b05607a194358a0106e4176442dab,190.192,19514.814,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-309,6d301738db944d5bbee4c73b1260fc28,190.912,19514.358,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-283,22473b60f9ca4803b4e7b0e1905be30f,191.521,19513.974,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-306,d1706df9faa5439fb7e4d1b0c889afd8,192.115,19513.609,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-293,3f180024c7c8431893b3a2a57aaf147a,192.694,19513.236,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-288,40abaa861123451aa709e6952840ff9c,193.258,19512.871,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-308,34f6e64095e644fd96fc9624a713380f,193.862,19512.466,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-311,57a0f9493d9c46809a3c87cfe1ff57b3,194.469,19512.053,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-321,31aed239679a4f2fb820dbdc82f56a5b,195.049,19511.669,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-300,cb86d25acb2c41d096ecc70483c510a6,195.655,19511.276,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-307,f1d1a7be1513493e91b8751357af0cf3,196.27,19510.883,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-310,d72e753c12cc4a96b375eed24bad1c0e,196.871,19510.501,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-296,12619cff26ca4078b614a8e57c2c0a0e,197.458,19510.127,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-319,bbb2fffbad234959b982448e97b960ea,198.075,19509.737,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-320,cc3755183a624d34aa9558f23e0bfbdc,198.694,19509.333,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-314,6c3743e602fb4fe3b14d1f674d25cd38,199.313,19508.924,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-327,799a8bd6e6e34c5aad5669988a8d5ef7,199.932,19508.518,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-312,614e0305bfb44aba97173919e18655c3,200.563,19508.094,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-267,5f7507767d8e4deba7ce23c7c35e9e31,201.202,19507.659,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-305,4b918ec1d60f4ccb80bafad3e2ddb0db,201.828,19507.243,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-290,97ad6ff544104982b15f11ab3ffe79e3,202.47,19506.8,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-325,d21576a4ea8749e59fee31fe63b2fdc0,203.127,19506.343,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-324,75238ab700814ba2b25aded24156d2ae,203.873,19505.875,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-313,4dbf096ccc6c4679b4f746c7457b9a52,204.545,19505.457,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-315,39430aadfc73419da5f6d8edd2f77a29,205.184,19505.033,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-303,a76de3007e884a349260b0b503ba153a,205.8,19504.623,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-333,bacb6f7ccf0f44f8a56ce37001a2c525,206.451,19504.173,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-316,a47a0287a13d4b068b5d02de0114640e,207.218,19503.608,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-332,b3dab4ea9d5f4d8dad7985cae7095e84,207.86,19503.182,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-326,5ff10d5d0e7248d985f160a0b5725136,208.499,19502.748,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-338,12e70df412d6406c8edb37276f2a1f3a,209.117,19502.36,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-289,c923e46ab81a47138ed7def523213f2d,209.726,19501.985,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-339,adcda94084994f45b713414b834b5869,210.373,19501.563,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-340,d6e3ca38a90a46008b4336d010b210c5,211.007,19501.144,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-331,70a2531b654c4fd9bd20520e5dad034e,211.618,19500.75,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-328,405f722f0ac64e3981c0bbae94576ae0,212.24,19500.349,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-317,8bb1084e608b455cbbc7118c5c5ae1dc,212.879,19499.925,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-335,da6ad419d4674681a89f914fc7d4febb,213.53,19499.523,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-343,734a2cebe01e4f10bf3442195648006b,214.21,19499.056,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-337,2bb8e2de976d44fbb5cf662b063653f0,214.836,19498.643,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-344,19c1b8f95da148a984ecbc3c8e6699ac,215.471,19498.349,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-349,6869f62f8d754e40b187093d140e9467,216.123,19497.911,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-334,d8318fe250654432b66bb3201adadeed,216.752,19497.488,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-347,35f8796424fd42828de18d83f900310c,217.37,19497.076,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-345,d4be1d5144394ad98aa620bd50c24be5,217.995,19496.668,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-348,0097a15a106f4db799db5b7351280cb6,218.607,19496.262,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-329,fd0ff6d82a624c95b88dba2a86fdccc0,219.205,19496.094,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-346,593fc4510a724cbbb1ce917af5fb2344,219.846,19495.859,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-357,98d39d48d17245c1973ebc15f8ce7629,220.481,19495.499,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-336,2ca56d9333bc4345826e30d1a4d0093d,221.106,19495.114,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-330,0c005171a75546cfa7467fd466078d4a,221.745,19494.734,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-354,ecf4f77ae5a849509574045a5e56df83,222.373,19494.331,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-323,4da3b651e8ea459daab85fd094da7d44,222.996,19493.924,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-341,3fd85b1c1baf4052b33655a40b46d885,223.743,19493.676,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-322,66b84d9e2f524da590c945d678b25735,224.391,19493.388,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-359,bc931e8d91344abf91d842df26e148e6,225.013,19493.019,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-350,7850ca51a7494122a9e21d33b901003e,225.665,19492.598,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-342,f648c89e6a104f7bafa43aaacc6e2a22,226.309,19492.171,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-351,85a6fec234a544d9a543a5d03ede205a,226.918,19491.776,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-352,680b22e2a96644da9138986ddf49014d,227.526,19491.437,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-367,6ee3b45e0ce94016a4383d845762520e,228.166,19491.023,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-371,5d3b9dc6ffd84be38176c5fb4775ba1e,228.8,19490.88,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-356,19595b2d0e5042849b0922cc86808896,229.408,19490.567,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-360,513f28c35eec4ebc93697da2f11dd3d9,230.022,19490.208,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-363,bd63e2a8c0ff4433b4c88b5c63cc2e81,230.617,19489.863,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-318,0b29507868a74f6bb99c70edac5d8d12,231.236,19489.474,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-377,966a45f2b14b4a8785998bb113a9b91e,231.849,19489.081,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-364,d21d7165331f41ce82b34be7e60b8589,232.447,19488.713,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-372,d35cdbf0d0d34ce4b5ae14642bee1f0d,233.062,19488.321,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-381,5b64224985fc4fd7a8f0e2f673bfa27a,233.669,19487.928,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-353,69833fb1bd3b441ba44453806197ea6e,234.277,19487.536,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-365,8641b505630a40a5a17a4b3417c20d39,234.878,19487.145,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-378,59cbc6d74914444d893664e36ef7eb6b,235.486,19486.747,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-369,d1ce212be9e44a20805ab9f98141b7a7,236.108,19486.337,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-366,adee224c6b524713aa22a687ac8260b7,236.707,19485.956,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-385,8940f1c3c7004501be63e0743756cc88,237.321,19485.554,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-358,470c788cb4db48aaa3459ba48799b4fc,237.965,19485.12,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-361,c76ce5d8c833413dadc2d36555224c16,238.594,19484.81,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-382,df4b73efe91d4e2c886b0389d4d66709,239.196,19484.559,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-376,7ecf31e1afbc4d91b77763f9acf91000,239.954,19484.047,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-375,22e68075b7d846f3be2213a7b68043ba,240.592,19483.638,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-388,4ff07683c21d4e5d88388a4b4ec1b0c0,241.206,19483.241,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-370,58b2efdb368b43a7b70a52f27a270f3d,241.82,19482.836,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-373,e5f88c94af6c4b6087a8d47774a65c53,242.439,19482.423,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-384,21b256a83d264d6eb4d1c15a517fbeb1,243.063,19482.237,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-389,8468210b71d240a2a03af1bee7edd8fa,243.668,19481.921,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-355,ac5de3ab106e46eb8750fcb588276714,244.285,19481.537,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-386,9e98bba1c0ce4145af62c5a2b251912f,244.897,19481.136,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-380,b5ebd31de67043569f519efc74403b28,245.505,19480.742,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-362,9af27f94fe614bf1954a78af8eea819d,246.125,19480.326,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-391,0a06e40ce86e45d897139dc94469e99f,246.738,19479.918,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-390,f9667a9ff97548dbaf36d6140188c08d,247.516,19479.369,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-399,7f308b1d92814355a6663a50035969aa,248.302,19478.791,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-368,4b553b31f38d42119352b8e79dd64116,248.984,19478.37,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-401,2f40715e7b8c49ad8d51ec396f160fbe,249.613,19477.989,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-398,af420e02555649809b3bdc34649411f8,250.26,19477.561,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-400,fa1a82d7749f4d57863335f6d24ebb55,251.084,19477.018,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-383,0b617672e45044589db62e9c2b794a69,251.798,19476.57,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-392,54ad1c4217774ed685a7c0efb16dab31,252.44,19476.262,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-404,998b067bccb74c7a9c563dfcd378212d,253.202,19475.883,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-397,ee4c272435484decba5b9e74a3b65e6b,253.883,19475.484,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-393,f3eb168b1ca545ae9bdcc05fcf0b344a,254.563,19475.042,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-379,104e1ae7188a4079a6f55de5d76fc498,255.239,19474.594,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-405,f972cfa8c4e44ca7ab52e10226b23b97,255.895,19474.164,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-409,f1d771d928634aa4a9b8eb3fdc80bb9d,256.552,19473.722,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-412,eaeeba7e9faa4a9f8ab83b67eb38b670,257.364,19473.135,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-395,30f9021d3fea46318f324eff5b506f47,258.011,19472.686,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-420,ccf183fe136d4258922e000bdd9a5c15,258.657,19472.236,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-414,2c311c80745e4defbe16ccd2555c9da0,259.287,19471.799,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-417,dd289edbd98d4014ae7fc3f9a088a622,259.885,19471.409,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-403,6a39acc5ced24a3795981f2074a37d26,260.512,19471.005,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-407,3614936752b94994b1b8c0c281bd0840,261.133,19470.741,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-418,083cbe4927924a20821cb101f736f65b,261.731,19470.404,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-419,319c987a6fb241568bd2ab63551b748b,262.321,19470.03,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-406,e7f1ef64e85b487687866cabb1536d31,262.907,19469.642,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-402,6644fe420d5b4819aabb030067004676,263.522,19469.221,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-387,1e64ffb46bd24e7696d177a5305169c3,264.117,19468.816,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-427,fb1920ea0edd468cb5c455e16d3c2f6a,264.725,19468.396,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-423,b5ff8d5259a74809be4a8726b80f0112,265.371,19467.935,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-425,c853627e56654bc69e968a86c64cbd70,265.978,19467.664,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-410,0e54e8f265b24ef09f1f522ca6dbbe0a,266.582,19467.304,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-416,140b6a3349e842159e447ec1189ff8ee,267.175,19466.941,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-430,56070280327c43b08309f0a589b98a57,267.781,19466.544,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-426,1aba45427e284172b228278388927ae2,268.388,19466.132,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-431,f448933ce2d14b468852a459ea9b3201,268.974,19465.739,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-424,75a637ee91444c4ab9ba308488fd4cfa,269.552,19465.357,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-429,646b4b510587442795b082a7553c986e,270.14,19464.972,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-421,07da47e5422d4ac6b028bf9c51785f49,270.803,19464.511,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-433,7661ee6356a34425b60c2df4c18b814a,271.557,19463.954,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-428,2dea822397014c4ba2c15cb911fe29bc,272.329,19463.376,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-436,62efeee90ed747f0b4e1247462cfe2a1,272.963,19463.354,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-413,e2093402e3af4ac59c9f0b54ecc5ac31,273.703,19462.854,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-439,5e63166a6c854c3598232899f992f05f,274.312,19462.457,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-437,14a4b25242e34635a2365637e576a58d,274.929,19462.034,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-394,64c2c44352274353b79c4543e5d6ce8b,275.538,19461.628,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-435,e423d0a67d824d0483eb2f04730d388d,276.153,19461.21,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-422,d5b164d8fa9e45709cfb40dbccc211a7,276.777,19460.777,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-438,7901d1282ad743b3ad884c3bcbec5d94,277.424,19460.335,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-408,9fbc977967954bc19bfbc990d4e16007,278.06,19459.901,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-411,14f2df35031041268631636205787d09,278.678,19459.477,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-441,a21cd2fdd52c4d6698fbfaa67cf4f12a,279.302,19459.044,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-447,d7997f3a4cdd48be8d187b40de3e925c,279.955,19458.585,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-415,95ff5df289c448c294293b6b205c36d0,280.579,19458.15,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-450,7f964b3721424335b13dafbf45b56273,281.187,19457.737,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-440,0839e8b4e4754dddbf3864aff82f56a3,281.802,19457.313,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-446,11381a53e18d416a8c9ebc174201df8f,282.47,19456.916,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-449,f70e97a98d5548bf82a9c26b9810f1aa,302.822,19436.784,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-453,767c121537fb4d669d8d1692f495dd5a,283.095,19456.716,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-455,b33d8481513a4e34ad19d0520c3f4b1b,283.715,19456.292,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-434,882278729ab84e02b64e74d8e56bdbc1,286.889,19453.314,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-374,b32bf1923c1548bbb6a533a9abe46a9b,291.765,19448.646,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-458,c52506edcf3c496388a9724045ed975d,295.395,19445.225,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-454,e0b4c9f78ea949d98f9b41c5dca5ddaa,289.239,19451.582,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-477,b894a96075154363b4bb31d2538558c7,300.32,19440.704,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-444,9fc6116a64ac4ddaa339e431e4e286ef,285.035,19456.207,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-481,f968e6e4a6d14dfd978cea548d2f0cd0,303.583,19437.865,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-443,ad3e6198e8474bae902d6682f27c2e8f,287.702,19453.963,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-452,253281f6371d4455856f51ebe4e77482,284.387,19457.481,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-396,bd980f1c05254f4ebce34a841191ad7e,285.673,19456.414,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-445,e8f6f3ac332842ccb1cbefb9f7d39c93,286.285,19456.008,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-462,5b42ee1bc74841a2b78b94230279abe9,288.454,19454.038,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-463,4c66abc6e82743038c8801259dc66500,290.024,19452.67,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-465,f9decf6e075949e59ceb43fddfbf9cb8,290.912,19451.979,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-467,b922fc5873514fbd89ad030885cf5e69,292.487,19450.605,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-470,e3baa6209aba4b9499cb0fdc84eaf5b7,293.283,19450.022,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-459,4f427c14ed324050a5e79abc62021a4a,293.983,19449.546,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-464,59dce2e136164dddb6bc6e1b58528746,294.635,19449.11,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-448,c54e172cc61d400fbee27cf00fea618a,296.166,19447.788,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-476,6bc3e91a8de748dd94693cb156dc1d02,296.868,19447.287,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-468,52f3913210044ea284cde16def19cf22,297.614,19446.75,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-451,b999e52936424ec5ad68abd1e5cfab31,298.296,19446.274,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-442,26b85cf1567f4eecabee944652ad0d76,298.93,19445.847,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-469,3122246056f84ee5b60a6bf6dae97e18,299.653,19445.336,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-475,3975080bea7d42428a5dcce8d0a687fe,300.953,19444.26,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-478,6630b397474d49488fb5eda230e078f9,301.62,19443.817,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-473,00962e7b258a4a5c902177d571d579ef,302.211,19443.442,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-474,b85c2f935b2d4826ba66e83e120cc7ad,304.326,19441.542,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-485,5e5dedb6e16b448ab07efe4cf8aae674,305.01,19441.074,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-487,a55e4ef4d029416abf911aad78f2d89f,305.658,19440.63,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-460,b3cfe039d577471693e82ad4e7d236ad,306.264,19440.237,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-471,89f20a4200bb4edd9b5a6b287243f1cd,306.886,19439.818,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-495,660099b4c42d430d9de3aad69a1e805c,307.637,19439.271,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-472,201f7caa3ce74b88b19d2e8e3f8f9b0f,308.28,19438.828,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-488,29923ee8e6274988a07bc46109f66068,310.561,19436.773,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-457,ee2134470e4f4e448fbb453247d85dd2,311.254,19436.29,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-466,2c23ae4d9b2c4a1eb277e22c910b094c,311.873,19435.87,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-498,7754b132fd3347f88ea6cbe83481183f,312.518,19435.425,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-482,c21c8f058aed4aecb565ae8e37d94dbc,313.188,19434.963,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-489,29f6bce937854050acaef225912d3c55,314.125,19434.226,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-494,b41d65274233453d81ec8c2391ab55c5,314.974,19433.857,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-502,9d7673885a004644b494f06c3de30ab7,315.762,19433.366,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-490,1f1e2c106e744f5f9bef609d1ad6add4,316.55,19432.81,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-480,536fc870ec084407ba4c5028699d8903,317.266,19432.306,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-479,128f1ce8d27441d6a00340d7ee7181da,317.983,19431.792,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-484,ad41183d140842c6b2cce757a897c241,318.726,19431.255,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-505,fdc23b7e117d41419eadf7ebab52e6c9,319.411,19430.783,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-504,2caa9cb5af4245fda978d22863418358,320.082,19430.459,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-491,cb68ac68b1e947e4ab14c4f7818f764c,320.795,19430.021,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-461,230e3c4052cb459fb867d928ec7aaeb7,321.527,19429.518,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-493,8ef14e5469f0476799d012a788164965,322.238,19429.021,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-503,af2c2acf350d490fb0329adcf8fb034b,322.911,19428.556,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-507,fa11a920530b4628a73b0de12230b8b6,323.554,19428.117,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-506,167ffa9554b9426c90e198bf833de130,324.22,19427.672,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-500,4827b82ced4547d5af9c00db1bd9d72d,324.89,19427.204,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-514,26b16a34d5cd41619d926f9af16abf19,325.525,19426.773,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-501,171f688bc2f7443bbaaaa3205eb59280,326.157,19426.569,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-432,b78eee91f2004acfa617a8db0e19f805,326.849,19426.171,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-483,f970a570acb9435e99e44eb7f43c275f,327.505,19425.756,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-456,17c9de40637a45d1a32579201876673b,328.144,19425.345,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-512,0bdb9f26d53a481eb6515758ce28e14f,328.938,19424.792,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-513,d262e94ceb9d4d1c9bd8ebc512e79705,329.617,19424.334,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-486,317354b6464a42158f73af2869e6e356,330.257,19423.901,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-497,70b74ed8ecdc4a9aa1e3c9656f30dd2c,330.927,19423.568,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-509,f7b9e5fedf5849a58dbef651c963c24c,331.612,19423.127,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-510,03b9d5fd4c93459a85b290204b2b8c98,332.263,19422.687,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-521,db788d639a334f21844640a838f9c423,332.904,19422.252,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-508,1ba60eedc19a47b4939de16d9e21b3f8,333.522,19421.894,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-522,04693815225e451c9b7665d5e0b9815d,334.137,19421.498,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-519,f6df64047ed74a4689fd928f5d630379,334.807,19421.056,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-517,3931baa2715b4687816904c7019a4e24,335.421,19420.652,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-499,b9aec42d1705445daded9c381a5e6f11,336.034,19420.238,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-523,0fee7ffece3d4615a973c5ffe581a377,336.644,19419.827,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-526,b1fc5bcec673424a80a8f4b318d74f68,337.243,19419.51,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-518,5460c1b1de884cd196d5cfac32a134b4,337.866,19419.247,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-527,dd92cb6971544587836628b340d09700,338.495,19418.861,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-496,86a680aa8cb64d38903e9ee2ae4ae777,339.098,19418.476,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-530,8a4247b4de964b7dabbea0dfe66e40fa,339.704,19418.081,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-492,7f7f5d63728443ef8ebaf1406aa2c0a7,340.307,19417.681,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-535,0e71ce5eddf541cebebe215d45444afe,340.936,19417.254,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-532,76ba96fca0314262abe06bb50df87da6,341.539,19416.85,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-536,ce420c167cbb40d2a424680737324e58,342.123,19416.594,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-516,cc9d3399c1b84e36ba777dc0d57287d2,342.72,19416.245,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-511,ca032ce82b0849e698881338ef0318d4,343.334,19415.847,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-533,bcf458cd0e3d4e0aa9cbcb01e25c87c6,343.953,19415.437,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-537,2eaa3123c266430f927d0e2bd5bb7571,344.564,19415.033,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-529,1999568e710b48898ac0e6f501653302,345.314,19414.481,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-528,ede9aaf27bf8405e86a3e19b40ef54db,345.984,19414.01,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-547,2c306338f08d4c6b9b6f40b2ba3f86f0,346.631,19413.565,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-524,41b05be3ec254f50bb4eb1f6fbe1bee6,347.238,19413.175,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-551,615a1319c8b0489f8f5815e1119514b9,347.826,19412.781,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-544,4266b91ca33a47bdbff8df54381e0dac,348.457,19412.342,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-531,f082da61623f4d1ba4baa3901fe8e659,349.077,19411.914,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-520,27cadde8fee14377878cf5c743904a44,349.691,19411.49,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-540,b711c72f57754f72afdf31f9f1920ee3,350.314,19411.059,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-548,331bead82b914b1597a1c6bf7190bf82,350.948,19410.617,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-545,0d41128617e740e7a5d483c223a5f1d8,351.573,19410.181,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-515,45bc69c0ceaa4de0857f97b501ca666c,352.187,19409.765,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-525,9118accec15242e38c3184386a44136d,352.814,19409.336,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-541,e66b09685bb641b3aecec08aa195aa61,353.44,19408.923,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-554,366be55a4f4f4405939e973cc91a6202,354.065,19408.501,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-556,56856693d9094ccdbbfe74a41c64c535,354.673,19408.091,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-559,ac1e076a08eb4185b7dd30dcd0c1b0b3,355.281,19407.677,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-560,ee69fdfb44144a8ca5de5d07e00a1670,355.906,19407.249,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-549,d28eace654f94e03a3bde54f9520bd48,356.564,19406.788,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-546,55a4f93e4ead4b8dbd1cc13166ccdb86,357.201,19406.384,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-557,e5571a974b4a496789466b650d48e50d,357.813,19405.967,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-550,dbf33c36c5cd4fdc81e5e9adacf0299a,358.461,19405.513,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-552,b20a1809ef8946f6aa773b8a87fa851e,359.082,19405.088,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-562,dc34fd9089374e00a161873897ea8543,359.69,19404.688,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-567,fe465fa5b8884cb8a88084c936cb3261,360.339,19404.242,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-572,1363d426798548fe89aef0d03d96003b,360.988,19403.792,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-543,99f0908462be48c0b2b3573b8c88dee7,361.77,19403.216,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-558,46281a1915ca4c5ba79654a3b613685b,362.468,19402.72,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-555,5b9af66b7da843f29f4a1f2521beb66c,363.188,19402.203,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-553,6cb793db9abf446ebec02ee9ceac290e,363.87,19401.727,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-565,ecd86381003c419da2f632d84eafbfd1,364.55,19401.255,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-563,2c6a2e03bcd549969e12a50cb5af0f51,365.228,19400.784,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-575,3a8d8e569a864aca8a87757683e0b497,365.89,19400.335,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-538,5734f9bd54794738aeb0671a1cf5da99,366.531,19399.931,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-570,4ead019676a844fca5862691da157cfb,367.195,19399.475,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-577,84869f332a1a4eea90c0da3ef93b9010,367.844,19399.034,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-564,243ee88276c54beea964f5dcaaf4960c,368.502,19398.587,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-578,24d029bf972d4353b2a8249d138486a2,369.143,19398.172,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-542,fd20c0769dea4e36922e46bf3f328892,369.801,19397.719,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-583,a2cc71b583404e138b5b053e86d5513a,370.443,19397.279,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-569,9e673529344e48cca4730a32af287bf8,371.069,19396.864,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-582,7f56b5fa8cd54a9b9baa7706d68ba3ed,371.715,19396.422,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-571,64c81f7c7e164319910820c0d0ffec4e,372.376,19395.969,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-574,3369a06c6bce43bdbfe4ca8e6c5eddc8,373.013,19395.536,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-576,cc1da8ed2d424921b64d7ec7957291f1,373.634,19395.117,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-539,cbf9d6c150224a3e8710dc533b1cf013,374.306,19394.646,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-590,d2eccb05bbc24301afd72001804077c5,374.954,19394.199,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-580,1e7f7d2279194d92835188c2ffa8f3f2,375.585,19394.067,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-581,47ba43f1b01c49b9aec255cf09c316a1,376.208,19393.738,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-591,c4314fb94b3c40eea9ac46389d45020f,376.885,19393.294,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-593,3a56a70b29fb45e79c4f0eddfca7da19,377.521,19392.875,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-587,36b2ed86852d45769646f6e50a2c9be0,378.14,19392.486,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-568,b35664440f7a42e990aaac96abb98c19,378.94,19391.893,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-592,674afd8f49214eae97cab29fc3701730,379.608,19391.432,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-579,16283a026dec4d0b915d8e6ad5dbf9b9,380.293,19390.975,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-598,9eaf7eb2a5b94822ac63b49127572fc4,380.948,19390.528,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-599,e370176a438a43a8adf690c9fcafb4be,381.612,19390.072,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-573,f8b5924ac2744183bca6eacb5d304a0b,382.247,19389.638,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-561,bdcc2b155cba49f6b6b15e6ee01b9a86,382.9,19389.187,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-602,74903af74a464ea9a9ca1d8664928467,383.529,19388.77,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-588,37d4199beab44241923aa5ea40dc02e9,384.16,19388.347,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-566,f2927d48bece494a867f147d2a206071,384.834,19387.876,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-605,4acf101413af4509a80f43cdea8a4f81,385.484,19387.435,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-606,ef6d1336ed6d4b8489a3e29ee5ce78cc,386.123,19387.016,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-604,5b32556304cb4848b1c194cd23ebdaf2,386.79,19386.549,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-585,7cca193a9ed24627a566818ff275b7ba,387.431,19386.109,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-596,d25ca82412af4222ac558345b7c14ffe,388.063,19385.679,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-603,8176cf68de8c4c29a09884a177aa4807,388.748,19385.198,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-600,7174e7de33324a329ebd5c6bdde6c014,389.479,19384.677,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-595,f9aab8d1c1ed40b1b5f4f3dcb794bbf3,390.203,19384.162,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-611,6ded81e4cd8047319b9b98847a722636,390.867,19383.706,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-601,a84013adb5d344348ca2b9c055281d5e,391.51,19383.265,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-586,3b8e13aedc074fa49b9a3eff58a29666,392.208,19382.769,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-613,1ca2db750144452cab9b7d3cb1d25e05,392.885,19382.489,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-608,d033685c407747448f332b24865ce7d9,393.54,19382.119,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-584,c1a7a27283b0458e9390ea78cc9ab6fd,394.221,19381.669,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-610,bc41d394a65d45b4a5dda84986f4bae9,394.877,19381.227,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-594,902096af6be944ff90aba8bc47651588,395.513,19380.793,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-625,6e22ad1ee967497c93cd59927cc9dfa4,396.289,19380.217,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-620,e6cbf539453e464ab49649fa3f0d74e7,396.979,19379.725,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-615,5313f778e80248818d9b084345bb9637,397.632,19379.282,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-617,b954836cfb0b429fac13659779274604,398.274,19378.835,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-616,0cef05e5e46b4a78baa8d6ccc593c501,398.927,19378.372,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-623,e80926eb3e7d4b10ad7d2da69de726f8,399.587,19377.899,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-621,c52826f8aa914886b1c6385293fa6756,400.279,19377.399,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-628,0ac449a78ec843b6b720c881bd21e666,400.99,19376.888,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-618,bcb1ef073aed4e39a2e9c4135b77dcc0,401.962,19376.109,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-609,271efe60c9d447c59c077934549c599a,402.774,19375.617,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-624,4e92fee17104480f8ee12584db54ed5a,403.665,19374.918,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-534,e58bdcbc42cf45c48fd9f9312bddecf7,404.51,19374.271,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-597,426aaf416d60471784f70501d25cc32c,405.227,19373.772,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-629,f684602d6c81490e9c0c08dce2b129b2,405.915,19373.28,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-612,9645b17490de4e76ba37cef6004165b0,406.57,19372.826,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-633,c126d80bc6f84577be0854c14abcfa9c,407.38,19372.213,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-589,aa962a6f88204af59308d8f6239745ba,408.081,19371.704,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-636,a457dfa724df47dabf60eec54c3f1db8,408.739,19371.238,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-627,d44f6e3d26c04331b6255f67f395ad83,409.406,19370.751,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-619,51a3c203219c4793ad10c83fcc843683,410.063,19370.273,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-638,92b94e27d9624212ab96fcd5783d2db6,410.735,19369.781,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-622,b2eb8d0070cd44c497d4a7000e4b6bd2,411.374,19369.325,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-637,fd18a1f640d54e6d92f20240a7cd6252,412.024,19368.866,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-640,07c63831d84649179fe9d1848c360e80,412.661,19368.411,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-641,8948464b3e374d02acb2d8baed4242fb,413.29,19367.973,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-634,b31fff67abc748d7b0551a6030172b43,413.957,19367.481,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-643,9665d77487ce4f1b8e9f3b8d79db1c63,414.746,19366.893,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-630,0b781a97a8af4c9cad775fdcde8dc54b,415.402,19366.42,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-614,18bef70ff53e4501af3891eba0ffe2a5,416.032,19365.965,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-647,3ee7c5a3749645d69c142014380c86bd,416.641,19365.531,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-649,4cbd3a03d5fc44a58e45adffde1e83ec,417.28,19365.067,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-632,a6cbe4ab210042679dbd5648ab222196,418.092,19364.432,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-650,5fe5b494419a4a47b1f7f89563a58b27,418.87,19363.829,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-655,dc3cb7ebcd284a97ac5e4f6569dda367,419.711,19363.171,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-653,4a88708d46394cd4a6258cad655f989c,420.39,19362.672,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-659,a1388b928ef1436abc0ff1c996a6d2b6,421.018,19362.218,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-646,a01d8913700c4510a524707225c56aa9,421.633,19361.781,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-645,ddccfce441514e619845df996719b910,422.675,19360.945,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-607,b67bafc806af4d548fd6edee63c20886,423.369,19360.448,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-644,56a43b24fca14a3b94b8051ba058bcd3,424.683,19359.315,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-652,b1d57bff75f6478fb05c498374cd9b61,426.065,19358.11,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-631,bbef1124358c42e58bed6ef6dbff83dc,426.773,19357.578,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-665,545e748ab001424a919fe823de1bc33a,427.418,19357.104,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-657,cf143339940e42e990756e8febfbf137,428.067,19356.638,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-660,34f8fc89d1f443a593866b852f5bdb38,428.68,19356.202,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-668,2f4a14363637414780046ff1540b57f0,429.343,19355.709,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-654,b0cfd66a0a004b3f8f1bd08206f0e9dc,429.996,19355.227,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-662,f8a510f3029d4597a190e198f6464cb9,430.626,19354.764,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-666,ddfbc0ac9fed4265b0374e42b33aed6a,431.263,19354.296,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-664,23c028e4a2324514b18030f561ad8a67,431.944,19353.78,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-651,59c6d974c61b4b7a83815481189f73b7,432.774,19353.118,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-663,7da6c9ef1b314c1f91bc499bcc4ed111,433.483,19352.579,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-667,1876ce87e6714396be37b045b19d94a5,434.237,19351.993,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-658,910938b1be164c05bad9e3eb5771e1ef,434.981,19351.42,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-673,38d83bba2163408791c20ce15916e7df,435.702,19350.872,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-683,bd41bc2b1f1a49cfbad73eb70629a2cd,436.38,19350.379,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-684,a13aa9fd0f704ed98dfd7aa7196c7a9f,437.064,19349.865,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-685,7c52be5e25364a41b563fdba44b9d1f4,437.796,19349.305,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-682,2d5bb79a76e54f4ab5d5e3052d0e95f3,438.595,19348.669,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-635,a8c8d35d5fbf4c099656f90c4da2005b,439.523,19347.905,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-671,4322dde450de4ea3af39cb0ece3693c9,440.269,19347.324,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-678,e697d4e49f81465ba0041271d322218e,440.982,19346.774,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-669,61b346d048c54191b7eab6ab33537186,441.692,19346.23,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-626,e1bb83c7b40a46bc8cac11931b1d51bf,442.405,19345.685,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-676,4b243613a71747b2afcd49a77e4bd8d0,443.122,19345.131,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-679,b8fc2472286342b79af2ee0793069e0d,444.047,19344.369,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-672,36cb59bd72b149429f728ed51206f422,445.617,19342.979,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-674,4ba2c103fc5c467ea5c6a5268ae38785,446.3,19342.473,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-670,7627af39f79d49f59165d5b527ff2fb4,447.227,19341.712,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-675,efe52baf2af74017975b28b490770e53,447.944,19341.159,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-694,29083cce84da4edb837ce6b6dea79378,449.489,19339.787,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-700,6167cb1d5fc148b89aa11394554376e4,450.242,19339.196,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-689,16d4c6095c484172a3ecb246001d951c,450.937,19338.667,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-701,16da8b0899f7425092464602f8f2c413,451.637,19338.128,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-693,4d40af75333d46bd8c63a0947e08c71d,453.038,19336.89,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-695,a0c803ab8f1e449f80fbe8a43795d47a,453.66,19336.434,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-681,d230fe6eff02487c8e7bca92a000c86e,454.284,19335.971,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-692,cb6ab1e360584e55b677093dcdfaa13a,454.925,19335.491,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-688,e3c6ed3cc8e04b39b988411304edd65e,456.127,19334.453,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-697,651c7c91362b42729fe7a7667293e100,456.762,19333.98,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-639,2b86d5f5838c4193bef28b9743bb7a42,457.36,19333.54,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-703,231aa55ff5c94a94ac561f7ef61206d6,457.94,19333.116,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-708,aca10c4cd15e4f80b19053f659b71aee,459.153,19332.06,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-709,0f829cf8ca204e1887bb58a978a92799,459.862,19331.507,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-690,fc1445c5eb34442ba97d98cf61274fcd,460.588,19330.94,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-691,2181f7e93c4b42a0b78bfe8fe9804750,461.241,19330.445,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-717,6fb96333515449d885efd28a312feb4c,462.441,19329.404,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-716,fa88c62b2a6e4af394855cf6b24a5975,463.041,19328.964,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-706,b82f7e066b6b468c90eb84af91d4a522,463.83,19328.343,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-702,858a2337bef246cd8868e410f6ee156b,464.461,19327.873,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-725,10c1f417e90c45858f546de39432d840,465.88,19326.613,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-713,7fa66049d81a4cdc8518e7f68a20b783,466.596,19326.068,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-727,337f79d8f1d34b228ba16e92751c03e5,467.306,19325.519,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-712,66dce0ad65b647368b021b39a72b7559,468.054,19324.929,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-722,0801614fae3b453e883bc213e9eb20fc,469.511,19323.629,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-720,ff02bbe3de6d45c49b4661f69f1224db,470.133,19323.163,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-726,a5cd6631bb984412ab6e2413acf7df83,470.815,19322.638,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-721,947b8b61453f4a3981097c6c7c7a146a,471.504,19322.1,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-699,1e319809f6634bdba99633cf6322734b,472.827,19320.931,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-715,90522a73c1e046e2b20e585c5de09661,473.432,19320.477,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-724,b3fadb531ad0488f861a1433cffcec01,474.004,19320.057,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-714,3b78f759000941a19bfde5b05187651d,474.619,19319.781,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-723,176b3d92d5bd4fc796cdbc63d0f29969,476.048,19318.509,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-728,2cdb3ac431e54e70b09ac7f5c70e0e8a,476.665,19318.062,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-729,ce40751816814f20a986d96ac5a91833,477.271,19317.618,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-731,687b801e46c84863b015bbb8ddb1e066,477.839,19317.207,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-711,cc25925f5492404895056bb31f36ccb9,478.994,19316.209,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-732,1df9e01948bc4d4f8224e1abdc1e8ee5,479.572,19315.791,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-704,ad51543bfa6641e1ba86b1ca92c8cc59,480.239,19315.272,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-677,7d19adc6613e40c3b76c13a8397ffa2d,480.923,19314.74,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-733,aaf46c7fdf56414894e2bd2c2831f5b1,482.101,19313.715,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-736,d521bb22c8d34010a612e8ecc4b74a53,482.653,19313.313,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-734,8a16560cea0144648421252562e42e1f,483.213,19312.902,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-739,72080cd65b1246c69ba0e5d349beab7a,483.881,19312.38,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-735,038b94bb8c684b1e885578c2f5a7f905,485.078,19311.332,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-740,6089cfee8d644407881408e8471f33d0,485.77,19310.788,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-747,8cbb43e5225c43a7a0f5ef0ccc214b45,486.327,19310.395,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-743,dccb7fc23da54682bd1d1e325ffc0bf0,486.855,19310.017,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-744,0dcd6523f16341c6a1f0bd1b90d513fe,488.535,19308.483,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-746,e1011acbc2664832aa38d27622874aa8,489.126,19308.036,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-737,9ce0318e4e5847a29bd45f04e6829358,489.688,19307.616,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-741,514149d439da4cba8d2b780934e0a625,490.752,19306.69,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-751,2ea86f98a42e433ca0c5bc520aa0b23a,491.375,19306.209,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-750,4bb839f84af44ed9a5a219d68239f23a,492.235,19305.492,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-757,4136d033da554c8f82de82a650cc89bd,492.861,19305.01,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-756,64e79a3f29e2493682675fc7c4dbe68b,494.782,19303.232,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-762,323dc43ca727499790af186fb2f34592,495.623,19302.537,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-755,f2de8f8a406a48888a397a183b9f6f10,496.394,19301.934,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-758,edb59dbd52f442daaaccc764a86e7dc2,498.865,19299.616,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-752,260f0e7ded4e4646b4587ed84f2b4608,500.846,19297.778,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-765,7fcc6416bf9d4367a87e8065d7b4a1ce,503.638,19295.142,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-766,8118ca16c963435d88c1e4f40435fb78,504.655,19294.272,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-772,b37c8ea6daa34335859acbb019e8f20d,505.674,19293.396,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-770,9189d64fc6c44f4f88669d84a830d7d3,507.427,19291.784,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-760,d1a405d988a04e95abf341f4fca46511,508.37,19290.977,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-768,136246e0b546460fa98ec9e072c24b76,510.193,19289.291,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-776,94dca0cdfb9b4053b98a7635891d4057,512.618,19287.007,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-777,2ead72cecdf54e81a2d7c5d7006f79cd,514.207,19285.558,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-784,4eec87a4fabb4e2bbb2abf96c2df152b,516.559,19283.343,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-783,36889b78cacb4314900a10c9d6521b00,518.174,19281.865,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-779,9897ab883ce5478696240f89f0807920,520.46,19279.718,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-791,af5170bbb0f749b49f33c915c092efbd,521.94,19278.377,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-798,7eb0b3badb934287a7b1d977d24c2ff5,524.098,19276.359,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-790,71c3c015fa5b4e2e80f7a026322bc628,529.523,19271.073,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-807,95bd121245f24f5e8e8ad7222b36b567,533.883,19266.863,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-795,648439e5903441f7942a073c86e65fc1,537.415,19263.473,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-817,3f9321ecc75243999fbd30a02f29a9db,540.768,19260.257,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-818,d009cfb56de443d2bf06cc311b526ef5,544.132,19257.034,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-771,f44f78231000417ba72932621d90f57b,547.876,19253.426,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-830,f50e93d9f289468491302e094704f59f,551.723,19249.717,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-821,b8ca19d756c7450793f77bf6092055c3,555.339,19246.237,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-815,89f777e5391b40febd4f70b5bb1f7891,558.84,19242.871,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-831,f31f452da26f43759e52054ab18f662e,561.03,19240.819,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-845,22ad2cc5546d449eb72b983c1c5edf64,562.302,19239.681,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-803,88a0e38d14ad4de28f129838e27c3ad5,566.109,19236.018,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-857,656caa99266e412e815c0e92919090c3,567.462,19234.804,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-856,295659f439854a7888e6f11028414863,569.542,19232.872,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-847,b5a167e8cbb24c87a9c62e46749b05f8,577.725,19224.83,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-874,488588e10dfe439081aec753bb8d298b,615.764,19186.942,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-947,d0f483aaacd140d3b8cf1b9b635500c5,643.706,19159.144,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-936,24fc8d0510f24dd4be27ae3d281f7741,644.631,19158.356,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-940,6376e8882d6c47dda28539fcabaf03e9,651.368,19151.759,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-931,100ea6cec6b34ac782cad170486e6923,669.319,19133.952,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-965,4e4627ea8ccc48bdaaff3bea07a4b857,671.8,19131.611,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-935,b1a1c0fb10994785b757357a546d7593,672.619,19130.926,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-982,bde1e5680bb74c58950d14b575e5880b,684.195,19119.493,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-959,2981617ff86f4337beb348d5abd7a80d,685.113,19118.706,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-987,b90272b88b7e47a988de1128ff24638b,688.552,19115.4,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-939,1e054b0928f24424ae07d89b9343d9e7,690.569,19113.519,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-994,d8e3ff3df15841fdba353f1354106108,693.639,19110.583,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-968,cd647f1159b7489faf8427039efc24dc,694.313,19110.044,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-979,f2362dc360b640b3807b4bbb404a4fc9,696.502,19108.0,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-918,62f1410ef44649928ad65ed7904ab75c,700.962,19103.676,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-997,b6b4cc8ea82a406baece7c1b3dd9b8bb,703.548,19101.224,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 
+ue-af0d0b56cc67-974,f58aa0ffeb714ee49f7a1288b6a76c2e,705.822,19099.087,0,unknown,,0,1048576,0,connection_or_protocol,ReadError: 

@@ -1,0 +1,7 @@
+start_s,end_s,registration_status,traffic_status,upf_pod,ok,error
+0.0,0.085,200,200,upf-a-66844bc576-zzrft,True,
+0.336,0.382,503,,,False,"{""detail"":""Downstream unavailable: http://upf-a.slice-a.svc.cluster.local:8080""}"
+0.632,2.647,0,,,False,timed out
+2.897,2.919,503,,,False,"{""detail"":""Downstream unavailable: http://upf-a.slice-a.svc.cluster.local:8080""}"
+3.17,3.231,200,200,upf-a-66844bc576-6q4bh,True,
+3.482,3.524,200,200,upf-a-66844bc576-6q4bh,True,

@@ -1,0 +1,182 @@
+[
+  {
+    "namespace": "core",
+    "pod": "ue-7f45f76b57-2w9cl",
+    "pod_uid": "c1224ce3-bb81-4840-bdee-1384c5bd3ae8",
+    "reason": "Pulled",
+    "message": "Container image \"5g-core-emulator:564c81295d8c\" already present on machine and can be accessed by the pod",
+    "count": 2,
+    "first_timestamp": "2026-12-14T22:46:52Z",
+    "last_timestamp": "2026-12-16T23:42:51Z"
+  },
+  {
+    "namespace": "core",
+    "pod": "ue-7f45f76b57-2w9cl",
+    "pod_uid": "c1224ce3-bb81-4840-bdee-1384c5bd3ae8",
+    "reason": "Created",
+    "message": "Container created",
+    "count": 2,
+    "first_timestamp": "2026-12-14T22:46:53Z",
+    "last_timestamp": "2026-12-16T23:42:51Z"
+  },
+  {
+    "namespace": "core",
+    "pod": "ue-7f45f76b57-2w9cl",
+    "pod_uid": "c1224ce3-bb81-4840-bdee-1384c5bd3ae8",
+    "reason": "Started",
+    "message": "Container started",
+    "count": 2,
+    "first_timestamp": "2026-12-14T22:46:55Z",
+    "last_timestamp": "2026-12-16T23:42:51Z"
+  },
+  {
+    "namespace": "core",
+    "pod": "ue-7f45f76b57-2w9cl",
+    "pod_uid": "c1224ce3-bb81-4840-bdee-1384c5bd3ae8",
+    "reason": "Unhealthy",
+    "message": "Readiness probe failed: Get \"http://10.244.0.7:8080/readyz\": dial tcp 10.244.0.7:8080: connect: connection refused",
+    "count": 8,
+    "first_timestamp": "2026-12-14T22:46:55Z",
+    "last_timestamp": "2026-12-16T23:42:51Z"
+  },
+  {
+    "namespace": "core",
+    "pod": "upf-load-8481ceed09a1-42zxr",
+    "pod_uid": "7aa15584-331c-433c-92c5-c3eac6ac4fa8",
+    "reason": "Scheduled",
+    "message": "Successfully assigned core/upf-load-8481ceed09a1-42zxr to minikube",
+    "count": 1,
+    "first_timestamp": "2026-12-17T00:38:31Z",
+    "last_timestamp": "2026-12-17T00:38:31Z"
+  },
+  {
+    "namespace": "core",
+    "pod": "upf-load-8481ceed09a1-42zxr",
+    "pod_uid": "7aa15584-331c-433c-92c5-c3eac6ac4fa8",
+    "reason": "Pulled",
+    "message": "Container image \"5g-core-emulator:loadgen-concurrency-lab\" already present on machine and can be accessed by the pod",
+    "count": 1,
+    "first_timestamp": "2026-12-17T00:38:32Z",
+    "last_timestamp": "2026-12-17T00:38:32Z"
+  },
+  {
+    "namespace": "core",
+    "pod": "upf-load-8481ceed09a1-42zxr",
+    "pod_uid": "7aa15584-331c-433c-92c5-c3eac6ac4fa8",
+    "reason": "Created",
+    "message": "Container created",
+    "count": 1,
+    "first_timestamp": "2026-12-17T00:38:32Z",
+    "last_timestamp": "2026-12-17T00:38:32Z"
+  },
+  {
+    "namespace": "core",
+    "pod": "upf-load-8481ceed09a1-42zxr",
+    "pod_uid": "7aa15584-331c-433c-92c5-c3eac6ac4fa8",
+    "reason": "Started",
+    "message": "Container started",
+    "count": 1,
+    "first_timestamp": "2026-12-17T00:38:32Z",
+    "last_timestamp": "2026-12-17T00:38:32Z"
+  },
+  {
+    "namespace": "slice-a",
+    "pod": "upf-a-5cb7fdbc88-5npst",
+    "pod_uid": "cd08f78c-be8e-4b1f-9b8f-98e95a115121",
+    "reason": "Scheduled",
+    "message": "Successfully assigned slice-a/upf-a-5cb7fdbc88-5npst to minikube",
+    "count": 1,
+    "first_timestamp": "2026-12-17T00:35:44Z",
+    "last_timestamp": "2026-12-17T00:35:44Z"
+  },
+  {
+    "namespace": "slice-a",
+    "pod": "upf-a-5cb7fdbc88-5npst",
+    "pod_uid": "cd08f78c-be8e-4b1f-9b8f-98e95a115121",
+    "reason": "Pulled",
+    "message": "Container image \"5g-core-emulator:564c81295d8c\" already present on machine and can be accessed by the pod",
+    "count": 1,
+    "first_timestamp": "2026-12-17T00:35:44Z",
+    "last_timestamp": "2026-12-17T00:35:44Z"
+  },
+  {
+    "namespace": "slice-a",
+    "pod": "upf-a-5cb7fdbc88-5npst",
+    "pod_uid": "cd08f78c-be8e-4b1f-9b8f-98e95a115121",
+    "reason": "Created",
+    "message": "Container created",
+    "count": 1,
+    "first_timestamp": "2026-12-17T00:35:44Z",
+    "last_timestamp": "2026-12-17T00:35:44Z"
+  },
+  {
+    "namespace": "slice-a",
+    "pod": "upf-a-5cb7fdbc88-5npst",
+    "pod_uid": "cd08f78c-be8e-4b1f-9b8f-98e95a115121",
+    "reason": "Started",
+    "message": "Container started",
+    "count": 1,
+    "first_timestamp": "2026-12-17T00:35:44Z",
+    "last_timestamp": "2026-12-17T00:35:44Z"
+  },
+  {
+    "namespace": "slice-a",
+    "pod": "upf-a-5cb7fdbc88-5npst",
+    "pod_uid": "cd08f78c-be8e-4b1f-9b8f-98e95a115121",
+    "reason": "Unhealthy",
+    "message": "Readiness probe failed: Get \"http://10.244.0.194:8080/readyz\": dial tcp 10.244.0.194:8080: connect: connection refused",
+    "count": 2,
+    "first_timestamp": "2026-12-17T00:35:44Z",
+    "last_timestamp": "2026-12-17T00:35:45Z"
+  },
+  {
+    "namespace": "apps",
+    "pod": "app-a-69b75c5d4c-b5vp9",
+    "pod_uid": "75e59825-c641-4da0-91aa-03bdf2cd6e9e",
+    "reason": "Scheduled",
+    "message": "Successfully assigned apps/app-a-69b75c5d4c-b5vp9 to minikube",
+    "count": 1,
+    "first_timestamp": "2026-12-17T00:31:00Z",
+    "last_timestamp": "2026-12-17T00:31:00Z"
+  },
+  {
+    "namespace": "apps",
+    "pod": "app-a-69b75c5d4c-b5vp9",
+    "pod_uid": "75e59825-c641-4da0-91aa-03bdf2cd6e9e",
+    "reason": "Pulled",
+    "message": "Container image \"5g-core-emulator:564c81295d8c\" already present on machine and can be accessed by the pod",
+    "count": 1,
+    "first_timestamp": "2026-12-17T00:31:00Z",
+    "last_timestamp": "2026-12-17T00:31:00Z"
+  },
+  {
+    "namespace": "apps",
+    "pod": "app-a-69b75c5d4c-b5vp9",
+    "pod_uid": "75e59825-c641-4da0-91aa-03bdf2cd6e9e",
+    "reason": "Created",
+    "message": "Container created",
+    "count": 1,
+    "first_timestamp": "2026-12-17T00:31:00Z",
+    "last_timestamp": "2026-12-17T00:31:00Z"
+  },
+  {
+    "namespace": "apps",
+    "pod": "app-a-69b75c5d4c-b5vp9",
+    "pod_uid": "75e59825-c641-4da0-91aa-03bdf2cd6e9e",
+    "reason": "Started",
+    "message": "Container started",
+    "count": 1,
+    "first_timestamp": "2026-12-17T00:31:00Z",
+    "last_timestamp": "2026-12-17T00:31:00Z"
+  },
+  {
+    "namespace": "apps",
+    "pod": "app-a-69b75c5d4c-b5vp9",
+    "pod_uid": "75e59825-c641-4da0-91aa-03bdf2cd6e9e",
+    "reason": "Unhealthy",
+    "message": "Readiness probe failed: Get \"http://10.244.0.191:8080/readyz\": dial tcp 10.244.0.191:8080: connect: connection refused",
+    "count": 1,
+    "first_timestamp": "2026-12-17T00:31:00Z",
+    "last_timestamp": "2026-12-17T00:31:00Z"
+  }
+]

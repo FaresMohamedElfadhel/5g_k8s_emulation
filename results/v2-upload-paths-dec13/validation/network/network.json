@@ -1,0 +1,103 @@
+{
+  "routes": [
+    {
+      "registration": {
+        "registered": true,
+        "amf": "amf",
+        "request_id": "abae88d379ae4529a0f25bcc48fc3d04",
+        "smf": "smf",
+        "upf_url": "http://upf-a.slice-a.svc.cluster.local:8080",
+        "ue_id": "demo-b954bdf516",
+        "slice_id": "slice-a",
+        "session_id": "<redacted>",
+        "upf": "upf-a",
+        "upf_pod": "upf-a-5c9665db64-ptd8j"
+      },
+      "traffic": {
+        "application": "app-a",
+        "application_pod": "app-a-7566df8648-4jjbc",
+        "slice_id": "slice-a",
+        "ue_id": "demo-b954bdf516",
+        "session_id": "<redacted>",
+        "payload": "hello",
+        "request_id": "286d5cb21f514baa8cd9eddf377e162e",
+        "upf": "upf-a",
+        "upf_pod": "upf-a-5c9665db64-ptd8j",
+        "work_iterations": 0,
+        "worker": null
+      }
+    }
+  ],
+  "events": [
+    {
+      "component": "ue",
+      "pod": "ue-7f45f76b57-2w9cl",
+      "request_id": "abae88d379ae4529a0f25bcc48fc3d04",
+      "method": "POST",
+      "path": "/register",
+      "status": 200,
+      "duration_ms": 15.51,
+      "time_unix": 1797135666.2372978
+    },
+    {
+      "component": "ue",
+      "pod": "ue-7f45f76b57-2w9cl",
+      "request_id": "286d5cb21f514baa8cd9eddf377e162e",
+      "method": "POST",
+      "path": "/traffic",
+      "status": 200,
+      "duration_ms": 12.5,
+      "time_unix": 1797135666.2657108
+    },
+    {
+      "component": "amf",
+      "pod": "amf-6688679bdd-wzknk",
+      "request_id": "abae88d379ae4529a0f25bcc48fc3d04",
+      "method": "POST",
+      "path": "/register",
+      "status": 200,
+      "duration_ms": 10.5,
+      "time_unix": 1797135666.2362638
+    },
+    {
+      "component": "smf",
+      "pod": "smf-69698ff8-bnm7b",
+      "request_id": "abae88d379ae4529a0f25bcc48fc3d04",
+      "method": "POST",
+      "path": "/sessions",
+      "status": 200,
+      "duration_ms": 6.1,
+      "time_unix": 1797135666.235258
+    },
+    {
+      "component": "upf-a",
+      "pod": "upf-a-5c9665db64-ptd8j",
+      "request_id": "abae88d379ae4529a0f25bcc48fc3d04",
+      "method": "POST",
+      "path": "/sessions",
+      "status": 201,
+      "duration_ms": 1.14,
+      "time_unix": 1797135666.2344596
+    },
+    {
+      "component": "upf-a",
+      "pod": "upf-a-5c9665db64-ptd8j",
+      "request_id": "286d5cb21f514baa8cd9eddf377e162e",
+      "method": "POST",
+      "path": "/forward",
+      "status": 200,
+      "duration_ms": 8.24,
+      "time_unix": 1797135666.2645466
+    },
+    {
+      "component": "app-a",
+      "pod": "app-a-7566df8648-4jjbc",
+      "request_id": "286d5cb21f514baa8cd9eddf377e162e",
+      "method": "POST",
+      "path": "/receive",
+      "status": 200,
+      "duration_ms": 0.58,
+      "time_unix": 1797135666.2632458
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "name": "upf-load-ceeb1aa09dcc",
+  "exit_code": 0,
+  "transfer_errors": {},
+  "pods": [
+    {
+      "allocatedResources": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      },
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-16T23:17:22Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-16T23:17:22Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-16T23:17:22Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-16T23:17:22Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-16T23:17:22Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "containerStatuses": [
+        {
+          "allocatedResources": {
+            "cpu": "500m",
+            "memory": "256Mi"
+          },
+          "containerID": "containerd://c4aabd57e70789aec304791befb07b8edbe6cd6e10f750c3743c29cd880db5d2",
+          "image": "docker.io/library/5g-core-emulator:loadgen-concurrency-lab",
+          "imageID": "sha256:f4c8179c5324e4ba42916498b9eeded16441fa2dada5aa25fb257f60b59b7b23",
+          "lastState": {},
+          "name": "generator",
+          "ready": true,
+          "resources": {
+            "limits": {
+              "cpu": "3",
+              "memory": "1Gi"
+            },
+            "requests": {
+              "cpu": "500m",
+              "memory": "256Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": true,
+          "state": {
+            "running": {
+              "startedAt": "2026-12-16T23:17:22Z"
+            }
+          },
+          "user": {
+            "linux": {
+              "gid": 0,
+              "supplementalGroups": [
+                0
+              ],
+              "uid": 10001
+            }
+          }
+        }
+      ],
+      "hostIP": "192.168.49.2",
+      "hostIPs": [
+        {
+          "ip": "192.168.49.2"
+        }
+      ],
+      "observedGeneration": 1,
+      "phase": "Running",
+      "podIP": "10.244.0.148",
+      "podIPs": [
+        {
+          "ip": "10.244.0.148"
+        }
+      ],
+      "qosClass": "Burstable",
+      "resources": {
+        "limits": {
+          "cpu": "3",
+          "memory": "1Gi"
+        },
+        "requests": {
+          "cpu": "489m",
+          "memory": "256Mi"
+        }
+      },
+      "startTime": "2026-12-16T23:17:22Z"
+    }
+  ],
+  "resource_monitoring": {
+    "experiment_started_utc": "2026-12-16T23:17:22.112593+00:00",
+    "upload_started_utc": 1797463115.1430297,
+    "upload_finished_utc": 1797463188.8251286,
+    "components": {
+      "ue": {
+        "namespace": "core",
+        "samples": {
+          "available": 32
+        },
+        "pods": {
+          "c1224ce3-bb81-4840-bdee-1384c5bd3ae8": {
+            "name": "ue-7f45f76b57-2w9cl",
+            "containers": {
+              "emulator": {
+                "samples": 32,
+                "unique_upload_samples": 4,
+                "restart_count": 1,
+                "restarts_during_run": 0,
+                "last_termination_reason": "Unknown",
+                "peak_cpu_m": 489.976387,
+                "peak_memory_mib": 596.816406
+              }
+            }
+          }
+        },
+        "peak_cpu_m": 489.976387,
+        "peak_memory_mib": 596.816406
+      },
+      "upf-a": {
+        "namespace": "slice-a",
+        "samples": {
+          "available": 32
+        },
+        "pods": {
+          "b0151fa7-b71d-44aa-9751-881181618f34": {
+            "name": "upf-a-5cb7fdbc88-46n5m",
+            "containers": {
+              "emulator": {
+                "samples": 32,
+                "unique_upload_samples": 4,
+                "restart_count": 0,
+                "restarts_during_run": 0,
+                "peak_cpu_m": 454.500829,
+                "peak_memory_mib": 100.945312
+              }
+            }
+          }
+        },
+        "peak_cpu_m": 454.500829,
+        "peak_memory_mib": 100.945312
+      },
+      "app-a": {
+        "namespace": "apps",
+        "samples": {
+          "available": 32
+        },
+        "pods": {
+          "adaa9b77-9cb9-4782-b36d-83c438a16a9a": {
+            "name": "app-a-69b75c5d4c-nfj7b",
+            "containers": {
+              "emulator": {
+                "samples": 32,
+                "unique_upload_samples": 4,
+                "restart_count": 0,
+                "restarts_during_run": 0,
+                "peak_cpu_m": 282.194954,
+                "peak_memory_mib": 370.695312
+              }
+            }
+          }
+        },
+        "peak_cpu_m": 282.194954,
+        "peak_memory_mib": 370.695312
+      },
+      "load-generator": {
+        "namespace": "core",
+        "samples": {
+          "unavailable": 15,
+          "available": 17
+        },
+        "pods": {
+          "b99c690d-d0ad-40f5-82aa-05378da558d8": {
+            "name": "upf-load-ceeb1aa09dcc-zzz5k",
+            "containers": {
+              "generator": {
+                "samples": 17,
+                "unique_upload_samples": 2,
+                "restart_count": 0,
+                "restarts_during_run": 0,
+                "peak_cpu_m": 196.340522,
+                "peak_memory_mib": 31.101562
+              }
+            }
+          }
+        },
+        "peak_cpu_m": 196.340522,
+        "peak_memory_mib": 31.101562
+      }
+    },
+    "restarts_during_run": 0,
+    "terminations_during_run": [],
+    "oom_killed_observed": 0,
+    "errors": {}
+  },
+  "cleanup": {
+    "exit_code": 0,
+    "detail": ""
+  }
+}

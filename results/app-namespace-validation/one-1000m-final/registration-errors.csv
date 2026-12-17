@@ -1,0 +1,2 @@
+ue_id,phase,failure,detail
+ue-2bac89418cd4-1,setup,registration_http_503,"{""detail"":""Downstream unavailable: http://amf.core.svc.cluster.local:8080""}"

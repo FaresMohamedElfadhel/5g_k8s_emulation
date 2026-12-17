@@ -1,0 +1,7 @@
+start_s,end_s,registration_status,traffic_status,upf_pod,ok,error
+0.0,0.086,200,200,upf-a-6fdc67fdb5-9rg9g,True,
+0.337,0.38,503,,,False,"{""detail"":""Downstream unavailable: http://upf-a.slice-a.svc.cluster.local:8080""}"
+0.63,2.67,0,,,False,timed out
+2.921,2.987,200,200,upf-a-6fdc67fdb5-qmnc2,True,
+3.237,3.288,200,200,upf-a-6fdc67fdb5-qmnc2,True,
+3.538,3.588,200,200,upf-a-6fdc67fdb5-qmnc2,True,

@@ -1,0 +1,172 @@
+[
+  {
+    "namespace": "core",
+    "pod": "ue-7f45f76b57-2w9cl",
+    "pod_uid": "c1224ce3-bb81-4840-bdee-1384c5bd3ae8",
+    "reason": "Unhealthy",
+    "message": "Readiness probe failed: Get \"http://10.244.0.46:8080/readyz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+    "count": 15,
+    "first_timestamp": "2026-12-13T03:24:56Z",
+    "last_timestamp": "2026-12-13T04:13:29Z"
+  },
+  {
+    "namespace": "core",
+    "pod": "ue-7f45f76b57-2w9cl",
+    "pod_uid": "c1224ce3-bb81-4840-bdee-1384c5bd3ae8",
+    "reason": "Unhealthy",
+    "message": "Liveness probe failed: Get \"http://10.244.0.46:8080/healthz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+    "count": 1,
+    "first_timestamp": "2026-12-13T03:28:46Z",
+    "last_timestamp": "2026-12-13T03:28:46Z"
+  },
+  {
+    "namespace": "core",
+    "pod": "ue-7f45f76b57-2w9cl",
+    "pod_uid": "c1224ce3-bb81-4840-bdee-1384c5bd3ae8",
+    "reason": "Unhealthy",
+    "message": "Liveness probe errored and resulted in failure state: context deadline exceeded (Client.Timeout or context cancellation while reading body)",
+    "count": 1,
+    "first_timestamp": "2026-12-13T04:12:48Z",
+    "last_timestamp": "2026-12-13T04:12:48Z"
+  },
+  {
+    "namespace": "core",
+    "pod": "upf-load-33c1cac124af-4qtq2",
+    "pod_uid": "18a7a084-3ad3-41e8-9d07-65b6c56201cb",
+    "reason": "Scheduled",
+    "message": "Successfully assigned core/upf-load-33c1cac124af-4qtq2 to minikube",
+    "count": 1,
+    "first_timestamp": "2026-12-13T04:19:21Z",
+    "last_timestamp": "2026-12-13T04:19:21Z"
+  },
+  {
+    "namespace": "core",
+    "pod": "upf-load-33c1cac124af-4qtq2",
+    "pod_uid": "18a7a084-3ad3-41e8-9d07-65b6c56201cb",
+    "reason": "Pulled",
+    "message": "Container image \"5g-core-emulator:loadgen-dec13-1\" already present on machine and can be accessed by the pod",
+    "count": 1,
+    "first_timestamp": "2026-12-13T04:19:21Z",
+    "last_timestamp": "2026-12-13T04:19:21Z"
+  },
+  {
+    "namespace": "core",
+    "pod": "upf-load-33c1cac124af-4qtq2",
+    "pod_uid": "18a7a084-3ad3-41e8-9d07-65b6c56201cb",
+    "reason": "Created",
+    "message": "Container created",
+    "count": 1,
+    "first_timestamp": "2026-12-13T04:19:21Z",
+    "last_timestamp": "2026-12-13T04:19:21Z"
+  },
+  {
+    "namespace": "core",
+    "pod": "upf-load-33c1cac124af-4qtq2",
+    "pod_uid": "18a7a084-3ad3-41e8-9d07-65b6c56201cb",
+    "reason": "Started",
+    "message": "Container started",
+    "count": 1,
+    "first_timestamp": "2026-12-13T04:19:22Z",
+    "last_timestamp": "2026-12-13T04:19:22Z"
+  },
+  {
+    "namespace": "slice-a",
+    "pod": "upf-a-7ccdb845cb-8xq8t",
+    "pod_uid": "1e8cc88c-f0eb-4561-9ffa-691fc9c75517",
+    "reason": "Scheduled",
+    "message": "Successfully assigned slice-a/upf-a-7ccdb845cb-8xq8t to minikube",
+    "count": 1,
+    "first_timestamp": "2026-12-13T04:18:55Z",
+    "last_timestamp": "2026-12-13T04:18:55Z"
+  },
+  {
+    "namespace": "slice-a",
+    "pod": "upf-a-7ccdb845cb-8xq8t",
+    "pod_uid": "1e8cc88c-f0eb-4561-9ffa-691fc9c75517",
+    "reason": "Pulled",
+    "message": "Container image \"5g-core-emulator:564c81295d8c\" already present on machine and can be accessed by the pod",
+    "count": 1,
+    "first_timestamp": "2026-12-13T04:18:55Z",
+    "last_timestamp": "2026-12-13T04:18:55Z"
+  },
+  {
+    "namespace": "slice-a",
+    "pod": "upf-a-7ccdb845cb-8xq8t",
+    "pod_uid": "1e8cc88c-f0eb-4561-9ffa-691fc9c75517",
+    "reason": "Created",
+    "message": "Container created",
+    "count": 1,
+    "first_timestamp": "2026-12-13T04:18:55Z",
+    "last_timestamp": "2026-12-13T04:18:55Z"
+  },
+  {
+    "namespace": "slice-a",
+    "pod": "upf-a-7ccdb845cb-8xq8t",
+    "pod_uid": "1e8cc88c-f0eb-4561-9ffa-691fc9c75517",
+    "reason": "Started",
+    "message": "Container started",
+    "count": 1,
+    "first_timestamp": "2026-12-13T04:18:55Z",
+    "last_timestamp": "2026-12-13T04:18:55Z"
+  },
+  {
+    "namespace": "slice-a",
+    "pod": "upf-a-7ccdb845cb-8xq8t",
+    "pod_uid": "1e8cc88c-f0eb-4561-9ffa-691fc9c75517",
+    "reason": "Unhealthy",
+    "message": "Readiness probe failed: Get \"http://10.244.0.113:8080/readyz\": dial tcp 10.244.0.113:8080: connect: connection refused",
+    "count": 2,
+    "first_timestamp": "2026-12-13T04:18:55Z",
+    "last_timestamp": "2026-12-13T04:18:56Z"
+  },
+  {
+    "namespace": "slice-a",
+    "pod": "upf-a-7ccdb845cb-t6zvj",
+    "pod_uid": "d9a696ff-b43f-4599-8703-07d6e9c1ddc5",
+    "reason": "Scheduled",
+    "message": "Successfully assigned slice-a/upf-a-7ccdb845cb-t6zvj to minikube",
+    "count": 1,
+    "first_timestamp": "2026-12-13T04:18:55Z",
+    "last_timestamp": "2026-12-13T04:18:55Z"
+  },
+  {
+    "namespace": "slice-a",
+    "pod": "upf-a-7ccdb845cb-t6zvj",
+    "pod_uid": "d9a696ff-b43f-4599-8703-07d6e9c1ddc5",
+    "reason": "Pulled",
+    "message": "Container image \"5g-core-emulator:564c81295d8c\" already present on machine and can be accessed by the pod",
+    "count": 1,
+    "first_timestamp": "2026-12-13T04:18:55Z",
+    "last_timestamp": "2026-12-13T04:18:55Z"
+  },
+  {
+    "namespace": "slice-a",
+    "pod": "upf-a-7ccdb845cb-t6zvj",
+    "pod_uid": "d9a696ff-b43f-4599-8703-07d6e9c1ddc5",
+    "reason": "Created",
+    "message": "Container created",
+    "count": 1,
+    "first_timestamp": "2026-12-13T04:18:55Z",
+    "last_timestamp": "2026-12-13T04:18:55Z"
+  },
+  {
+    "namespace": "slice-a",
+    "pod": "upf-a-7ccdb845cb-t6zvj",
+    "pod_uid": "d9a696ff-b43f-4599-8703-07d6e9c1ddc5",
+    "reason": "Started",
+    "message": "Container started",
+    "count": 1,
+    "first_timestamp": "2026-12-13T04:18:55Z",
+    "last_timestamp": "2026-12-13T04:18:55Z"
+  },
+  {
+    "namespace": "slice-a",
+    "pod": "upf-a-7ccdb845cb-t6zvj",
+    "pod_uid": "d9a696ff-b43f-4599-8703-07d6e9c1ddc5",
+    "reason": "Unhealthy",
+    "message": "Readiness probe failed: Get \"http://10.244.0.112:8080/readyz\": dial tcp 10.244.0.112:8080: connect: connection refused",
+    "count": 2,
+    "first_timestamp": "2026-12-13T04:18:55Z",
+    "last_timestamp": "2026-12-13T04:18:56Z"
+  }
+]

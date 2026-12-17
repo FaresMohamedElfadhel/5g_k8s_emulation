@@ -1,0 +1,153 @@
+{
+  "before": {
+    "app_a": [
+      {
+        "pod": "app-a-55fd9db5fb-w2hsx",
+        "uid": "892e6326-764c-44f4-90df-f1c9cccd7110",
+        "ip": "10.244.0.27",
+        "restart_count": 0,
+        "last_state": {}
+      }
+    ],
+    "upfs": [
+      {
+        "pod": "upf-a-79d9684c64-7c4jl",
+        "uid": "232b7b11-d081-4082-97f6-a0ece3fc6fc1",
+        "ip": "10.244.0.34",
+        "restart_count": 0,
+        "last_state": {}
+      }
+    ]
+  },
+  "after": {
+    "app_a": [
+      {
+        "pod": "app-a-55fd9db5fb-w2hsx",
+        "uid": "892e6326-764c-44f4-90df-f1c9cccd7110",
+        "ip": "10.244.0.27",
+        "restart_count": 0,
+        "last_state": {}
+      }
+    ],
+    "upfs": [
+      {
+        "pod": "upf-a-79d9684c64-7c4jl",
+        "uid": "232b7b11-d081-4082-97f6-a0ece3fc6fc1",
+        "ip": "10.244.0.34",
+        "restart_count": 0,
+        "last_state": {}
+      }
+    ]
+  },
+  "events": {
+    "apps": [
+      "LAST SEEN   TYPE      REASON              OBJECT                        MESSAGE",
+      "5m42s       Normal    Scheduled           pod/app-a-64f79474c-w7qhd     Successfully assigned apps/app-a-64f79474c-w7qhd to minikube",
+      "5m42s       Normal    ScalingReplicaSet   deployment/app-a              Scaled up replica set app-a-64f79474c from 0 to 1",
+      "5m42s       Normal    SuccessfulCreate    replicaset/app-a-64f79474c    Created pod: app-a-64f79474c-w7qhd",
+      "5m42s       Normal    Created             pod/app-a-64f79474c-w7qhd     Container created",
+      "5m42s       Normal    Pulled              pod/app-a-64f79474c-w7qhd     Container image \"5g-core-emulator:78d9b155690e\" already present on machine and can be accessed by the pod",
+      "5m41s       Warning   Unhealthy           pod/app-a-64f79474c-w7qhd     Readiness probe failed: Get \"http://10.244.0.21:8080/readyz\": dial tcp 10.244.0.21:8080: connect: connection refused",
+      "5m41s       Normal    Started             pod/app-a-64f79474c-w7qhd     Container started",
+      "3m59s       Normal    Killing             pod/app-a-64f79474c-w7qhd     Stopping container emulator",
+      "3m59s       Normal    SuccessfulDelete    replicaset/app-a-64f79474c    Deleted pod: app-a-64f79474c-w7qhd",
+      "3m59s       Normal    ScalingReplicaSet   deployment/app-a              Scaled down replica set app-a-64f79474c from 1 to 0",
+      "3m58s       Normal    SuccessfulCreate    replicaset/app-a-55fd9db5fb   Created pod: app-a-55fd9db5fb-w2hsx",
+      "3m58s       Normal    Scheduled           pod/app-a-55fd9db5fb-w2hsx    Successfully assigned apps/app-a-55fd9db5fb-w2hsx to minikube",
+      "3m58s       Normal    ScalingReplicaSet   deployment/app-a              Scaled up replica set app-a-55fd9db5fb from 0 to 1",
+      "3m57s       Normal    Started             pod/app-a-55fd9db5fb-w2hsx    Container started",
+      "3m57s       Normal    Created             pod/app-a-55fd9db5fb-w2hsx    Container created",
+      "3m57s       Normal    Pulled              pod/app-a-55fd9db5fb-w2hsx    Container image \"5g-core-emulator:56dad71b9ee3\" already present on machine and can be accessed by the pod",
+      "3m56s       Warning   Unhealthy           pod/app-a-55fd9db5fb-w2hsx    Readiness probe failed: Get \"http://10.244.0.27:8080/readyz\": dial tcp 10.244.0.27:8080: connect: connection refused",
+      "3s          Warning   Unhealthy           pod/app-a-55fd9db5fb-w2hsx    Readiness probe failed: Get \"http://10.244.0.27:8080/readyz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+    ],
+    "slice-a": [
+      "LAST SEEN   TYPE      REASON                         OBJECT                        MESSAGE",
+      "6m56s       Normal    SandboxChanged                 pod/upf-a-6fdc67fdb5-qmnc2    Pod sandbox changed, it will be killed and re-created.",
+      "6m56s       Normal    SandboxChanged                 pod/app-a-8458f5b6fc-6h8jc    Pod sandbox changed, it will be killed and re-created.",
+      "6m53s       Normal    Pulled                         pod/app-a-8458f5b6fc-6h8jc    Container image \"5g-core-emulator:e4b84ec3abc9\" already present on machine and can be accessed by the pod",
+      "6m53s       Normal    Pulled                         pod/upf-a-6fdc67fdb5-qmnc2    Container image \"5g-core-emulator:e4b84ec3abc9\" already present on machine and can be accessed by the pod",
+      "6m52s       Normal    Created                        pod/app-a-8458f5b6fc-6h8jc    Container created",
+      "6m52s       Normal    Started                        pod/app-a-8458f5b6fc-6h8jc    Container started",
+      "6m52s       Normal    Created                        pod/upf-a-6fdc67fdb5-qmnc2    Container created",
+      "6m51s       Normal    Started                        pod/upf-a-6fdc67fdb5-qmnc2    Container started",
+      "6m47s       Warning   Unhealthy                      pod/app-a-8458f5b6fc-6h8jc    Readiness probe failed: Get \"http://10.244.0.8:8080/readyz\": dial tcp 10.244.0.8:8080: connect: connection refused",
+      "6m46s       Warning   Unhealthy                      pod/upf-a-6fdc67fdb5-qmnc2    Readiness probe failed: Get \"http://10.244.0.7:8080/readyz\": dial tcp 10.244.0.7:8080: connect: connection refused",
+      "5m42s       Normal    SuccessfulDelete               replicaset/upf-a-6fdc67fdb5   Deleted pod: upf-a-6fdc67fdb5-qmnc2",
+      "5m42s       Normal    Killing                        pod/upf-a-6fdc67fdb5-qmnc2    Stopping container emulator",
+      "5m42s       Normal    ScalingReplicaSet              deployment/upf-a              Scaled down replica set upf-a-6fdc67fdb5 from 1 to 0",
+      "5m41s       Normal    ScalingReplicaSet              deployment/upf-a              Scaled up replica set upf-a-7f6cc8ff7c from 0 to 1",
+      "5m40s       Normal    Started                        pod/upf-a-7f6cc8ff7c-f7td2    Container started",
+      "5m40s       Normal    Created                        pod/upf-a-7f6cc8ff7c-f7td2    Container created",
+      "5m40s       Normal    SuccessfulCreate               replicaset/upf-a-7f6cc8ff7c   Created pod: upf-a-7f6cc8ff7c-f7td2",
+      "5m40s       Normal    Pulled                         pod/upf-a-7f6cc8ff7c-f7td2    Container image \"5g-core-emulator:78d9b155690e\" already present on machine and can be accessed by the pod",
+      "5m40s       Normal    Scheduled                      pod/upf-a-7f6cc8ff7c-f7td2    Successfully assigned slice-a/upf-a-7f6cc8ff7c-f7td2 to minikube",
+      "3m58s       Normal    ScalingReplicaSet              deployment/upf-a              Scaled down replica set upf-a-7f6cc8ff7c from 1 to 0",
+      "3m58s       Normal    SuccessfulDelete               replicaset/upf-a-7f6cc8ff7c   Deleted pod: upf-a-7f6cc8ff7c-f7td2",
+      "3m58s       Normal    Killing                        pod/upf-a-7f6cc8ff7c-f7td2    Stopping container emulator",
+      "3m58s       Warning   Unhealthy                      pod/upf-a-7f6cc8ff7c-f7td2    Readiness probe failed: Get \"http://10.244.0.22:8080/readyz\": dial tcp 10.244.0.22:8080: connect: connection refused",
+      "3m57s       Normal    Started                        pod/upf-a-5c4ffd7756-lv2bf    Container started",
+      "3m57s       Normal    Created                        pod/upf-a-5c4ffd7756-lv2bf    Container created",
+      "3m57s       Normal    SuccessfulCreate               replicaset/upf-a-5c4ffd7756   Created pod: upf-a-5c4ffd7756-lv2bf",
+      "3m57s       Normal    Scheduled                      pod/upf-a-5c4ffd7756-lv2bf    Successfully assigned slice-a/upf-a-5c4ffd7756-lv2bf to minikube",
+      "3m57s       Normal    Pulled                         pod/upf-a-5c4ffd7756-lv2bf    Container image \"5g-core-emulator:56dad71b9ee3\" already present on machine and can be accessed by the pod",
+      "3m56s       Warning   Unhealthy                      pod/upf-a-5c4ffd7756-lv2bf    Readiness probe failed: Get \"http://10.244.0.28:8080/readyz\": dial tcp 10.244.0.28:8080: connect: connection refused",
+      "3m45s       Warning   FailedToUpdateEndpointSlices   service/app-a                 Error updating Endpoint Slices for Service slice-a/app-a: failed to update app-a-22q6t EndpointSlice for Service slice-a/app-a: endpointslices.discovery.k8s.io \"app-a-22q6t\" not found",
+      "3m45s       Normal    Killing                        pod/app-a-8458f5b6fc-6h8jc    Stopping container emulator",
+      "2m43s       Normal    SuccessfulDelete               replicaset/upf-a-5c4ffd7756   Deleted pod: upf-a-5c4ffd7756-lv2bf",
+      "2m43s       Normal    Killing                        pod/upf-a-5c4ffd7756-lv2bf    Stopping container emulator",
+      "2m42s       Normal    SuccessfulCreate               replicaset/upf-a-79d9684c64   Created pod: upf-a-79d9684c64-xrg7c",
+      "2m42s       Normal    ScalingReplicaSet              deployment/upf-a              Scaled up replica set upf-a-79d9684c64 from 0 to 1",
+      "2m42s       Normal    Scheduled                      pod/upf-a-79d9684c64-xrg7c    Successfully assigned slice-a/upf-a-79d9684c64-xrg7c to minikube",
+      "2m6s        Warning   Unhealthy                      pod/upf-a-79d9684c64-xrg7c    Readiness probe failed: Get \"http://10.244.0.30:8080/readyz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+      "2m5s        Warning   Unhealthy                      pod/upf-a-79d9684c64-xrg7c    Readiness probe failed: Get \"http://10.244.0.30:8080/readyz\": read tcp 10.244.0.1:39824->10.244.0.30:8080: read: connection reset by peer",
+      "2m5s        Normal    Created                        pod/upf-a-79d9684c64-xrg7c    Container created",
+      "2m5s        Normal    Pulled                         pod/upf-a-79d9684c64-xrg7c    Container image \"5g-core-emulator:56dad71b9ee3\" already present on machine and can be accessed by the pod",
+      "2m4s        Warning   Unhealthy                      pod/upf-a-79d9684c64-xrg7c    Readiness probe failed: Get \"http://10.244.0.30:8080/readyz\": dial tcp 10.244.0.30:8080: connect: connection refused",
+      "2m4s        Normal    Started                        pod/upf-a-79d9684c64-xrg7c    Container started",
+      "112s        Warning   FailedCreate                   replicaset/upf-a-79d9684c64   Error creating: pods \"upf-a-79d9684c64-k9ffm\" is forbidden: exceeded quota: upf-budget, requested: limits.cpu=1, used: limits.cpu=1, limited: limits.cpu=1",
+      "112s        Normal    Scheduled                      pod/upf-a-754bb47c76-6n895    Successfully assigned slice-a/upf-a-754bb47c76-6n895 to minikube",
+      "112s        Normal    ScalingReplicaSet              deployment/upf-a              Scaled up replica set upf-a-754bb47c76 from 0 to 2",
+      "112s        Normal    ScalingReplicaSet              deployment/upf-a              Scaled down replica set upf-a-79d9684c64 from 2 to 0",
+      "112s        Normal    ScalingReplicaSet              deployment/upf-a              Scaled up replica set upf-a-79d9684c64 from 1 to 2",
+      "112s        Normal    Scheduled                      pod/upf-a-754bb47c76-5pfbd    Successfully assigned slice-a/upf-a-754bb47c76-5pfbd to minikube",
+      "112s        Warning   FailedCreate                   replicaset/upf-a-79d9684c64   Error creating: pods \"upf-a-79d9684c64-zm4k7\" is forbidden: exceeded quota: upf-budget, requested: limits.cpu=1, used: limits.cpu=1, limited: limits.cpu=1",
+      "112s        Warning   FailedCreate                   replicaset/upf-a-79d9684c64   Error creating: pods \"upf-a-79d9684c64-nbd22\" is forbidden: exceeded quota: upf-budget, requested: limits.cpu=1, used: limits.cpu=1, limited: limits.cpu=1",
+      "112s        Warning   FailedCreate                   replicaset/upf-a-79d9684c64   Error creating: pods \"upf-a-79d9684c64-9cljc\" is forbidden: exceeded quota: upf-budget, requested: limits.cpu=1, used: limits.cpu=1, limited: limits.cpu=1",
+      "112s        Normal    SuccessfulDelete               replicaset/upf-a-79d9684c64   Deleted pod: upf-a-79d9684c64-xrg7c",
+      "112s        Normal    SuccessfulCreate               replicaset/upf-a-754bb47c76   Created pod: upf-a-754bb47c76-5pfbd",
+      "112s        Normal    SuccessfulCreate               replicaset/upf-a-754bb47c76   Created pod: upf-a-754bb47c76-6n895",
+      "112s        Normal    Killing                        pod/upf-a-79d9684c64-xrg7c    Stopping container emulator",
+      "111s        Normal    Started                        pod/upf-a-754bb47c76-6n895    Container started",
+      "111s        Normal    Created                        pod/upf-a-754bb47c76-6n895    Container created",
+      "111s        Normal    Pulled                         pod/upf-a-754bb47c76-6n895    Container image \"5g-core-emulator:56dad71b9ee3\" already present on machine and can be accessed by the pod",
+      "111s        Warning   Unhealthy                      pod/upf-a-754bb47c76-5pfbd    Readiness probe failed: Get \"http://10.244.0.31:8080/readyz\": dial tcp 10.244.0.31:8080: connect: connection refused",
+      "111s        Warning   Unhealthy                      pod/upf-a-754bb47c76-6n895    Readiness probe failed: Get \"http://10.244.0.32:8080/readyz\": dial tcp 10.244.0.32:8080: connect: connection refused",
+      "111s        Normal    Started                        pod/upf-a-754bb47c76-5pfbd    Container started",
+      "111s        Normal    Created                        pod/upf-a-754bb47c76-5pfbd    Container created",
+      "111s        Normal    Pulled                         pod/upf-a-754bb47c76-5pfbd    Container image \"5g-core-emulator:56dad71b9ee3\" already present on machine and can be accessed by the pod",
+      "100s        Normal    Killing                        pod/upf-a-754bb47c76-6n895    Stopping container emulator",
+      "100s        Normal    SuccessfulDelete               replicaset/upf-a-754bb47c76   Deleted pod: upf-a-754bb47c76-5pfbd",
+      "100s        Normal    SuccessfulDelete               replicaset/upf-a-754bb47c76   Deleted pod: upf-a-754bb47c76-6n895",
+      "100s        Normal    Killing                        pod/upf-a-754bb47c76-5pfbd    Stopping container emulator",
+      "99s         Normal    Scheduled                      pod/upf-a-5c4ffd7756-x55hf    Successfully assigned slice-a/upf-a-5c4ffd7756-x55hf to minikube",
+      "99s         Normal    ScalingReplicaSet              deployment/upf-a              Scaled up replica set upf-a-5c4ffd7756 from 0 to 1",
+      "99s         Normal    SuccessfulCreate               replicaset/upf-a-5c4ffd7756   Created pod: upf-a-5c4ffd7756-x55hf",
+      "98s         Warning   Unhealthy                      pod/upf-a-5c4ffd7756-x55hf    Readiness probe failed: Get \"http://10.244.0.33:8080/readyz\": dial tcp 10.244.0.33:8080: connect: connection refused",
+      "98s         Normal    Pulled                         pod/upf-a-5c4ffd7756-x55hf    Container image \"5g-core-emulator:56dad71b9ee3\" already present on machine and can be accessed by the pod",
+      "98s         Normal    Created                        pod/upf-a-5c4ffd7756-x55hf    Container created",
+      "98s         Normal    Started                        pod/upf-a-5c4ffd7756-x55hf    Container started",
+      "45s         Normal    ScalingReplicaSet              deployment/upf-a              Scaled down replica set upf-a-5c4ffd7756 from 1 to 0",
+      "45s         Normal    Killing                        pod/upf-a-5c4ffd7756-x55hf    Stopping container emulator",
+      "45s         Normal    SuccessfulDelete               replicaset/upf-a-5c4ffd7756   Deleted pod: upf-a-5c4ffd7756-x55hf",
+      "45s         Normal    Scheduled                      pod/upf-a-79d9684c64-7c4jl    Successfully assigned slice-a/upf-a-79d9684c64-7c4jl to minikube",
+      "45s         Normal    SuccessfulCreate               replicaset/upf-a-79d9684c64   Created pod: upf-a-79d9684c64-7c4jl",
+      "45s         Normal    ScalingReplicaSet              deployment/upf-a              (combined from similar events): Scaled up replica set upf-a-79d9684c64 from 0 to 1",
+      "42s         Normal    Pulled                         pod/upf-a-79d9684c64-7c4jl    Container image \"5g-core-emulator:56dad71b9ee3\" already present on machine and can be accessed by the pod",
+      "42s         Normal    Created                        pod/upf-a-79d9684c64-7c4jl    Container created",
+      "42s         Normal    Started                        pod/upf-a-79d9684c64-7c4jl    Container started",
+      "41s         Warning   Unhealthy                      pod/upf-a-79d9684c64-7c4jl    Readiness probe failed: Get \"http://10.244.0.34:8080/readyz\": dial tcp 10.244.0.34:8080: connect: connection refused",
+      "6s          Warning   Unhealthy                      pod/upf-a-79d9684c64-7c4jl    Readiness probe failed: Get \"http://10.244.0.34:8080/readyz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "runs": [
+    {
+      "test": "D",
+      "configuration": "one",
+      "attempt": 1,
+      "path": "via-ue",
+      "ues": 1000,
+      "concurrency": 200,
+      "size_bytes": 1048576,
+      "directory": "D-one-via-ue-01",
+      "status": "passed",
+      "unstable": false,
+      "successful_uploads": 1000,
+      "detail": ""
+    },
+    {
+      "test": "D",
+      "configuration": "one",
+      "attempt": 2,
+      "path": "via-ue",
+      "ues": 1000,
+      "concurrency": 200,
+      "size_bytes": 1048576,
+      "directory": "D-one-via-ue-02",
+      "status": "passed",
+      "unstable": false,
+      "successful_uploads": 1000,
+      "detail": ""
+    },
+    {
+      "test": "D",
+      "configuration": "one",
+      "attempt": 3,
+      "path": "via-ue",
+      "ues": 1000,
+      "concurrency": 200,
+      "size_bytes": 1048576,
+      "directory": "D-one-via-ue-03",
+      "status": "passed",
+      "unstable": false,
+      "successful_uploads": 1000,
+      "detail": ""
+    }
+  ],
+  "workloads": [
+    [
+      "D",
+      1000,
+      200,
+      1048576
+    ]
+  ],
+  "configurations": {
+    "one": {
+      "replicas": 1,
+      "cpu_m": 1000,
+      "memory_mib": 512
+    },
+    "two": {
+      "replicas": 2,
+      "cpu_m": 500,
+      "memory_mib": 256
+    }
+  },
+  "repeats": 3,
+  "paths": [
+    "via-ue"
+  ],
+  "restored": {
+    "replicas": 1,
+    "cpu_m": 800,
+    "memory_mib": 512
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "run_id": "3e78d46d4409",
+  "ues_configured": 10,
+  "upload_concurrency_configured": 10,
+  "upload_size_bytes": 65536,
+  "upload_sizes_bytes": [
+    65536
+  ],
+  "chunk_size_bytes": 65536,
+  "upload_start_rate_limit_per_second": null,
+  "burst_requested": true,
+  "launch_window_seconds": null,
+  "per_upload_timeout_seconds": 130,
+  "registration_concurrency": 10,
+  "registration_attempted": 10,
+  "registered": 10,
+  "registration_seconds": 0.168,
+  "registration_failures": {},
+  "ticket_refresh_attempts": 0,
+  "ticket_refresh_failed": 0,
+  "ticket_refresh_wall_seconds_sum": 0.0,
+  "uploads_attempted": 10,
+  "uploads_not_attempted": 0,
+  "registered_without_upload_attempt": 0,
+  "uploads_admitted_confirmed": 10,
+  "uploads_rejected_confirmed": 0,
+  "uploads_admission_unknown": 0,
+  "uploads_completed": 10,
+  "uploads_with_recorded_outcome": 10,
+  "uploads_successful": 10,
+  "uploads_failed": 0,
+  "upload_failures": {},
+  "uploads_interrupted": 0,
+  "peak_client_uploads_in_flight": 10,
+  "peak_upf_admission_snapshot": {
+    "upf-a-7b67bd587b-plcqf": 6
+  },
+  "successful_uploads_by_upf_pod": {
+    "upf-a-7b67bd587b-plcqf": 10
+  },
+  "successful_bytes": 655360,
+  "upload_phase_seconds": 0.196,
+  "successful_payload_mbps": 26.708,
+  "successful_payload_mib_per_s": 3.184,
+  "successful_uploads_per_s": 50.942,
+  "successful_latency_ms": {
+    "average": 135.185,
+    "p50": 130,
+    "p95": 196,
+    "p99": 196
+  },
+  "metrics_samples": {
+    "available": 3
+  },
+  "metrics_requested": true,
+  "interrupted": "",
+  "resource_monitoring": {
+    "experiment_started_utc": "2026-12-13T03:15:20.794415+00:00",
+    "upload_started_utc": 1797131721.0769033,
+    "upload_finished_utc": 1797131721.2732053,
+    "components": {
+      "ue": {
+        "namespace": "core",
+        "samples": {
+          "available": 3
+        },
+        "pods": {
+          "c1224ce3-bb81-4840-bdee-1384c5bd3ae8": {
+            "name": "ue-7f45f76b57-2w9cl",
+            "containers": {
+              "emulator": {
+                "samples": 3,
+                "unique_upload_samples": 1,
+                "restart_count": 0,
+                "restarts_during_run": 0,
+                "peak_cpu_m": 1.998962,
+                "peak_memory_mib": 36.800781
+              }
+            }
+          }
+        },
+        "peak_cpu_m": 1.998962,
+        "peak_memory_mib": 36.800781
+      },
+      "upf-a": {
+        "namespace": "slice-a",
+        "samples": {
+          "available": 3
+        },
+        "pods": {
+          "938eb54a-9f25-46e7-a6c9-6c8ca2ba5409": {
+            "name": "upf-a-7b67bd587b-plcqf",
+            "containers": {
+              "emulator": {
+                "samples": 3,
+                "unique_upload_samples": 1,
+                "restart_count": 0,
+                "restarts_during_run": 0,
+                "peak_cpu_m": 17.61647,
+                "peak_memory_mib": 45.707031
+              }
+            }
+          }
+        },
+        "peak_cpu_m": 17.61647,
+        "peak_memory_mib": 45.707031
+      },
+      "app-a": {
+        "namespace": "apps",
+        "samples": {
+          "available": 3
+        },
+        "pods": {
+          "9d33424c-4c27-4258-b5e4-7e221ccd81e7": {
+            "name": "app-a-7566df8648-4jjbc",
+            "containers": {
+              "emulator": {
+                "samples": 3,
+                "unique_upload_samples": 1,
+                "restart_count": 0,
+                "restarts_during_run": 0,
+                "peak_cpu_m": 6.272489,
+                "peak_memory_mib": 36.246094
+              }
+            }
+          }
+        },
+        "peak_cpu_m": 6.272489,
+        "peak_memory_mib": 36.246094
+      }
+    },
+    "restarts_during_run": 0,
+    "terminations_during_run": [],
+    "oom_killed_observed": 0,
+    "errors": {}
+  },
+  "measurement_limits": [
+    "Admission is a lower bound confirmed by UPF response headers; lost responses may hide admissions.",
+    "Client in-flight includes connection establishment and is not simultaneous CPU use.",
+    "Upload phase includes the client, port-forward, all three HTTP hops, and any ticket refresh stalls.",
+    "Latency percentiles are histogram upper estimates, roughly 1 ms or 1% bucket granularity.",
+    "Metrics samples are snapshots; a short burst can finish between samples."
+  ]
+}

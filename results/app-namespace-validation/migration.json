@@ -1,0 +1,20 @@
+{
+  "old_resources": [
+    "deployment.apps/app-a",
+    "service/app-a",
+    "configmap/app-a-config"
+  ],
+  "remaining_old_resources": [],
+  "new_resources": [
+    "deployment.apps/app-a",
+    "service/app-a",
+    "configmap/app-a-config"
+  ],
+  "signing_secret_unchanged": true,
+  "registered_before_migration_deploy": true,
+  "upload_status": 200,
+  "application_namespace": "apps",
+  "application_pod": "app-a-55fd9db5fb-w2hsx",
+  "upf_pod": "upf-a-5c4ffd7756-lv2bf",
+  "app_confirmed_bytes": 1048576
+}

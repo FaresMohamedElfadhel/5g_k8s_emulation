@@ -1,0 +1,42 @@
+﻿{
+    "signing_secret_identity":  "abb21c4c-9e0e-4bc9-a193-1da08c0096d7 105120",
+    "core_deployments":  [
+                             "amf 26dfb922-fa18-44ad-86b1-1be9c2907ac0 1",
+                             "smf 549eec77-5f89-4b8e-bc4c-f58efd569029 1",
+                             "ue 9c9138cb-afd1-4ce4-9a9a-e1e2aee2e1d8 1",
+                             "upf-control 38a4323c-7e8b-484d-b734-1e08456fc317 1"
+                         ],
+    "unready_core":  [
+
+                     ],
+    "app_resources":  {
+                          "limits":  {
+                                         "cpu":  "500m",
+                                         "memory":  "768Mi"
+                                     },
+                          "requests":  {
+                                           "cpu":  "250m",
+                                           "memory":  "256Mi"
+                                       }
+                      },
+    "upf_resources":  {
+                          "limits":  {
+                                         "cpu":  "800m",
+                                         "memory":  "512Mi"
+                                     },
+                          "requests":  {
+                                           "cpu":  "800m",
+                                           "memory":  "512Mi"
+                                       }
+                      },
+    "app_ready":  1,
+    "upf_ready":  1,
+    "quota_uid":  "b7a72450-f48f-4dfd-bc8a-18342929d11c",
+    "quota_hard":  {
+                       "limits.cpu":  "1",
+                       "limits.memory":  "1Gi"
+                   },
+    "generator_objects_remaining":  [
+
+                                    ]
+}

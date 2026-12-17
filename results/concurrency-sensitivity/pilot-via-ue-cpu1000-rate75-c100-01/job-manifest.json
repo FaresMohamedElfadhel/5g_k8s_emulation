@@ -1,0 +1,89 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "upf-load-46718e57adb2",
+    "namespace": "core",
+    "labels": {
+      "app.kubernetes.io/part-of": "5g-core-emulator",
+      "app.kubernetes.io/name": "load-generator"
+    }
+  },
+  "spec": {
+    "backoffLimit": 0,
+    "activeDeadlineSeconds": 1020,
+    "ttlSecondsAfterFinished": 300,
+    "template": {
+      "metadata": {
+        "labels": {
+          "app.kubernetes.io/part-of": "5g-core-emulator",
+          "app.kubernetes.io/name": "load-generator"
+        }
+      },
+      "spec": {
+        "restartPolicy": "Never",
+        "automountServiceAccountToken": false,
+        "terminationGracePeriodSeconds": 1,
+        "containers": [
+          {
+            "name": "generator",
+            "image": "5g-core-emulator:loadgen-concurrency-lab",
+            "imagePullPolicy": "Never",
+            "command": [
+              "sh",
+              "-c",
+              "until test -f /tmp/capacity-start; do sleep 0.25; done; python scripts/traffic_generator.py \"$@\"; rc=$?; printf \"LOAD_GENERATOR_EXIT=%s\\n\" \"$rc\"; sleep 120; exit \"$rc\"",
+              "generator"
+            ],
+            "args": [
+              "--ues",
+              "900",
+              "--concurrency",
+              "100",
+              "--size-bytes",
+              "2097152",
+              "--mode",
+              "arrival",
+              "--rate",
+              "75.0",
+              "--duration",
+              "12.0",
+              "--max-pending",
+              "2048",
+              "--sla-ms",
+              "2000.0",
+              "--timeout",
+              "30.0",
+              "--registration-base-url",
+              "http://ue.core.svc.cluster.local:8080",
+              "--upload-url",
+              "http://ue.core.svc.cluster.local:8080/upload",
+              "--output",
+              "/tmp/capacity-results"
+            ],
+            "env": [
+              {
+                "name": "LOADGEN_POD",
+                "valueFrom": {
+                  "fieldRef": {
+                    "fieldPath": "metadata.name"
+                  }
+                }
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "500m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "cpu": "3",
+                "memory": "1Gi"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

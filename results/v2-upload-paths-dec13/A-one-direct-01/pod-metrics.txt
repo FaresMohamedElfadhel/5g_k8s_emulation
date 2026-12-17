@@ -1,0 +1,72 @@
+
+1.006s core/ue rc=0 (before)
+ue-7f45f76b57-2w9cl emulator 35.907105m 131.59765625Mi
+
+1.006s slice-a/upf-a rc=0 (before)
+upf-a-7b67bd587b-8kbc6 emulator 39.748351m 42.56640625Mi
+
+1.006s apps/app-a rc=0 (before)
+app-a-7566df8648-4jjbc emulator 29.977107m 63.32421875Mi
+
+1.006s core/load-generator rc=0 (before)
+upf-load-5c22f9d368dd-9d449 generator unavailablem unavailableMi
+
+1.266s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 35.907105m 131.59765625Mi
+
+1.266s slice-a/upf-a rc=0 (job)
+upf-a-7b67bd587b-8kbc6 emulator 39.748351m 42.56640625Mi
+
+1.266s apps/app-a rc=0 (job)
+app-a-7566df8648-4jjbc emulator 29.977107m 63.32421875Mi
+
+1.266s core/load-generator rc=0 (job)
+upf-load-5c22f9d368dd-9d449 generator unavailablem unavailableMi
+
+2.279s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 35.907105m 131.59765625Mi
+
+2.279s slice-a/upf-a rc=0 (job)
+upf-a-7b67bd587b-8kbc6 emulator 39.748351m 42.56640625Mi
+
+2.279s apps/app-a rc=0 (job)
+app-a-7566df8648-4jjbc emulator 29.977107m 63.32421875Mi
+
+2.279s core/load-generator rc=0 (job)
+upf-load-5c22f9d368dd-9d449 generator unavailablem unavailableMi
+
+3.287s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 35.907105m 131.59765625Mi
+
+3.287s slice-a/upf-a rc=0 (job)
+upf-a-7b67bd587b-8kbc6 emulator 39.748351m 42.56640625Mi
+
+3.287s apps/app-a rc=0 (job)
+app-a-7566df8648-4jjbc emulator 29.977107m 63.32421875Mi
+
+3.287s core/load-generator rc=0 (job)
+upf-load-5c22f9d368dd-9d449 generator unavailablem unavailableMi
+
+4.292s core/ue rc=0 (job)
+ue-7f45f76b57-2w9cl emulator 35.907105m 131.59765625Mi
+
+4.292s slice-a/upf-a rc=0 (job)
+upf-a-7b67bd587b-8kbc6 emulator 39.748351m 42.56640625Mi
+
+4.292s apps/app-a rc=0 (job)
+app-a-7566df8648-4jjbc emulator 29.977107m 63.32421875Mi
+
+4.292s core/load-generator rc=0 (job)
+upf-load-5c22f9d368dd-9d449 generator unavailablem unavailableMi
+
+5.014s core/ue rc=0 (after)
+ue-7f45f76b57-2w9cl emulator 35.907105m 131.59765625Mi
+
+5.014s slice-a/upf-a rc=0 (after)
+upf-a-7b67bd587b-8kbc6 emulator 39.748351m 42.56640625Mi
+
+5.014s apps/app-a rc=0 (after)
+app-a-7566df8648-4jjbc emulator 29.977107m 63.32421875Mi
+
+5.014s core/load-generator rc=0 (after)
+upf-load-5c22f9d368dd-9d449 generator unavailablem unavailableMi

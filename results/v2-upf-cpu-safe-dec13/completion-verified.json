@@ -1,0 +1,34 @@
+﻿{
+    "app_resources":  {
+                          "limits":  {
+                                         "cpu":  "500m",
+                                         "memory":  "768Mi"
+                                     },
+                          "requests":  {
+                                           "cpu":  "250m",
+                                           "memory":  "256Mi"
+                                       }
+                      },
+    "upf_resources":  {
+                          "limits":  {
+                                         "cpu":  "800m",
+                                         "memory":  "512Mi"
+                                     },
+                          "requests":  {
+                                           "cpu":  "800m",
+                                           "memory":  "512Mi"
+                                       }
+                      },
+    "app_ready":  1,
+    "upf_ready":  1,
+    "signing_secret_unchanged":  true,
+    "core_deployments_unchanged":  true,
+    "unexpected_core_readiness":  [
+
+                                  ],
+    "quota_unchanged":  true,
+    "generator_objects_remaining":  [
+
+                                    ],
+    "successful_stable_upf_trials":  36
+}

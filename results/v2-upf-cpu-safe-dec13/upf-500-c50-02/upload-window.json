@@ -1,0 +1,89 @@
+{
+  "upload_started_utc": 1797186523.279548,
+  "upload_finished_utc": 1797186570.3005188,
+  "directory": "upf-500-c50-02",
+  "status": "passed",
+  "unstable": false,
+  "successful_uploads": 3000,
+  "detail": "",
+  "throughput_mib_s": 127.603,
+  "latency_s": {
+    "p50": 0.6747240000000001,
+    "p95": 1.507376,
+    "p99": 2.018422
+  },
+  "successful_bytes": 6291456000,
+  "upload_seconds": 47.021,
+  "admitted": 3000,
+  "peak_concurrency": 50,
+  "serving_pods": {
+    "upf-a-5cb7fdbc88-mhrxh": 3000
+  },
+  "admission_peaks": {
+    "upf-a-5cb7fdbc88-mhrxh": 50
+  },
+  "upload_failures": {},
+  "registration_failures": {},
+  "upload_cgroups": {
+    "upf-a-5cb7fdbc88-mhrxh": {
+      "component": "upf-a",
+      "uid": "bf6ad280-02e6-442b-b00d-2628a9ea7124",
+      "start_utc": 1797186523.7719538,
+      "end_utc": 1797186569.8098664,
+      "sample_seconds": 46.037912704,
+      "samples": 93,
+      "coverage": 0.9790931982005439,
+      "mean_cpu_m": 500.2753958043562,
+      "peak_memory_mib": 200.76171875,
+      "cpu_stat_delta": {
+        "usage_usec": 23031635,
+        "nr_periods": 461,
+        "nr_throttled": 461,
+        "throttled_usec": 7054247
+      },
+      "throttled_fraction": 1.0
+    },
+    "app-a-69b75c5d4c-tg592": {
+      "component": "app-a",
+      "uid": "d720d84c-4c0c-4da8-bc42-e6c054468339",
+      "start_utc": 1797186523.7718735,
+      "end_utc": 1797186569.8100772,
+      "sample_seconds": 46.038203695,
+      "samples": 93,
+      "coverage": 0.9790993867371673,
+      "mean_cpu_m": 228.7202617582493,
+      "peak_memory_mib": 150.3203125,
+      "cpu_stat_delta": {
+        "usage_usec": 10529870,
+        "nr_periods": 460,
+        "nr_throttled": 0,
+        "throttled_usec": 0
+      },
+      "throttled_fraction": 0.0
+    }
+  },
+  "generator": {
+    "source": "container_cgroup",
+    "pod": "upf-load-e2dce41b0b0f-nbzn2",
+    "error": "",
+    "peak_sampled_memory_mib": 42.699219,
+    "peak_sampled_cpu_m": 738.294147,
+    "average_cpu_m": 254.629025,
+    "cpu_peak_basis": "samples_at_least_150ms",
+    "cpu_stat_delta": {
+      "usage_usec": 11972904,
+      "user_usec": 8712499,
+      "system_usec": 3260404,
+      "nice_usec": 0,
+      "nr_periods": 468,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "app_headroom": true,
+  "generator_headroom": true,
+  "restarts": 0,
+  "oom": 0
+}

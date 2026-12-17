@@ -1,0 +1,6 @@
+
+0.036s slice-a/upf-a rc=1
+error: Metrics API not available
+
+0.162s apps/app-a rc=1
+error: Metrics API not available

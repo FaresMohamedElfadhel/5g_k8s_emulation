@@ -1,0 +1,205 @@
+{
+  "run_id": "13d8031aee54",
+  "ues_configured": 100,
+  "upload_concurrency_configured": 100,
+  "registration_url": "http://ue.core.svc.cluster.local:8080/register",
+  "upload_url": "http://upf-a.slice-a.svc.cluster.local:8080/forward-upload",
+  "upload_started_utc": 1797134157.5113368,
+  "upload_finished_utc": 1797134158.873059,
+  "client_usage": {
+    "source": "container_cgroup",
+    "pod": "upf-load-1a91fa4aa111-cqsrk",
+    "error": "",
+    "peak_sampled_memory_mib": 37.945312,
+    "peak_sampled_cpu_m": 669.380229,
+    "average_cpu_m": 398.106038,
+    "cpu_stat_delta": {
+      "usage_usec": 542110,
+      "user_usec": 387376,
+      "system_usec": 154734,
+      "nice_usec": 0,
+      "nr_periods": 13,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "upload_size_bytes": 1048576,
+  "upload_sizes_bytes": [
+    1048576
+  ],
+  "chunk_size_bytes": 65536,
+  "upload_start_rate_limit_per_second": null,
+  "burst_requested": true,
+  "launch_window_seconds": null,
+  "per_upload_timeout_seconds": 130,
+  "registration_concurrency": 32,
+  "registration_attempted": 100,
+  "registered": 100,
+  "registration_seconds": 1.456,
+  "registration_failures": {},
+  "ticket_refresh_attempts": 0,
+  "ticket_refresh_failed": 0,
+  "ticket_refresh_wall_seconds_sum": 0.0,
+  "uploads_attempted": 100,
+  "uploads_not_attempted": 0,
+  "registered_without_upload_attempt": 0,
+  "uploads_admitted_confirmed": 100,
+  "uploads_rejected_confirmed": 0,
+  "uploads_admission_unknown": 0,
+  "uploads_completed": 100,
+  "uploads_with_recorded_outcome": 100,
+  "uploads_successful": 100,
+  "uploads_failed": 0,
+  "upload_failures": {},
+  "uploads_interrupted": 0,
+  "peak_client_uploads_in_flight": 100,
+  "peak_upf_admission_snapshot": {
+    "upf-a-7ccdb845cb-bstrt": 49,
+    "upf-a-7ccdb845cb-vp8tb": 51
+  },
+  "successful_uploads_by_upf_pod": {
+    "upf-a-7ccdb845cb-bstrt": 49,
+    "upf-a-7ccdb845cb-vp8tb": 51
+  },
+  "successful_bytes": 104857600,
+  "upload_phase_seconds": 1.362,
+  "successful_payload_mbps": 616.029,
+  "successful_payload_mib_per_s": 73.436,
+  "successful_uploads_per_s": 73.436,
+  "successful_latency_ms": {
+    "average": 1186.302,
+    "p50": 1184.304,
+    "p95": 1361.327,
+    "p99": 1361.327
+  },
+  "metrics_samples": {
+    "available": 12,
+    "unavailable": 4
+  },
+  "metrics_requested": true,
+  "interrupted": "",
+  "resource_monitoring": {
+    "experiment_started_utc": "2026-12-13T03:55:54.787081+00:00",
+    "upload_started_utc": 1797134157.5113368,
+    "upload_finished_utc": 1797134158.873059,
+    "components": {
+      "ue": {
+        "namespace": "core",
+        "samples": {
+          "available": 6
+        },
+        "pods": {
+          "c1224ce3-bb81-4840-bdee-1384c5bd3ae8": {
+            "name": "ue-7f45f76b57-2w9cl",
+            "containers": {
+              "emulator": {
+                "samples": 6,
+                "unique_upload_samples": 1,
+                "restart_count": 0,
+                "restarts_during_run": 0,
+                "peak_cpu_m": 98.511735,
+                "peak_memory_mib": 123.582031
+              }
+            }
+          }
+        },
+        "peak_cpu_m": 98.511735,
+        "peak_memory_mib": 123.582031
+      },
+      "upf-a": {
+        "namespace": "slice-a",
+        "samples": {
+          "available": 6
+        },
+        "pods": {
+          "66004e64-886e-4ed5-a81b-9cf4b1ff95c8": {
+            "name": "upf-a-7ccdb845cb-bstrt",
+            "containers": {
+              "emulator": {
+                "samples": 6,
+                "unique_upload_samples": 1,
+                "restart_count": 0,
+                "restarts_during_run": 0,
+                "peak_cpu_m": 41.15149,
+                "peak_memory_mib": 71.113281
+              }
+            }
+          },
+          "2485006f-1441-472e-85b6-f9c944ea3423": {
+            "name": "upf-a-7ccdb845cb-vp8tb",
+            "containers": {
+              "emulator": {
+                "samples": 6,
+                "unique_upload_samples": 1,
+                "restart_count": 0,
+                "restarts_during_run": 0,
+                "peak_cpu_m": 37.928591,
+                "peak_memory_mib": 70.324219
+              }
+            }
+          }
+        },
+        "peak_cpu_m": 79.080081,
+        "peak_memory_mib": 141.4375
+      },
+      "app-a": {
+        "namespace": "apps",
+        "samples": {
+          "available": 6
+        },
+        "pods": {
+          "9d33424c-4c27-4258-b5e4-7e221ccd81e7": {
+            "name": "app-a-7566df8648-4jjbc",
+            "containers": {
+              "emulator": {
+                "samples": 6,
+                "unique_upload_samples": 1,
+                "restart_count": 0,
+                "restarts_during_run": 0,
+                "peak_cpu_m": 33.18918,
+                "peak_memory_mib": 63.074219
+              }
+            }
+          }
+        },
+        "peak_cpu_m": 33.18918,
+        "peak_memory_mib": 63.074219
+      },
+      "load-generator": {
+        "namespace": "core",
+        "samples": {
+          "unavailable": 6
+        },
+        "pods": {
+          "2ba27828-1d0c-4cbb-8497-3a9293c5838a": {
+            "name": "upf-load-1a91fa4aa111-cqsrk",
+            "containers": {
+              "generator": {
+                "samples": 0,
+                "unique_upload_samples": 0,
+                "restart_count": 0,
+                "restarts_during_run": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "restarts_during_run": 0,
+    "terminations_during_run": [],
+    "oom_killed_observed": 0,
+    "errors": {}
+  },
+  "measurement_limits": [
+    "Admission is a lower bound confirmed by UPF response headers; lost responses may hide admissions.",
+    "Client in-flight includes connection establishment and is not simultaneous CPU use.",
+    "Upload phase includes the client, port-forward, all three HTTP hops, and any ticket refresh stalls.",
+    "Latency percentiles are histogram upper estimates, roughly 1 ms or 1% bucket granularity.",
+    "Metrics samples are snapshots; a short burst can finish between samples."
+  ],
+  "job_exit_code": 0,
+  "upload_window_usage": {},
+  "path": "direct"
+}

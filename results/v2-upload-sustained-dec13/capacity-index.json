@@ -1,0 +1,61 @@
+{
+  "runs": [
+    {
+      "test": "S",
+      "configuration": "one",
+      "attempt": 1,
+      "path": "direct",
+      "ues": 3000,
+      "concurrency": 100,
+      "size_bytes": 2097152,
+      "directory": "S-one-direct-01",
+      "status": "passed",
+      "unstable": false,
+      "successful_uploads": 3000,
+      "detail": ""
+    },
+    {
+      "test": "S",
+      "configuration": "two",
+      "attempt": 1,
+      "path": "direct",
+      "ues": 3000,
+      "concurrency": 100,
+      "size_bytes": 2097152,
+      "directory": "S-two-direct-01",
+      "status": "passed",
+      "unstable": false,
+      "successful_uploads": 3000,
+      "detail": ""
+    }
+  ],
+  "workloads": [
+    [
+      "S",
+      3000,
+      100,
+      2097152
+    ]
+  ],
+  "configurations": {
+    "one": {
+      "replicas": 1,
+      "cpu_m": 1000,
+      "memory_mib": 512
+    },
+    "two": {
+      "replicas": 2,
+      "cpu_m": 500,
+      "memory_mib": 256
+    }
+  },
+  "repeats": 1,
+  "paths": [
+    "direct"
+  ],
+  "restored": {
+    "replicas": 1,
+    "cpu_m": 800,
+    "memory_mib": 512
+  }
+}

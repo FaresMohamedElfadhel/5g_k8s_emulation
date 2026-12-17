@@ -1,0 +1,50 @@
+{
+  "unauthorized": 401,
+  "over_budget_replicas": 409,
+  "over_budget_memory": 409,
+  "quota_below_desired": 409,
+  "memory_only": {
+    "replicas": 2,
+    "cpu_m": 500,
+    "memory_mib": 384,
+    "generation": 3
+  },
+  "quota_raise": {
+    "limits.cpu": "1500m",
+    "limits.memory": "1Gi"
+  },
+  "cpu_only": {
+    "replicas": 2,
+    "cpu_m": 750,
+    "memory_mib": 384,
+    "generation": 4
+  },
+  "original_session_after_rollouts": {
+    "http_status": 200,
+    "upf_pod": "upf-a-58f85bdd7d-rmvfz"
+  },
+  "restored": {
+    "namespace": "upfs",
+    "slice_id": "slice-a",
+    "replicas": 1,
+    "ready_replicas": 1,
+    "resources": {
+      "limits": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "48Mi"
+      }
+    },
+    "quota_hard": {
+      "limits.cpu": "1",
+      "limits.memory": "1Gi"
+    },
+    "quota_allocated": {
+      "limits.cpu": "500m",
+      "limits.memory": "256Mi"
+    }
+  }
+}

@@ -1,0 +1,112 @@
+Forwarding from 127.0.0.1:8081 -> 8080
+Handling connection for 8081
+I1121 01:53:43.531780   16028 log.go:244] (0x11811362e160) (0x118113406000) Create stream
+I1121 01:53:43.531780   16028 log.go:244] (0x11811362e160) (0x118113406000) Stream added, broadcasting: 1
+I1121 01:53:43.533761   16028 log.go:244] (0x11811362e160) Reply frame received for 1
+I1121 01:53:43.533761   16028 log.go:244] (0x118113406000) (1) Writing data frame
+I1121 01:53:43.533761   16028 log.go:244] (0x11811362e160) (0x11811379c140) Create stream
+I1121 01:53:43.533761   16028 log.go:244] (0x11811362e160) (0x11811379c140) Stream added, broadcasting: 3
+I1121 01:53:43.536383   16028 log.go:244] (0x11811362e160) Reply frame received for 3
+I1121 01:53:43.536383   16028 log.go:244] (0x11811379c140) (3) Writing data frame
+I1121 01:53:43.538016   16028 log.go:244] (0x11811362e160) Data frame received for 3
+I1121 01:53:43.538016   16028 log.go:244] (0x11811379c140) (3) Data frame handling
+I1121 01:53:43.538016   16028 log.go:244] (0x11811379c140) (3) Data frame sent
+I1121 01:53:43.538016   16028 log.go:244] (0x11811362e160) Data frame received for 3
+I1121 01:53:43.538016   16028 log.go:244] (0x11811379c140) (3) Data frame handling
+I1121 01:53:43.538538   16028 log.go:244] (0x11811379c140) (3) Data frame sent
+I1121 01:53:43.538538   16028 log.go:244] (0x11811379c140) (3) Writing data frame
+I1121 01:53:43.539668   16028 log.go:244] (0x11811362e160) Data frame received for 1
+I1121 01:53:43.539668   16028 log.go:244] (0x118113406000) (1) Data frame handling
+I1121 01:53:43.539668   16028 log.go:244] (0x11811362e160) (0x118113406000) Stream removed, broadcasting: 1
+I1121 01:53:43.539668   16028 log.go:244] (0x11811362e160) Data frame received for 3
+I1121 01:53:43.539668   16028 log.go:244] (0x11811379c140) (3) Data frame handling
+I1121 01:53:43.539668   16028 log.go:244] (0x11811362e160) (0x11811379c140) Stream removed, broadcasting: 3
+I1121 01:53:43.539668   16028 log.go:244] (0x11811362e160) (0x11811379c140) Stream removed, broadcasting: 3
+Handling connection for 8081
+I1121 01:53:43.769980   16028 log.go:244] (0x11811362e160) (0x1181134060a0) Create stream
+I1121 01:53:43.769980   16028 log.go:244] (0x11811362e160) (0x1181134060a0) Stream added, broadcasting: 5
+I1121 01:53:43.771332   16028 log.go:244] (0x11811362e160) Reply frame received for 5
+I1121 01:53:43.771332   16028 log.go:244] (0x1181134060a0) (5) Writing data frame
+I1121 01:53:43.771332   16028 log.go:244] (0x11811362e160) (0x11811379c000) Create stream
+I1121 01:53:43.771332   16028 log.go:244] (0x11811362e160) (0x11811379c000) Stream added, broadcasting: 7
+I1121 01:53:43.772955   16028 log.go:244] (0x11811362e160) Reply frame received for 7
+I1121 01:53:43.772955   16028 log.go:244] (0x11811379c000) (7) Writing data frame
+I1121 01:53:43.786539   16028 log.go:244] (0x11811362e160) Data frame received for 7
+I1121 01:53:43.786539   16028 log.go:244] (0x11811379c000) (7) Data frame handling
+I1121 01:53:43.786539   16028 log.go:244] (0x11811379c000) (7) Data frame sent
+I1121 01:53:43.787045   16028 log.go:244] (0x11811379c000) (7) Writing data frame
+I1121 01:53:43.788157   16028 log.go:244] (0x11811362e160) Data frame received for 5
+I1121 01:53:43.788157   16028 log.go:244] (0x1181134060a0) (5) Data frame handling
+I1121 01:53:43.788157   16028 log.go:244] (0x11811362e160) (0x1181134060a0) Stream removed, broadcasting: 5
+I1121 01:53:43.788157   16028 log.go:244] (0x11811362e160) Data frame received for 7
+I1121 01:53:43.788157   16028 log.go:244] (0x11811379c000) (7) Data frame handling
+I1121 01:53:43.788157   16028 log.go:244] (0x11811362e160) (0x11811379c000) Stream removed, broadcasting: 7
+I1121 01:53:43.788157   16028 log.go:244] (0x11811362e160) (0x11811379c000) Stream removed, broadcasting: 7
+Handling connection for 8081
+I1121 01:53:43.796084   16028 log.go:244] (0x11811362e160) (0x118113406140) Create stream
+I1121 01:53:43.796084   16028 log.go:244] (0x11811362e160) (0x118113406140) Stream added, broadcasting: 9
+I1121 01:53:43.797708   16028 log.go:244] (0x11811362e160) Reply frame received for 9
+I1121 01:53:43.797708   16028 log.go:244] (0x118113406140) (9) Writing data frame
+I1121 01:53:43.798228   16028 log.go:244] (0x11811362e160) (0x1181135b8000) Create stream
+I1121 01:53:43.798228   16028 log.go:244] (0x11811362e160) (0x1181135b8000) Stream added, broadcasting: 11
+I1121 01:53:43.799917   16028 log.go:244] (0x11811362e160) Reply frame received for 11
+I1121 01:53:43.806641   16028 log.go:244] (0x1181135b8000) (11) Writing data frame
+I1121 01:53:43.806641   16028 log.go:244] (0x1181135b8000) (11) Writing data frame
+I1121 01:53:43.814818   16028 log.go:244] (0x11811362e160) Data frame received for 11
+I1121 01:53:43.814818   16028 log.go:244] (0x1181135b8000) (11) Data frame handling
+I1121 01:53:43.814818   16028 log.go:244] (0x1181135b8000) (11) Data frame sent
+I1121 01:53:43.814818   16028 log.go:244] (0x11811362e160) Data frame received for 11
+I1121 01:53:43.814818   16028 log.go:244] (0x1181135b8000) (11) Data frame handling
+I1121 01:53:43.814818   16028 log.go:244] (0x1181135b8000) (11) Data frame sent
+I1121 01:53:43.814818   16028 log.go:244] (0x1181135b8000) (11) Writing data frame
+I1121 01:53:43.816486   16028 log.go:244] (0x11811362e160) Data frame received for 9
+I1121 01:53:43.816486   16028 log.go:244] (0x118113406140) (9) Data frame handling
+I1121 01:53:43.816486   16028 log.go:244] (0x11811362e160) Data frame received for 11
+I1121 01:53:43.816486   16028 log.go:244] (0x11811362e160) (0x118113406140) Stream removed, broadcasting: 9
+I1121 01:53:43.816486   16028 log.go:244] (0x1181135b8000) (11) Data frame handling
+I1121 01:53:43.816486   16028 log.go:244] (0x11811362e160) (0x1181135b8000) Stream removed, broadcasting: 11
+I1121 01:53:43.816486   16028 log.go:244] (0x11811362e160) (0x1181135b8000) Stream removed, broadcasting: 11
+Handling connection for 8081
+I1121 01:53:43.821932   16028 log.go:244] (0x11811362e160) (0x11811379c0a0) Create stream
+I1121 01:53:43.821932   16028 log.go:244] (0x11811362e160) (0x11811379c0a0) Stream added, broadcasting: 13
+I1121 01:53:43.823316   16028 log.go:244] (0x11811362e160) Reply frame received for 13
+I1121 01:53:43.823316   16028 log.go:244] (0x11811379c0a0) (13) Writing data frame
+I1121 01:53:43.823316   16028 log.go:244] (0x11811362e160) (0x1181134061e0) Create stream
+I1121 01:53:43.823316   16028 log.go:244] (0x11811362e160) (0x1181134061e0) Stream added, broadcasting: 15
+I1121 01:53:43.824486   16028 log.go:244] (0x11811362e160) Reply frame received for 15
+I1121 01:53:43.824486   16028 log.go:244] (0x1181134061e0) (15) Writing data frame
+I1121 01:53:43.829619   16028 log.go:244] (0x11811362e160) Data frame received for 15
+I1121 01:53:43.829619   16028 log.go:244] (0x1181134061e0) (15) Data frame handling
+I1121 01:53:43.829619   16028 log.go:244] (0x1181134061e0) (15) Data frame sent
+I1121 01:53:43.829619   16028 log.go:244] (0x11811362e160) Data frame received for 15
+I1121 01:53:43.829619   16028 log.go:244] (0x1181134061e0) (15) Data frame handling
+I1121 01:53:43.829619   16028 log.go:244] (0x1181134061e0) (15) Data frame sent
+I1121 01:53:43.829619   16028 log.go:244] (0x1181134061e0) (15) Writing data frame
+I1121 01:53:43.830649   16028 log.go:244] (0x11811362e160) Data frame received for 13
+I1121 01:53:43.830649   16028 log.go:244] (0x11811379c0a0) (13) Data frame handling
+I1121 01:53:43.830649   16028 log.go:244] (0x11811362e160) (0x11811379c0a0) Stream removed, broadcasting: 13
+I1121 01:53:43.830649   16028 log.go:244] (0x11811362e160) Data frame received for 15
+I1121 01:53:43.830649   16028 log.go:244] (0x1181134061e0) (15) Data frame handling
+I1121 01:53:43.830649   16028 log.go:244] (0x11811362e160) (0x1181134061e0) Stream removed, broadcasting: 15
+I1121 01:53:43.830649   16028 log.go:244] (0x11811362e160) (0x1181134061e0) Stream removed, broadcasting: 15
+Handling connection for 8081
+I1121 01:53:56.232321   16028 log.go:244] (0x11811362e160) (0x118113406280) Create stream
+I1121 01:53:56.232321   16028 log.go:244] (0x11811362e160) (0x118113406280) Stream added, broadcasting: 17
+I1121 01:53:56.233391   16028 log.go:244] (0x11811362e160) Reply frame received for 17
+I1121 01:53:56.233391   16028 log.go:244] (0x118113406280) (17) Writing data frame
+I1121 01:53:56.233391   16028 log.go:244] (0x11811362e160) (0x1181135b80a0) Create stream
+I1121 01:53:56.233391   16028 log.go:244] (0x11811362e160) (0x1181135b80a0) Stream added, broadcasting: 19
+I1121 01:53:56.234477   16028 log.go:244] (0x11811362e160) Reply frame received for 19
+I1121 01:53:56.251210   16028 log.go:244] (0x1181135b80a0) (19) Writing data frame
+I1121 01:53:56.251210   16028 log.go:244] (0x1181135b80a0) (19) Writing data frame
+I1121 01:53:56.269719   16028 log.go:244] (0x11811362e160) Data frame received for 19
+I1121 01:53:56.269719   16028 log.go:244] (0x1181135b80a0) (19) Data frame handling
+I1121 01:53:56.269719   16028 log.go:244] (0x1181135b80a0) (19) Data frame sent
+I1121 01:53:56.269719   16028 log.go:244] (0x1181135b80a0) (19) Writing data frame
+I1121 01:53:56.270829   16028 log.go:244] (0x11811362e160) Data frame received for 19
+I1121 01:53:56.270829   16028 log.go:244] (0x1181135b80a0) (19) Data frame handling
+I1121 01:53:56.270829   16028 log.go:244] (0x11811362e160) (0x1181135b80a0) Stream removed, broadcasting: 19
+I1121 01:53:56.270829   16028 log.go:244] (0x11811362e160) (0x1181135b80a0) Stream removed, broadcasting: 19
+I1121 01:53:56.270829   16028 log.go:244] (0x11811362e160) Data frame received for 17
+I1121 01:53:56.270829   16028 log.go:244] (0x118113406280) (17) Data frame handling
+I1121 01:53:56.270829   16028 log.go:244] (0x11811362e160) (0x118113406280) Stream removed, broadcasting: 17

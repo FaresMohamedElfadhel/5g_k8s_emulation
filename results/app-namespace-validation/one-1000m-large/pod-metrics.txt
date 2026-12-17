@@ -1,0 +1,30 @@
+
+0.816s slice-a/upf-a rc=1
+error: Metrics API not available
+
+1.028s apps/app-a rc=1
+error: Metrics API not available
+
+6.232s slice-a/upf-a rc=1
+error: Metrics API not available
+
+6.509s apps/app-a rc=1
+error: Metrics API not available
+
+11.722s slice-a/upf-a rc=1
+error: Metrics API not available
+
+11.821s apps/app-a rc=1
+error: Metrics API not available
+
+17.002s slice-a/upf-a rc=1
+error: Metrics API not available
+
+17.431s apps/app-a rc=1
+error: Metrics API not available
+
+22.553s slice-a/upf-a rc=1
+error: Metrics API not available
+
+22.716s apps/app-a rc=1
+error: Metrics API not available

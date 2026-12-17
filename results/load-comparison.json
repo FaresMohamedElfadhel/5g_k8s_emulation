@@ -1,0 +1,54 @@
+{
+  "slice-a": {
+    "normal": {
+      "slice": "slice-a",
+      "requests": 120,
+      "concurrency": 2,
+      "work_iterations": 0,
+      "successes": 120,
+      "failures": 0,
+      "elapsed_s": 1.686,
+      "successful_requests_per_s": 71.17,
+      "p50_ms": 25.948,
+      "p95_ms": 41.166
+    },
+    "higher": {
+      "slice": "slice-a",
+      "requests": 120,
+      "concurrency": 12,
+      "work_iterations": 0,
+      "successes": 120,
+      "failures": 0,
+      "elapsed_s": 1.484,
+      "successful_requests_per_s": 80.88,
+      "p50_ms": 140.635,
+      "p95_ms": 216.363
+    }
+  },
+  "slice-b": {
+    "normal": {
+      "slice": "slice-b",
+      "requests": 120,
+      "concurrency": 2,
+      "work_iterations": 0,
+      "successes": 120,
+      "failures": 0,
+      "elapsed_s": 1.586,
+      "successful_requests_per_s": 75.64,
+      "p50_ms": 25.438,
+      "p95_ms": 35.999
+    },
+    "higher": {
+      "slice": "slice-b",
+      "requests": 120,
+      "concurrency": 12,
+      "work_iterations": 0,
+      "successes": 120,
+      "failures": 0,
+      "elapsed_s": 2.16,
+      "successful_requests_per_s": 55.55,
+      "p50_ms": 197.138,
+      "p95_ms": 336.645
+    }
+  }
+}

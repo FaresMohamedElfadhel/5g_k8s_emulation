@@ -1,0 +1,122 @@
+[
+  {
+    "namespace": "core",
+    "pod": "ue-7f45f76b57-2w9cl",
+    "pod_uid": "c1224ce3-bb81-4840-bdee-1384c5bd3ae8",
+    "reason": "Unhealthy",
+    "message": "Readiness probe failed: Get \"http://10.244.0.46:8080/readyz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+    "count": 15,
+    "first_timestamp": "2026-12-13T03:24:56Z",
+    "last_timestamp": "2026-12-13T04:13:29Z"
+  },
+  {
+    "namespace": "core",
+    "pod": "ue-7f45f76b57-2w9cl",
+    "pod_uid": "c1224ce3-bb81-4840-bdee-1384c5bd3ae8",
+    "reason": "Unhealthy",
+    "message": "Liveness probe failed: Get \"http://10.244.0.46:8080/healthz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+    "count": 1,
+    "first_timestamp": "2026-12-13T03:28:46Z",
+    "last_timestamp": "2026-12-13T03:28:46Z"
+  },
+  {
+    "namespace": "core",
+    "pod": "ue-7f45f76b57-2w9cl",
+    "pod_uid": "c1224ce3-bb81-4840-bdee-1384c5bd3ae8",
+    "reason": "Unhealthy",
+    "message": "Liveness probe errored and resulted in failure state: context deadline exceeded (Client.Timeout or context cancellation while reading body)",
+    "count": 1,
+    "first_timestamp": "2026-12-13T04:12:48Z",
+    "last_timestamp": "2026-12-13T04:12:48Z"
+  },
+  {
+    "namespace": "core",
+    "pod": "upf-load-ae618e701f71-xzt2v",
+    "pod_uid": "94a046f8-d747-4abf-b6d3-31b1f26480f5",
+    "reason": "Scheduled",
+    "message": "Successfully assigned core/upf-load-ae618e701f71-xzt2v to minikube",
+    "count": 1,
+    "first_timestamp": "2026-12-13T04:21:28Z",
+    "last_timestamp": "2026-12-13T04:21:28Z"
+  },
+  {
+    "namespace": "core",
+    "pod": "upf-load-ae618e701f71-xzt2v",
+    "pod_uid": "94a046f8-d747-4abf-b6d3-31b1f26480f5",
+    "reason": "Pulled",
+    "message": "Container image \"5g-core-emulator:loadgen-dec13-final\" already present on machine and can be accessed by the pod",
+    "count": 1,
+    "first_timestamp": "2026-12-13T04:21:28Z",
+    "last_timestamp": "2026-12-13T04:21:28Z"
+  },
+  {
+    "namespace": "core",
+    "pod": "upf-load-ae618e701f71-xzt2v",
+    "pod_uid": "94a046f8-d747-4abf-b6d3-31b1f26480f5",
+    "reason": "Created",
+    "message": "Container created",
+    "count": 1,
+    "first_timestamp": "2026-12-13T04:21:28Z",
+    "last_timestamp": "2026-12-13T04:21:28Z"
+  },
+  {
+    "namespace": "core",
+    "pod": "upf-load-ae618e701f71-xzt2v",
+    "pod_uid": "94a046f8-d747-4abf-b6d3-31b1f26480f5",
+    "reason": "Started",
+    "message": "Container started",
+    "count": 1,
+    "first_timestamp": "2026-12-13T04:21:28Z",
+    "last_timestamp": "2026-12-13T04:21:28Z"
+  },
+  {
+    "namespace": "slice-a",
+    "pod": "upf-a-5c9665db64-mmbkt",
+    "pod_uid": "05a27894-0aed-4fba-baf3-0069d8189cc3",
+    "reason": "Scheduled",
+    "message": "Successfully assigned slice-a/upf-a-5c9665db64-mmbkt to minikube",
+    "count": 1,
+    "first_timestamp": "2026-12-13T04:21:12Z",
+    "last_timestamp": "2026-12-13T04:21:12Z"
+  },
+  {
+    "namespace": "slice-a",
+    "pod": "upf-a-5c9665db64-mmbkt",
+    "pod_uid": "05a27894-0aed-4fba-baf3-0069d8189cc3",
+    "reason": "Pulled",
+    "message": "Container image \"5g-core-emulator:564c81295d8c\" already present on machine and can be accessed by the pod",
+    "count": 1,
+    "first_timestamp": "2026-12-13T04:21:12Z",
+    "last_timestamp": "2026-12-13T04:21:12Z"
+  },
+  {
+    "namespace": "slice-a",
+    "pod": "upf-a-5c9665db64-mmbkt",
+    "pod_uid": "05a27894-0aed-4fba-baf3-0069d8189cc3",
+    "reason": "Created",
+    "message": "Container created",
+    "count": 1,
+    "first_timestamp": "2026-12-13T04:21:12Z",
+    "last_timestamp": "2026-12-13T04:21:12Z"
+  },
+  {
+    "namespace": "slice-a",
+    "pod": "upf-a-5c9665db64-mmbkt",
+    "pod_uid": "05a27894-0aed-4fba-baf3-0069d8189cc3",
+    "reason": "Started",
+    "message": "Container started",
+    "count": 1,
+    "first_timestamp": "2026-12-13T04:21:12Z",
+    "last_timestamp": "2026-12-13T04:21:12Z"
+  },
+  {
+    "namespace": "slice-a",
+    "pod": "upf-a-5c9665db64-mmbkt",
+    "pod_uid": "05a27894-0aed-4fba-baf3-0069d8189cc3",
+    "reason": "Unhealthy",
+    "message": "Readiness probe failed: Get \"http://10.244.0.118:8080/readyz\": dial tcp 10.244.0.118:8080: connect: connection refused",
+    "count": 2,
+    "first_timestamp": "2026-12-13T04:21:12Z",
+    "last_timestamp": "2026-12-13T04:21:13Z"
+  }
+]

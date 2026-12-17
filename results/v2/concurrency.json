@@ -1,0 +1,87 @@
+{
+  "one_upf": {
+    "ues": 50,
+    "work_iterations": 50000,
+    "successes": 50,
+    "failures": 0,
+    "traffic_by_upf_pod": {
+      "upf-a-78f4b5f6dd-86ntd": 50
+    },
+    "overlapping_worker_pairs_same_pod": 45,
+    "max_worker_interval_overlap_ms": 100.961,
+    "worker_pairs_with_cpu_sum_above_wall_span": 0,
+    "successful_requests_per_s": 13.09,
+    "p50_ms": 2356.775,
+    "p95_ms": 3531.552
+  },
+  "two_upfs": {
+    "ues": 50,
+    "work_iterations": 50000,
+    "successes": 50,
+    "failures": 0,
+    "traffic_by_upf_pod": {
+      "upf-a-78f4b5f6dd-f6kmn": 17,
+      "upf-a-78f4b5f6dd-86ntd": 33
+    },
+    "overlapping_worker_pairs_same_pod": 47,
+    "max_worker_interval_overlap_ms": 100.676,
+    "worker_pairs_with_cpu_sum_above_wall_span": 1,
+    "successful_requests_per_s": 25.36,
+    "p50_ms": 1335.369,
+    "p95_ms": 1791.545
+  },
+  "scale_action": {
+    "replicas": 2,
+    "cpu_m": 500,
+    "memory_mib": 256,
+    "generation": 2
+  },
+  "before_state": {
+    "namespace": "upfs",
+    "slice_id": "slice-a",
+    "replicas": 1,
+    "ready_replicas": 1,
+    "resources": {
+      "limits": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "48Mi"
+      }
+    },
+    "quota_hard": {
+      "limits.cpu": "1",
+      "limits.memory": "1Gi"
+    },
+    "quota_allocated": {
+      "limits.cpu": "500m",
+      "limits.memory": "256Mi"
+    }
+  },
+  "after_state": {
+    "namespace": "upfs",
+    "slice_id": "slice-a",
+    "replicas": 2,
+    "ready_replicas": 2,
+    "resources": {
+      "limits": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "48Mi"
+      }
+    },
+    "quota_hard": {
+      "limits.cpu": "1",
+      "limits.memory": "1Gi"
+    },
+    "quota_allocated": {
+      "limits.cpu": "1",
+      "limits.memory": "512Mi"
+    }
+  }
+}

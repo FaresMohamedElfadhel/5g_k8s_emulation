@@ -1,0 +1,66 @@
+{
+  "run_id": "2bac89418cd4",
+  "ues_configured": 100,
+  "upload_concurrency_configured": 100,
+  "upload_size_bytes": 1048576,
+  "upload_sizes_bytes": [
+    1048576
+  ],
+  "chunk_size_bytes": 65536,
+  "upload_start_rate_limit_per_second": null,
+  "burst_requested": true,
+  "launch_window_seconds": null,
+  "per_upload_timeout_seconds": 130,
+  "registration_concurrency": 32,
+  "registration_attempted": 100,
+  "registered": 99,
+  "registration_seconds": 8.085,
+  "registration_failures": {
+    "registration_http_503": 1
+  },
+  "ticket_refresh_attempts": 0,
+  "ticket_refresh_failed": 0,
+  "ticket_refresh_wall_seconds_sum": 0.0,
+  "uploads_attempted": 99,
+  "uploads_not_attempted": 1,
+  "registered_without_upload_attempt": 0,
+  "uploads_admitted_confirmed": 99,
+  "uploads_rejected_confirmed": 0,
+  "uploads_admission_unknown": 0,
+  "uploads_completed": 99,
+  "uploads_with_recorded_outcome": 99,
+  "uploads_successful": 99,
+  "uploads_failed": 0,
+  "upload_failures": {},
+  "uploads_interrupted": 0,
+  "peak_client_uploads_in_flight": 99,
+  "peak_upf_admission_snapshot": {
+    "upf-a-79d9684c64-k68bv": 73
+  },
+  "successful_uploads_by_upf_pod": {
+    "upf-a-79d9684c64-k68bv": 99
+  },
+  "successful_bytes": 103809024,
+  "upload_phase_seconds": 2.644,
+  "successful_payload_mbps": 314.073,
+  "successful_payload_mib_per_s": 37.44,
+  "successful_uploads_per_s": 37.44,
+  "successful_latency_ms": {
+    "average": 2073.476,
+    "p50": 2522.829,
+    "p95": 2651.518,
+    "p99": 2651.518
+  },
+  "metrics_samples": {
+    "unavailable": 2
+  },
+  "metrics_requested": true,
+  "interrupted": "",
+  "measurement_limits": [
+    "Admission is a lower bound confirmed by UPF response headers; lost responses may hide admissions.",
+    "Client in-flight includes connection establishment and is not simultaneous CPU use.",
+    "Upload phase includes the client, port-forward, all three HTTP hops, and any ticket refresh stalls.",
+    "Latency percentiles are histogram upper estimates, roughly 1 ms or 1% bucket granularity.",
+    "Metrics samples are snapshots; a short burst can finish between samples."
+  ]
+}

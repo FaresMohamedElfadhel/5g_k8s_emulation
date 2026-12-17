@@ -1,0 +1,194 @@
+{
+  "run_id": "47abb52a8a6f",
+  "ues_configured": 24,
+  "upload_concurrency_configured": 4,
+  "workload_mode": "closed-loop",
+  "registration_url": "http://ue.core.svc.cluster.local:8080/register",
+  "upload_url": "http://ue.core.svc.cluster.local:8080/upload",
+  "upload_started_utc": 1797288597.504206,
+  "upload_finished_utc": 1797288597.9027114,
+  "client_usage": {
+    "source": "container_cgroup",
+    "pod": "upf-load-6b6fc6df8a0a-g4z9x",
+    "error": "",
+    "peak_sampled_memory_mib": 27.75,
+    "peak_sampled_cpu_m": 287.598217,
+    "average_cpu_m": 260.704136,
+    "cpu_peak_basis": "samples_at_least_150ms",
+    "cpu_stat_delta": {
+      "usage_usec": 103892,
+      "user_usec": 75739,
+      "system_usec": 28153,
+      "nice_usec": 0,
+      "nr_periods": 4,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "upload_size_bytes": 2097152,
+  "upload_sizes_bytes": [
+    2097152
+  ],
+  "chunk_size_bytes": 65536,
+  "upload_start_rate_limit_per_second": null,
+  "burst_requested": true,
+  "launch_window_seconds": null,
+  "per_upload_timeout_seconds": 130,
+  "registration_concurrency": 24,
+  "registration_attempted": 24,
+  "registered": 24,
+  "registration_seconds": 0.326,
+  "registration_failures": {},
+  "ticket_refresh_attempts": 0,
+  "ticket_refresh_failed": 0,
+  "ticket_refresh_wall_seconds_sum": 0.0,
+  "uploads_attempted": 24,
+  "uploads_not_attempted": 0,
+  "registered_without_upload_attempt": 0,
+  "uploads_admitted_confirmed": 24,
+  "uploads_rejected_confirmed": 0,
+  "uploads_admission_unknown": 0,
+  "uploads_completed": 24,
+  "uploads_with_recorded_outcome": 24,
+  "uploads_successful": 24,
+  "uploads_failed": 0,
+  "upload_failures": {},
+  "uploads_interrupted": 0,
+  "peak_client_uploads_in_flight": 4,
+  "peak_upf_admission_snapshot": {
+    "upf-a-5c9665db64-8d97w": 4
+  },
+  "successful_uploads_by_upf_pod": {
+    "upf-a-5c9665db64-8d97w": 24
+  },
+  "successful_bytes": 50331648,
+  "upload_phase_seconds": 0.399,
+  "successful_payload_mbps": 1010.408,
+  "successful_payload_mib_per_s": 120.45,
+  "successful_uploads_per_s": 60.225,
+  "successful_latency_ms": {
+    "average": 65.858,
+    "p50": 81,
+    "p95": 94,
+    "p99": 94
+  },
+  "metrics_samples": {
+    "available": 6,
+    "unavailable": 2
+  },
+  "metrics_requested": true,
+  "interrupted": "",
+  "resource_monitoring": {
+    "experiment_started_utc": "2026-12-14T22:49:55.692441+00:00",
+    "upload_started_utc": 1797288597.504206,
+    "upload_finished_utc": 1797288597.9027114,
+    "components": {
+      "ue": {
+        "namespace": "core",
+        "samples": {
+          "available": 4
+        },
+        "pods": {
+          "c1224ce3-bb81-4840-bdee-1384c5bd3ae8": {
+            "name": "ue-7f45f76b57-2w9cl",
+            "containers": {
+              "emulator": {
+                "samples": 4,
+                "unique_upload_samples": 1,
+                "restart_count": 1,
+                "restarts_during_run": 0,
+                "last_termination_reason": "Unknown",
+                "peak_cpu_m": 1.311671,
+                "peak_memory_mib": 34.898438
+              }
+            }
+          }
+        },
+        "peak_cpu_m": 1.311671,
+        "peak_memory_mib": 34.898438
+      },
+      "upf-a": {
+        "namespace": "slice-a",
+        "samples": {
+          "available": 4
+        },
+        "pods": {
+          "abbe8f03-02d6-4b59-9690-3b209bb29298": {
+            "name": "upf-a-5c9665db64-8d97w",
+            "containers": {
+              "emulator": {
+                "samples": 4,
+                "unique_upload_samples": 1,
+                "restart_count": 1,
+                "restarts_during_run": 0,
+                "last_termination_reason": "Unknown",
+                "peak_cpu_m": 1.457189,
+                "peak_memory_mib": 42.046875
+              }
+            }
+          }
+        },
+        "peak_cpu_m": 1.457189,
+        "peak_memory_mib": 42.046875
+      },
+      "app-a": {
+        "namespace": "apps",
+        "samples": {
+          "available": 4
+        },
+        "pods": {
+          "4a53b6c7-3cee-4a4a-9ae9-7a2e3e9aa5ca": {
+            "name": "app-a-7566df8648-482mr",
+            "containers": {
+              "emulator": {
+                "samples": 4,
+                "unique_upload_samples": 1,
+                "restart_count": 1,
+                "restarts_during_run": 0,
+                "last_termination_reason": "Unknown",
+                "peak_cpu_m": 1.318797,
+                "peak_memory_mib": 36.925781
+              }
+            }
+          }
+        },
+        "peak_cpu_m": 1.318797,
+        "peak_memory_mib": 36.925781
+      },
+      "load-generator": {
+        "namespace": "core",
+        "samples": {
+          "unavailable": 4
+        },
+        "pods": {
+          "004f7d45-3667-418f-b5a2-55dd09f1a3cf": {
+            "name": "upf-load-6b6fc6df8a0a-g4z9x",
+            "containers": {
+              "generator": {
+                "samples": 0,
+                "unique_upload_samples": 0,
+                "restart_count": 0,
+                "restarts_during_run": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "restarts_during_run": 0,
+    "terminations_during_run": [],
+    "oom_killed_observed": 0,
+    "errors": {}
+  },
+  "measurement_limits": [
+    "Admission is a lower bound confirmed by UPF response headers; lost responses may hide admissions.",
+    "Client in-flight includes connection establishment and is not simultaneous CPU use.",
+    "Upload phase covers the selected HTTP upload path and any ticket refresh stalls.",
+    "Latency percentiles are histogram upper estimates, roughly 1 ms or 1% bucket granularity.",
+    "Metrics samples are snapshots; a short burst can finish between samples."
+  ],
+  "job_exit_code": 0,
+  "upload_window_usage": {}
+}

@@ -1,0 +1,38 @@
+{
+  "ue": [
+    {
+      "component": "ue",
+      "pod": "ue-7f45f76b57-2w9cl",
+      "request_id": "77cfa19e4d8a4a6ea36074aa637aebfb",
+      "method": "POST",
+      "path": "/register",
+      "status": 503,
+      "duration_ms": 210.72,
+      "time_unix": 1797179258.705847
+    }
+  ],
+  "amf": [
+    {
+      "component": "amf",
+      "pod": "amf-6688679bdd-wzknk",
+      "request_id": "77cfa19e4d8a4a6ea36074aa637aebfb",
+      "method": "POST",
+      "path": "/register",
+      "status": 503,
+      "duration_ms": 199.29,
+      "time_unix": 1797179258.7016652
+    }
+  ],
+  "smf": [
+    {
+      "component": "smf",
+      "pod": "smf-69698ff8-bnm7b",
+      "request_id": "77cfa19e4d8a4a6ea36074aa637aebfb",
+      "method": "POST",
+      "path": "/sessions",
+      "status": 503,
+      "duration_ms": 4.57,
+      "time_unix": 1797179258.6879628
+    }
+  ]
+}

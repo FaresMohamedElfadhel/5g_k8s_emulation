@@ -1,0 +1,12 @@
+﻿{
+    "whatIfPreservedResources":  true,
+    "removedObjects":  21,
+    "remainingObjectsAfterCleanup":  0,
+    "namespacesPreserved":  [
+                                "namespace/core",
+                                "namespace/slice-a",
+                                "namespace/apps"
+                            ],
+    "signingSecretUnchanged":  true,
+    "networkTraceAfterRedeploy":  true
+}
