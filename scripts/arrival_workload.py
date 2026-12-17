@@ -90,6 +90,8 @@ class ArrivalRun:
             self.success_schedule_delay += demand.actual - demand.scheduled
             self.success_total_delay += completed - demand.scheduled
             self.counts["successful_in_window"] += completed < self.end
+            if completed < self.end:
+                self.counts["successful_bytes_in_window"] += reply["bytes"]
         reply = reply or {
             "status": 0, "admission": "not_dispatched" if dispatch is None else "unknown",
             "upf_pod": "", "upf_active": 0, "bytes": 0, "failure": outcome, "detail": "",
@@ -186,6 +188,8 @@ class ArrivalRun:
             "dispatches_per_s_in_window": counts["dispatched_in_window"] / duration,
             "successful_demands": success, "successful_completions_in_window": counts["successful_in_window"],
             "successful_completions_per_s_in_window": counts["successful_in_window"] / duration,
+            "successful_bytes_in_window": counts["successful_bytes_in_window"],
+            "successful_payload_mib_per_s_in_window": counts["successful_bytes_in_window"] / (1024 ** 2 * duration),
             "failed_dispatched_demands": dispatched - success, "unserved_demands": self.planned - dispatched,
             "queue_overflow_drops": self.outcomes["queue_overflow"], "outcomes": dict(self.outcomes),
             "max_pending_configured": self.args.max_pending, "peak_pending": counts["peak_pending"],

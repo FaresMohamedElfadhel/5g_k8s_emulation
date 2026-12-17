@@ -6,6 +6,7 @@ import os
 import subprocess
 import time
 import uuid
+from contextlib import suppress
 from pathlib import Path
 
 from experiment import kube
@@ -20,13 +21,20 @@ RESOURCE = {
 }
 DIRECTORY = "/tmp/capacity-results"
 ARTIFACTS = ("summary.json", "uploads.csv", "registration-errors.csv", "client-usage.csv")
+PID_FILE = "/tmp/capacity-generator-pid"
+STOP_FILE = "/tmp/capacity-stop"
 
 
-def job_manifest(name, image, path, workload, timeout):
+def job_manifest(name, image, path, workload, timeout, *, interruptible=False):
     upload_url = UPF_UPLOAD_URL if path == "direct" else UE_URL + "/upload"
+    generator = 'python scripts/traffic_generator.py "$@"'
+    if interruptible:
+        # Kubernetes collapses each pair of '$' before the shell expands its PID.
+        launch_child = f'echo "$$$$" > {PID_FILE}; test ! -e {STOP_FILE} && exec {generator}'
+        generator = f'''sh -c '{launch_child}' generator "$@"'''
     launch = (
         "until test -f /tmp/capacity-start; do sleep 0.25; done; "
-        'python scripts/traffic_generator.py "$@"; rc=$?; '
+        f'{generator}; rc=$?; '
         'printf "LOAD_GENERATOR_EXIT=%s\\n" "$rc"; sleep 120; exit "$rc"'
     )
     labels = {LABEL.split("=")[0]: LABEL.split("=")[1], "app.kubernetes.io/name": "load-generator"}
@@ -89,6 +97,34 @@ async def finish_log(context, pod, output, timeout):
         await process.wait()
 
 
+async def finish_guarded_job(context, pod, output, timeout, monitor, evidence):
+    log = asyncio.create_task(finish_log(context, pod, output, timeout))
+    try:
+        finished, _ = await asyncio.wait((monitor, log), return_when=asyncio.FIRST_COMPLETED)
+        if monitor in finished and monitor.result():
+            evidence["early_stop"] = "Pod instability"
+            if not log.done():
+                interrupt = f"""import os, signal
+from pathlib import Path
+Path({STOP_FILE!r}).touch()
+pid_file = Path({PID_FILE!r})
+pid = pid_file.read_text().strip() if pid_file.exists() else ''
+if pid:
+    os.kill(int(pid), signal.SIGINT)
+"""
+                result = await asyncio.to_thread(kube, context, "-n", "core", "exec", pod, "--", "python", "-c",
+                                                 interrupt, check=False)
+                if result.returncode:
+                    raise RuntimeError(result.stderr.strip() or "Could not interrupt the generator")
+                return await asyncio.wait_for(log, timeout=15)
+        return await log
+    finally:
+        if not log.done():
+            log.cancel()
+            with suppress(asyncio.CancelledError):
+                await log
+
+
 def copy_artifacts(context, pod, directory):
     errors = {}
     for filename in ARTIFACTS:
@@ -104,9 +140,9 @@ def copy_artifacts(context, pod, directory):
     return errors
 
 
-async def run_job(context, image, path, directory, workload, timeout, *, study=False):
+async def run_job(context, image, path, directory, workload, timeout, *, study=False, stop_on_instability=False):
     job = "upf-load-" + uuid.uuid4().hex[:12]
-    manifest = job_manifest(job, image, path, workload, timeout)
+    manifest = job_manifest(job, image, path, workload, timeout, interruptible=stop_on_instability)
     (directory / "job-manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     kube(context, "create", "-f", "-", input=json.dumps(manifest))
     monitor = PodMonitor(context, directory, time.monotonic(), generator_job=job, node_metrics=study)
@@ -118,9 +154,14 @@ async def run_job(context, image, path, directory, workload, timeout, *, study=F
     try:
         pod = await ready_pod(context, job)
         await monitor.sample("before")
-        task = asyncio.create_task(monitor.run(stop, 5 if study else 1, phase="job"))
+        task = asyncio.create_task(monitor.run(stop, 5 if study else 1, phase="job",
+                                              stop_on_instability=stop_on_instability))
         await asyncio.to_thread(kube, context, "-n", "core", "exec", pod, "--", "touch", "/tmp/capacity-start")
-        evidence["exit_code"] = await finish_log(context, pod, directory / "job.log", timeout)
+        log = directory / "job.log"
+        if stop_on_instability:
+            evidence["exit_code"] = await finish_guarded_job(context, pod, log, timeout, task, evidence)
+        else:
+            evidence["exit_code"] = await finish_log(context, pod, log, timeout)
         evidence["transfer_errors"] = await asyncio.to_thread(copy_artifacts, context, pod, directory)
         if "summary.json" not in evidence["transfer_errors"]:
             summary = json.loads((directory / "summary.json").read_text(encoding="utf-8"))

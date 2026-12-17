@@ -225,14 +225,20 @@ class PodMonitor:
         except (OSError, KeyError, TypeError, ValueError, AttributeError) as error:
             self.errors[f"monitor {phase}: {error}"] += 1
 
-    async def run(self, stop, interval, phase="upload"):
+    async def run(self, stop, interval, phase="upload", *, stop_on_instability=False):
         while not stop.is_set():
             started = time.monotonic()
             await self.sample(phase)
+            if stop_on_instability and (
+                any(latest > initial for initial, latest in self.restarts.values())
+                or any(row["last_termination_reason"] == "OOMKilled" for row in self.terminations.values())
+            ):
+                return True
             try:
                 await asyncio.wait_for(stop.wait(), timeout=max(0.01, interval - (time.monotonic() - started)))
             except TimeoutError:
                 pass
+        return False
 
     async def finish(self):
         await self.sample("after")

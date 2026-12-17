@@ -7,7 +7,7 @@ param(
     [ValidateRange(1, 65535)][int]$ControlPort = 8082,
     [ValidateRange(1, 100)][int]$Repeats = 3,
     [string]$Image,
-    [ValidateSet('app', 'upf', 'arrival')][string]$Stage,
+    [ValidateSet('app', 'upf', 'arrival', 'concurrency')][string]$Stage,
     [string]$HeadroomIndex,
     [string]$RetryIndex,
     [ValidateSet('25', '50', '100', '200')][int]$MaxConcurrency = 200,
@@ -15,7 +15,8 @@ param(
     [ValidateSet('500', '1000')][int[]]$ArrivalCpu,
     [double]$ArrivalDuration = 60,
     [ValidateSet('1', '2')][int]$ArrivalSizeMiB = 2,
-    [int]$ArrivalConcurrency = 25,
+    [int[]]$ArrivalConcurrency,
+    [double]$PilotDuration = 12,
     [int]$ArrivalPending = 2048,
     [double]$ArrivalTimeout = 30,
     [double]$SlaMs = 2000,
@@ -23,8 +24,10 @@ param(
 )
 
 . "$PSScriptRoot/common.ps1"
-if ($Stage -eq 'arrival' -and !$PSBoundParameters.ContainsKey('Paths')) { $Paths = @('via-ue', 'direct') }
-if ($RetryIndex -and !$Stage) { throw 'Use -RetryIndex with -Stage app or -Stage upf.' }
+if ($Stage -in @('arrival', 'concurrency') -and !$PSBoundParameters.ContainsKey('Paths')) {
+    $Paths = @('via-ue', 'direct')
+}
+if ($RetryIndex -and !$Stage) { throw 'Use -RetryIndex with -Stage app, upf, or concurrency.' }
 if ($RetryIndex -and !$Image) {
     $Image = (Get-Content -LiteralPath $RetryIndex -Raw | ConvertFrom-Json).image
 }
@@ -60,13 +63,14 @@ if ($Stage) { $arguments += @('--study', $Stage.ToLowerInvariant()) }
 if ($HeadroomIndex) { $arguments += @('--headroom-index', $HeadroomIndex) }
 if ($RetryIndex) { $arguments += @('--retry-index', $RetryIndex) }
 if ($Stage -eq 'upf') { $arguments += @('--max-concurrency', "$MaxConcurrency") }
-if ($Stage -eq 'arrival') {
+if ($Stage -in @('arrival', 'concurrency')) {
     $Invariant = [Globalization.CultureInfo]::InvariantCulture
     $arguments += @('--arrival-duration', $ArrivalDuration.ToString('R', $Invariant),
-        '--arrival-size', "$($ArrivalSizeMiB * 1MB)", '--arrival-concurrency', "$ArrivalConcurrency",
+        '--arrival-size', "$($ArrivalSizeMiB * 1MB)",
         '--arrival-pending', "$ArrivalPending", '--arrival-timeout', $ArrivalTimeout.ToString('R', $Invariant),
-        '--sla-ms', $SlaMs.ToString('R', $Invariant))
+        '--sla-ms', $SlaMs.ToString('R', $Invariant), '--pilot-duration', $PilotDuration.ToString('R', $Invariant))
     foreach ($rate in $ArrivalRates) { $arguments += @('--arrival-rate', $rate.ToString('R', $Invariant)) }
     foreach ($cpuLimit in $ArrivalCpu) { $arguments += @('--arrival-cpu', "$cpuLimit") }
+    foreach ($limit in $ArrivalConcurrency) { $arguments += @('--arrival-concurrency', "$limit") }
 }
 Invoke-Native python $arguments

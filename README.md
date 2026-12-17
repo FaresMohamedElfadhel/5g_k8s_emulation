@@ -201,6 +201,19 @@ Arrival-mode demands have fixed offsets `i / rate` in `[0, duration)`, independe
 
 The example SLA is satisfied by a validated success at or before its planned arrival plus 2,000 ms. A late success, upload error, missing ticket or queue drop counts against the denominator of all planned demands. Unsuccessful rows keep their observed outcome and leave completion latency blank. A bounded FIFO stores pending demand metadata, and the active workers stream chunks with backpressure. The queue depth and active count at each arrival are in the CSV. The summary gives actual arrival, dispatch and completion rates inside the offered window and goodput across the entire window plus drain. Timing distributions use bounded histograms in the generator. The study index calculates exact nearest-rank percentiles from the CSV. UPF admission peaks come from UPF response headers. The client queue is measured before dispatch.
 
+### Compare active upload limits
+
+```powershell
+.\scripts\compare-upload-paths.ps1 -Stage concurrency -Paths via-ue,direct `
+  -ArrivalCpu 500,1000 -ArrivalRates 75,95 -ArrivalConcurrency 25,50,100 `
+  -PilotDuration 12 -ArrivalDuration 60 -ArrivalSizeMiB 2 -ArrivalPending 2048 `
+  -ArrivalTimeout 30 -SlaMs 2000 -Repeats 3 -Output results/concurrency-sensitivity
+```
+
+The runner first tries short pilots at 1000m, beginning with the lowest cap and offered rate. It then checks the 500m allocation in the same order. When monitoring detects a restart or OOM kill, the runner interrupts the generator, collects its results, and stops escalation. A client resource error also stops escalation. A pilot must complete without overflowing its queue before the repeated matrix begins. In a full trial, the bounded queue records overflow as a service outcome and includes each drop in the SLA denominator. The runner alternates CPU, client-cap and path order across repetitions, records incomplete attempts, and retries collection failures once at their original settings. App-A stays at 1000m / 768Mi and each trial uses one UPF with 512Mi. The runner restores both deployments after the study.
+
+`concurrency-index.json` distinguishes pilots from the full matrix. `comparison.csv` contains matched means and sample standard deviations. `comparison.json` also contains per-run outcomes, service and generator resource measurements, and deltas from the preceding active-upload cap for the same path, CPU limit and arrival rate. Successful bytes inside the offered interval are counted separately from bytes confirmed after the queue drains. Throttled-period ratios describe how often a quota period throttled. Use `-RetryIndex` with a restored concurrency index and a fresh result directory to fill missing measurements. After an unstable configuration, the selected comparison must use lower caps for the affected path and CPU allocation.
+
 ### Run a manual comparison
 
 Open a second tunnel for the control API.
